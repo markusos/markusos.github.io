@@ -6,7 +6,7 @@ layout: default
 
   <ul class="post-list">
     {% for post in paginator.posts %}
-      {% include post-list-item.html post=post read_more=true %}
+      {% include post-list-item.html post=post %}
     {% endfor %}
   </ul>
 
