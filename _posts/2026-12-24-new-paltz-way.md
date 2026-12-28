@@ -2,6 +2,7 @@
 layout: post
 title:  "New Paltz Way: Three Quiet Nights by the Wallkill River"
 image: /assets/previews/new-paltz-way.jpg
+preview_photo: /assets/new-paltz-record.jpg
 date:   2026-12-24 19:00:00
 categories: travel
 tags:
