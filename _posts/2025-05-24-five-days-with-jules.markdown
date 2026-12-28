@@ -17,7 +17,7 @@ First off, let's be clear: the concept is super cool. Imagine an AI that can clo
 
 During this trial period, Google offers five free tasks per day, which provided ample opportunity to experiment without cost concerns.
 
-[![Jules]({{site.url}}/assets/jules.png){: .center-image }]({{site.url}}/assets/jules.png)
+[![Jules]({{site.url}}/assets/jules.png){: .center-image width="1800" height="1081" }]({{site.url}}/assets/jules.png)
 
 ### What Happens When Jules Gets to Work?
 
@@ -29,7 +29,7 @@ And how long did tasks take? Well, agent tasks could often take hours to complet
 
 **Environment Awareness Gaps:** One particularly interesting observation was Jules' interaction with its work environment. The agent didn't always seem aware of the status of the Virtual Machines (VMs) it was using. This led to frustrating loops where Jules would repeatedly attempt failing commands without recognizing that the underlying VM might be the issue.
 
-[![Jules timeout]({{site.url}}/assets/jules_timeout.png){: .center-image }]({{site.url}}/assets/jules_timeout.png)
+[![Jules timeout]({{site.url}}/assets/jules_timeout.png){: .center-image width="1214" height="1296" loading="lazy" }]({{site.url}}/assets/jules_timeout.png)
 
 At one point, I was trying to convince Jules to validate the VM status by running a simple command instead of repeatedly trying to run the `pytest` that was timing out. After some back and forth, it finally agreed to check the VM status using `ls`. This kind of interaction highlighted how much more efficient the process could be if Jules had better environmental awareness and could automatically provision a new VM when the existing one failed.
 

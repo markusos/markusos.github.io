@@ -3,6 +3,7 @@ layout: post
 title:  "Build your own Search Engine 101"
 date:   2015-01-31 12:00:00
 categories: projects
+math: true
 tags:
     - Dev
     - PHP

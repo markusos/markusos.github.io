@@ -11,7 +11,7 @@ tags:
 
 I've been itching to try MongoDB's vector search ever since I saw it demoed at MongoDB.local NYC back in September. But here's the thing: until recently, it was Atlas-only. If you wanted to build a RAG application or experiment with semantic search, you either paid for Atlas or jury-rigged something with Pinecone or Weaviate alongside your MongoDB instance. It works, but it always felt like a duct taped solution.
 
-[![MongoDB Search Demo]({{site.url}}/assets/mongodb_vector_search.png){: .center-image }]({{site.url}}/assets/mongodb_vector_search.png)
+[![MongoDB Search Demo]({{site.url}}/assets/mongodb_vector_search.png){: .center-image width="800" height="653" }]({{site.url}}/assets/mongodb_vector_search.png)
 
 Then [MongoDB 8.2 Community Edition](https://www.mongodb.com/company/blog/product-release-announcements/supercharge-self-managed-apps-search-vector-search-capabilities) dropped with vector search in public preview, and I immediately spun up a demo project. This isn't just a nice-to-have feature. It fundamentally changes what you can build locally. No more "well, I'd love to test this, but I need to sign up for their cloud service first."
 

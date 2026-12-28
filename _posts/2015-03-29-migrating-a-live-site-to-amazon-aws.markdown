@@ -16,7 +16,7 @@ The client site has a couple of thousands of unique visitors a month. The main r
 
 The figure below shows how the infrastructure is set up in the new AWS environment.
 
-![AWS Setup]({{site.url}}/assets/AWS_setup.png){: .center-image }
+![AWS Setup]({{site.url}}/assets/AWS_setup.png){: .center-image width="565" height="678" }
 
 The setup consists of an Elastic Beanstalk setup with two app server web nodes behind a load balancer. They use an AWS RDS Multi-AZ instance for database storage and an AWS S3 instance for website assets like images and other documents. We also have a separate AWS EC2 instance as a worker server to handle Cron jobs and queuing tasks for the site.
 
