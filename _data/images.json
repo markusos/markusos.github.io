@@ -1,0 +1,23 @@
+{
+  "/assets/cabin.jpeg": "/assets/responsive/cabin-720.webp 720w, /assets/responsive/cabin-1080.webp 1080w, /assets/responsive/cabin-1200.webp 1200w",
+  "/assets/jules.png": "/assets/responsive/jules-720.webp 720w, /assets/responsive/jules-1080.webp 1080w, /assets/responsive/jules-1400.webp 1400w",
+  "/assets/kaaterskill_falls.jpeg": "/assets/responsive/kaaterskill_falls-720.webp 720w, /assets/responsive/kaaterskill_falls-1080.webp 1080w, /assets/responsive/kaaterskill_falls-1200.webp 1200w",
+  "/assets/lincoln.jpg": "/assets/responsive/lincoln-720.webp 720w, /assets/responsive/lincoln-1080.webp 1080w, /assets/responsive/lincoln-1400.webp 1400w",
+  "/assets/lm_studio.png": "/assets/responsive/lm_studio-720.webp 720w, /assets/responsive/lm_studio-1080.webp 1080w, /assets/responsive/lm_studio-1400.webp 1400w",
+  "/assets/mcp_use_lm_studio.png": "/assets/responsive/mcp_use_lm_studio-720.webp 720w, /assets/responsive/mcp_use_lm_studio-1080.webp 1080w, /assets/responsive/mcp_use_lm_studio-1400.webp 1400w",
+  "/assets/mongodb_local_nyc.jpeg": "/assets/responsive/mongodb_local_nyc-720.webp 720w, /assets/responsive/mongodb_local_nyc-1080.webp 1080w, /assets/responsive/mongodb_local_nyc-1200.webp 1200w",
+  "/assets/mongodb_vector_search.png": "/assets/responsive/mongodb_vector_search-720.webp 720w, /assets/responsive/mongodb_vector_search-800.webp 800w",
+  "/assets/new-paltz-record.jpg": "/assets/responsive/new-paltz-record-720.webp 720w, /assets/responsive/new-paltz-record-1080.webp 1080w, /assets/responsive/new-paltz-record-1400.webp 1400w",
+  "/assets/new-paltz-room.jpg": "/assets/responsive/new-paltz-room-720.webp 720w, /assets/responsive/new-paltz-room-1080.webp 1080w, /assets/responsive/new-paltz-room-1400.webp 1400w",
+  "/assets/new-paltz-view.jpg": "/assets/responsive/new-paltz-view-720.webp 720w, /assets/responsive/new-paltz-view-1080.webp 1080w, /assets/responsive/new-paltz-view-1400.webp 1400w",
+  "/assets/piaule-cabin.jpg": "/assets/responsive/piaule-cabin-720.webp 720w, /assets/responsive/piaule-cabin-1080.webp 1080w, /assets/responsive/piaule-cabin-1400.webp 1400w",
+  "/assets/piaule-spa.jpg": "/assets/responsive/piaule-spa-720.webp 720w, /assets/responsive/piaule-spa-1080.webp 1080w, /assets/responsive/piaule-spa-1400.webp 1400w",
+  "/assets/piaule-view.jpg": "/assets/responsive/piaule-view-720.webp 720w, /assets/responsive/piaule-view-1080.webp 1080w, /assets/responsive/piaule-view-1400.webp 1400w",
+  "/assets/related-pages.png": "/assets/responsive/related-pages-720.webp 720w, /assets/responsive/related-pages-1080.webp 1080w, /assets/responsive/related-pages-1400.webp 1400w",
+  "/assets/safari-adaptive-dark-mode-menu.jpg": "/assets/responsive/safari-adaptive-dark-mode-menu-720.webp 720w, /assets/responsive/safari-adaptive-dark-mode-menu-1080.webp 1080w, /assets/responsive/safari-adaptive-dark-mode-menu-1400.webp 1400w",
+  "/assets/safari-applying-dark-mode.jpg": "/assets/responsive/safari-applying-dark-mode-720.webp 720w, /assets/responsive/safari-applying-dark-mode-1080.webp 1080w, /assets/responsive/safari-applying-dark-mode-1400.webp 1400w",
+  "/assets/search.png": "/assets/responsive/search-720.webp 720w, /assets/responsive/search-1080.webp 1080w, /assets/responsive/search-1400.webp 1400w",
+  "/assets/sitemap.png": "/assets/responsive/sitemap-720.webp 720w, /assets/responsive/sitemap-1080.webp 1080w, /assets/responsive/sitemap-1400.webp 1400w",
+  "/assets/snowflake_world_tour_nyc.jpeg": "/assets/responsive/snowflake_world_tour_nyc-720.webp 720w, /assets/responsive/snowflake_world_tour_nyc-1080.webp 1080w, /assets/responsive/snowflake_world_tour_nyc-1200.webp 1200w",
+  "/assets/vs_code.png": "/assets/responsive/vs_code-720.webp 720w, /assets/responsive/vs_code-1080.webp 1080w, /assets/responsive/vs_code-1400.webp 1400w"
+}

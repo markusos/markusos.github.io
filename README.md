@@ -18,6 +18,13 @@ Extra arguments go to Playwright:
 
 Screenshots of failed tests are in `_tests/results`.
 
+Large images in posts
+---------------------
+
+After you add or replace a JPEG or PNG image over 80 KB in a post, run `_images/run`. It needs Docker and a network connection.
+It makes smaller WebP copies in `assets/responsive` and a list of them in `_data/images.json`.
+The post layout then offers the copies to the browser. The post itself needs no change.
+
 Link preview images
 -------------------
 

@@ -1,0 +1,17 @@
+#!/bin/bash
+# Make smaller WebP copies of the large images in posts, in Docker.
+# The post layout reads the list in _data/images.json and offers the copies to the browser.
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+playwright_version="$(sed -n 's/.*"@playwright\/test": "\(.*\)".*/\1/p' "$root/_tests/package.json")"
+
+mkdir -p "$root/assets/responsive"
+docker run --rm --init --ipc=host \
+  -v "$root:/site:ro" -v "$root/assets/responsive:/responsive" -v "$root/_data:/data" \
+  -v markusos-site-tests-npm:/root/.npm \
+  -w /work "mcr.microsoft.com/playwright:v${playwright_version}-noble" bash -euc '
+    cp /site/_tests/package.json /site/_tests/package-lock.json /site/_images/images.js .
+    npm ci --silent --prefer-offline
+    node images.js
+  '

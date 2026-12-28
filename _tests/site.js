@@ -32,4 +32,10 @@ function exists(url) {
   return !fs.statSync(file).isDirectory() || fs.existsSync(path.join(file, 'index.html'));
 }
 
-module.exports = { ORIGIN, exists, pages, posts, redirects };
+// The number of bytes in the file for this URL.
+function size(url) {
+  const { pathname } = new URL(url, ORIGIN);
+  return fs.statSync(path.join(ROOT, decodeURIComponent(pathname))).size;
+}
+
+module.exports = { ORIGIN, exists, pages, posts, redirects, size };
