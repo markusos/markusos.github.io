@@ -1,4 +1,5 @@
 // Draw a 1200 x 630 card for each post: the title, and the first image of the post if it has one.
+// A post can select another image with "preview_photo" in its front matter.
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('@playwright/test');
@@ -16,14 +17,14 @@ const IMAGE = /(?:!\[[^\]]*\]\(|<img\b[^>]*?\ssrc=["'])(?:\{\{\s*site\.url\s*\}\
 function readPost(file) {
   const source = fs.readFileSync(path.join(SITE, '_posts', file), 'utf8');
   const [, frontMatter, body] = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-  const { title, categories } = yaml.parse(frontMatter);
+  const { title, categories, preview_photo: photo } = yaml.parse(frontMatter);
   const topic = [categories].flat()[0];
   if (!title || !topic) throw new Error('The front matter must have "title" and "categories".');
   return {
     slug: file.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.\w+$/, ''),
     title: String(title),
     topic: String(topic),
-    images: [...body.matchAll(IMAGE)].map((match) => match[1]),
+    images: photo ? [photo] : [...body.matchAll(IMAGE)].map((match) => match[1]),
   };
 }
 

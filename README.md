@@ -26,3 +26,7 @@ It makes `assets/previews/<name>.jpg` for each post, where `<name>` is the file 
 Then add the image to the front matter of the post:
 
     image: /assets/previews/<name>.jpg
+
+The card shows the first image of the post. To use another image, add its address before you run the script:
+
+    preview_photo: /assets/<photo>.jpg
