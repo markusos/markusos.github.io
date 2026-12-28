@@ -23,6 +23,11 @@
           {{- part | remove_first: tag_end -}}
         {%- endfor -%}
       {%- endcapture -%}
+      {%- comment -%} A link on the GIF opens the video too. {%- endcomment -%}
+      {%- capture gif_link %}href="{{ name }}.gif"{% endcapture -%}
+      {%- capture gif_link_absolute %}href="{{ site.url }}{{ name }}.gif"{% endcapture -%}
+      {%- capture video_link %}href="{{ name }}.mp4"{% endcapture -%}
+      {%- assign html = html | replace: gif_link_absolute, video_link | replace: gif_link, video_link -%}
     {%- endif -%}
   {%- endif -%}
 {%- endfor -%}
