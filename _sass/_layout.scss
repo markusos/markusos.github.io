@@ -291,12 +291,38 @@ body {
 
   > li {
     margin-bottom: $spacing-unit;
+
+    > h2 {
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    > .post-meta {
+      margin-bottom: 10px;
+    }
   }
 }
 
 .post-meta {
   font-size: $small-font-size;
   color: var(--blue-color-dark);
+
+  // Separator between the date and the tags on one line
+  .tags::before {
+    content: "•";
+    margin-right: 4px;
+  }
+
+  // On a phone, the tags get their own row
+  @include media-query($on-palm) {
+    .tags {
+      display: block;
+
+      &::before {
+        content: none;
+      }
+    }
+  }
 
   .tags a {
     display: inline-block;

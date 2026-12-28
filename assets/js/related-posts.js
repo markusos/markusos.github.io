@@ -78,30 +78,32 @@
       for (const { post } of related) {
         const li = document.createElement('li');
 
-        // Date and tags
-        const meta = document.createElement('span');
-        meta.className = 'post-meta';
-        meta.textContent = post.date;
-        if (post.tags && post.tags.length > 0) {
-          meta.appendChild(document.createTextNode(' \u2022 '));
-          const tagsSpan = document.createElement('span');
-          tagsSpan.className = 'tags';
-          for (const tag of post.tags) {
-            const a = document.createElement('a');
-            a.href = `${baseUrl}/tags/${tag.toLowerCase()}/`;
-            a.textContent = `# ${tag.toLowerCase()}`;
-            tagsSpan.appendChild(a);
-          }
-          meta.appendChild(tagsSpan);
-        }
-        li.appendChild(meta);
-
         // Title
         const link = document.createElement('a');
         link.className = 'post-link';
         link.href = post.url;
         link.textContent = post.title;
         li.appendChild(link);
+
+        // Date and tags
+        const meta = document.createElement('div');
+        meta.className = 'post-meta';
+        const date = document.createElement('span');
+        date.className = 'post-date';
+        date.textContent = post.date;
+        meta.appendChild(date);
+        if (post.tags && post.tags.length > 0) {
+          const tagsSpan = document.createElement('span');
+          tagsSpan.className = 'tags';
+          for (const tag of post.tags) {
+            const a = document.createElement('a');
+            a.href = `${baseUrl}/tags/${tag.toLowerCase()}/`;
+            a.textContent = `# ${tag.toLowerCase()}`;
+            tagsSpan.append(a, ' ');
+          }
+          meta.append(' ', tagsSpan);
+        }
+        li.appendChild(meta);
 
         // Excerpt
         if (post.excerpt) {
