@@ -76,11 +76,30 @@ for (const [size, viewport] of Object.entries({
   });
 }
 
+test('each blog page shows the introduction, and later pages show their number', async ({ page }) => {
+  await page.goto('/');
+  const intro = await page.locator('.intro').textContent();
+  await expect(page.locator('.page-indicator')).toHaveCount(0);
+  await expect(page).toHaveTitle('Markus Östberg');
+  await page.goto('/page/2/');
+  await expect(page.locator('.intro')).toHaveText(intro);
+  await expect(page.locator('.page-indicator')).toHaveText(/^Page 2 of \d+$/);
+  await expect(page).toHaveTitle('Markus Östberg, page 2');
+});
+
 test('tag links are large enough for touch on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const heights = await page.locator('.tags a').evaluateAll((links) => links.map((link) => link.offsetHeight));
   expect(Math.min(...heights)).toBeGreaterThanOrEqual(32);
+});
+
+test('header buttons are large enough for touch', async ({ page }) => {
+  await page.goto('/');
+  const sizes = await page.locator('.site-header .menu-button').evaluateAll(
+    (buttons) => buttons.map((button) => Math.min(button.offsetWidth, button.offsetHeight)));
+  expect(sizes.length).toBe(3);
+  expect(Math.min(...sizes)).toBeGreaterThanOrEqual(44);
 });
 
 test('without JavaScript, the menu button leads to the footer links', async ({ browser, baseURL }) => {
