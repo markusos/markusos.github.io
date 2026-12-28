@@ -30,8 +30,6 @@ for (const colorScheme of ['light', 'dark']) {
       const violations = await page.evaluate(async () => {
         const result = await window.axe.run(document, {
           runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'],
-          // Some posts skip a heading level in their own text.
-          rules: { 'heading-order': { enabled: false } },
         });
         return result.violations.flatMap((rule) =>
           rule.nodes.map((node) => `${rule.id}: ${node.html.slice(0, 160)}`));

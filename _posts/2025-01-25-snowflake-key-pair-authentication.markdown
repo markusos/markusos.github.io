@@ -14,13 +14,13 @@ Snowflake is implementing an important security enhancement by phasing out the u
 
 ![Snowflake]({{site.url}}/assets/snowflake_security.png){: .center-image width="300" height="300" }
 
-### Understanding the Transition
+## Understanding the Transition
 
 Traditional password-based authentication, while convenient, presents inherent security vulnerabilities. Key-Pair Authentication addresses these concerns by employing a more robust security model.
 
 Key-Pair Authentication utilizes a public-key/private-key pair for authentication. The public key is registered within the Snowflake environment, while the private key remains securely stored by the user. This eliminates the transmission of passwords over the network, significantly reducing the risk of unauthorized access.
 
-### Implementing Key-Pair Authentication
+## Implementing Key-Pair Authentication
 
 The migration to Key-Pair Authentication involves several key steps outined in the [Snowflake documentation](https://docs.snowflake.com/en/user-guide/key-pair-auth):
 
@@ -86,7 +86,7 @@ jdbc:snowflake://myorganization-myaccount.snowflakecomputing.com/?user=demo_user
 
 This type of setup also works for applications like [Pentaho Business Analytics](https://pentaho.com/products/pentaho-business-analytics/) since it is built on top of Apache Tomcat webserver.
 
-### Conclusion
+## Conclusion
 
 To ensure a smooth and secure transition it is important to plan ahead. Begin the migration process well in advance of the November 2025 deadline to avoid any disruptions to your Snowflake operations. 
 

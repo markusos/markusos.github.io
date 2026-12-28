@@ -26,7 +26,7 @@ The site mapper tool is available on [Github](https://github.com/markusos/site-m
     </p>
 </div>
 
-### How to use:
+## How to use:
 
 Install CasperJS, for more instructions see here: [github.com/casperjs/casperjs](https://github.com/casperjs/casperjs)
 

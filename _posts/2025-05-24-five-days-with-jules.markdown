@@ -12,7 +12,7 @@ tags:
 
 For many in software engineering, the idea of an AI coding assistant feels a bit like magic. You give it a task, and it dives into the codebase to help out. Pretty exciting, right? So, when Google recently opened up access to [Jules](http://jules.google), their new Gemini-powered AI coding agent, I was keen to see how it worked in practice. After trying it out for five days, here’s a look at what I found.
 
-### Getting Started: The Initial "Wow"
+## Getting Started: The Initial "Wow"
 
 First off, let's be clear: the concept is super cool. Imagine an AI that can clone your repository, understand your instructions, and then try to write code, fix bugs, or even update dependencies. When I first set it up and gave Jules its initial tasks, it definitely felt like I was looking at a new way of working.
 
@@ -20,7 +20,7 @@ During this trial period, Google offers five free tasks per day, which provided 
 
 [![Jules]({{site.url}}/assets/jules.png){: .center-image width="1800" height="1081" }]({{site.url}}/assets/jules.png)
 
-### What Happens When Jules Gets to Work?
+## What Happens When Jules Gets to Work?
 
 So, what was it like once I got past the initial setup? It quickly became clear that Jules is still very much a work in progress, which is expected for a new tool in a trial phase.
 
@@ -34,7 +34,7 @@ And how long did tasks take? Well, agent tasks could often take hours to complet
 
 At one point, I was trying to convince Jules to validate the VM status by running a simple command instead of repeatedly trying to run the `pytest` that was timing out. After some back and forth, it finally agreed to check the VM status using `ls`. This kind of interaction highlighted how much more efficient the process could be if Jules had better environmental awareness and could automatically provision a new VM when the existing one failed.
 
-### Communicating with Jules: Interface and Code Quality
+## Communicating with Jules: Interface and Code Quality
 
 **Feedback Mechanisms:** Currently, communication with Jules happens primarily through a chat interface. While this works for general feedback, it lacks the ability to comment on specific lines of code that Jules suggests. Adding inline code commenting would significantly improve the feedback refinement process.
 
@@ -42,7 +42,7 @@ At one point, I was trying to convince Jules to validate the VM status by runnin
 
 **Code Quality Assessment:** Now, for the big question: what about the code quality? Jules could generate code snippets and suggestions pretty quickly. But the usefulness varied a lot. Some suggestions were genuinely spot on and helpful. Other times, however, I found Jules struggling with fixing even basic Python linter errors, like `E501 Line too long`. Sometimes, its attempts to fix these small things would actually break something else, and it would get stuck trying to fix the new problems it created. So, some of the code was great, while other parts weren't quite usable without a lot of changes.
 
-### Verdict on Jules for Now
+## Verdict on Jules for Now
 
 After spending a week with Jules, my overall impression is that it’s a genuinely powerful tool with a lot of exciting potential. The thought of handing off certain coding tasks to an AI is very appealing.
 
