@@ -1,0 +1,36 @@
+# Links in the side menu and the footer.
+# Internal links start with "/". Set "footer: true" to repeat a group in the footer.
+- title: Main
+  footer: true
+  links:
+    - title: Blog
+      url: /
+    - title: About
+      url: /about/
+    - title: Search
+      url: /search/
+
+- title: Topics
+  footer: true
+  links:
+    - title: Projects
+      url: /projects/
+    - title: Engage
+      url: /engage/
+    - title: Work
+      url: /work/
+    - title: Travel
+      url: /travel/
+    - title: All tags
+      url: /tags/
+
+- title: Connect
+  links:
+    - title: GitHub
+      url: https://github.com/markusos
+    - title: LinkedIn
+      url: https://www.linkedin.com/in/markusos
+    - title: Email
+      url: mailto:markus@ostberg.dev
+    - title: RSS
+      url: /feed.xml

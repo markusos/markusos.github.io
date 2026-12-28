@@ -1,0 +1,25 @@
+<dialog id="side-menu" class="side-menu" aria-label="Menu">
+  <div class="side-menu-panel">
+
+    <div class="side-menu-header">
+      <span class="side-menu-title">Menu</span>
+      <button type="button" class="menu-button side-menu-close" aria-label="Close menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon-line" aria-hidden="true" focusable="false" viewBox="0 0 16 16">
+          <path d="M3 3l10 10M13 3L3 13"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav aria-label="Site">
+      {% for group in site.data.navigation %}
+      <h2 class="side-menu-group" id="side-menu-group-{{ forloop.index }}">{{ group.title }}</h2>
+      <ul aria-labelledby="side-menu-group-{{ forloop.index }}">
+        {% for link in group.links %}
+        <li>{% include nav_link link=link %}</li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </nav>
+
+  </div>
+</dialog>

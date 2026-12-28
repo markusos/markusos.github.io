@@ -1,0 +1,7 @@
+{%- assign first_char = include.link.url | slice: 0 -%}
+{%- assign link_url = include.link.url -%}
+{%- if first_char == "/" -%}{%- assign link_url = include.link.url | prepend: site.baseurl -%}{%- endif -%}
+{%- assign is_current = false -%}
+{%- if include.link.url == page.url -%}{%- assign is_current = true -%}{%- endif -%}
+{%- if include.link.url == "/" and paginator -%}{%- assign is_current = true -%}{%- endif -%}
+<a href="{{ link_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ include.link.title }}</a>

@@ -33,11 +33,8 @@
       "url": "{{ site.url }}"
     }
   </script>
-  <!-- Fix for iOS Safari drowdown menu close on click outside the menu -->
-  <script>
-    document.addEventListener('touchstart', function() {});
-  </script>
   <script src="{{ "/assets/js/theme.js" | prepend: site.baseurl }}"></script>
+  <script defer src="{{ "/assets/js/menu.js" | prepend: site.baseurl }}"></script>
   <script defer src="{{ "/assets/js/copy-code.js" | prepend: site.baseurl }}"></script>
   <script defer src="{{ "/assets/js/related-posts.js" | prepend: site.baseurl }}"></script>
 </head>
