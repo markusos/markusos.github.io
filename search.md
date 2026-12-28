@@ -28,4 +28,4 @@ permalink: /search/
   </div>
 </div>
 
-<script src="{{ site.baseurl }}/assets/js/search.js"></script>
+<script src="{{ site.baseurl }}/assets/js/search.js?v={{ site.time | date: "%s" }}"></script>

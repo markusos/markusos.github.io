@@ -23,6 +23,16 @@ test('internal links and files exist', () => {
   expect(broken).toEqual([]);
 });
 
+test('styles and scripts of the site have the version of the build', () => {
+  const files = pages.flatMap(({ url, html }) =>
+    [...html.matchAll(/<(?:script|link)\b[^>]*\s(?:src|href)="(\/[^"/][^"]*\.(?:css|js)(?:\?[^"]*)?)"/g)]
+      .map(([, file]) => ({ url, file })));
+  expect(files.length).toBeGreaterThan(pages.length);
+  const wrong = files.filter(({ file }) => !/\?v=\d+$/.test(file)).map(({ url, file }) => `${url}: ${file}`);
+  expect(wrong).toEqual([]);
+  expect(new Set(files.map(({ file }) => file.split('?')[1])).size).toBe(1);
+});
+
 test('the feed has full addresses only', () => {
   const feed = fs.readFileSync('/build/feed.xml', 'utf8');
   expect(feed).toContain('<item>');
