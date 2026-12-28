@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('@playwright/test');
+const yaml = require('yaml');
 
 const SITE = '/site';
 const TYPES = { '.png': 'png', '.gif': 'gif', '.jpg': 'jpeg', '.jpeg': 'jpeg' };
@@ -9,17 +10,20 @@ const GRID_SIZE = 6;
 
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
+// Find Markdown and HTML images, with or without {{site.url}} before the path.
+const IMAGE = /(?:!\[[^\]]*\]\(|<img\b[^>]*?\ssrc=["'])(?:\{\{\s*site\.url\s*\}\})?(\/assets\/[^"')\s]+\.(?:png|gif|jpe?g))/g;
+
 function readPost(file) {
   const source = fs.readFileSync(path.join(SITE, '_posts', file), 'utf8');
   const [, frontMatter, body] = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-  const field = (name) => frontMatter.match(new RegExp(`^${name}:\\s*"?(.*?)"?\\s*$`, 'm'))[1];
+  const { title, categories } = yaml.parse(frontMatter);
+  const topic = [categories].flat()[0];
+  if (!title || !topic) throw new Error('The front matter must have "title" and "categories".');
   return {
     slug: file.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.\w+$/, ''),
-    title: field('title'),
-    topic: field('categories'),
-    // A Set, because an image that links to itself appears two times.
-    images: [...new Set([...body.matchAll(/(?:src="|\]\(\{\{\s*site\.url\s*\}\})(\/assets\/[^")\s]+\.(?:png|gif|jpe?g))/g)]
-      .map((match) => match[1]))],
+    title: String(title),
+    topic: String(topic),
+    images: [...body.matchAll(IMAGE)].map((match) => match[1]),
   };
 }
 
@@ -61,11 +65,18 @@ const card = ({ title, topic, images }) => `<!DOCTYPE html>
 </div>
 ${panel(images)}`;
 
-(async () => {
+async function main() {
+  // Read all posts first, so that an error stops the script before it writes a card.
+  const posts = fs.readdirSync(path.join(SITE, '_posts')).sort().map((file) => {
+    try {
+      return readPost(file);
+    } catch (error) {
+      throw new Error(`_posts/${file}: ${error.message}`);
+    }
+  });
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-  for (const file of fs.readdirSync(path.join(SITE, '_posts')).sort()) {
-    const post = readPost(file);
+  for (const post of posts) {
     await page.setContent(card(post), { waitUntil: 'load' });
     await page.evaluate(async () => {
       const images = [...document.images];
@@ -89,4 +100,9 @@ ${panel(images)}`;
     console.log(`assets/previews/${post.slug}.jpg`);
   }
   await browser.close();
-})();
+}
+
+main().catch((error) => {
+  console.error(error.message);
+  process.exit(1);
+});

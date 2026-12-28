@@ -3,6 +3,7 @@
   "private": true,
   "devDependencies": {
     "@playwright/test": "1.56.0",
-    "axe-core": "4.10.3"
+    "axe-core": "4.10.3",
+    "yaml": "2.8.1"
   }
 }
