@@ -167,7 +167,7 @@ body {
     padding-left: 12px;
     font-size: $small-font-size;
     font-weight: 400;
-    color: var(--grey-color-dark);
+    color: var(--muted-color);
   }
 
   ul {
@@ -215,61 +215,18 @@ body {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  margin-bottom: $spacing-unit / 2;
+  gap: 4px 20px;
   font-size: $small-font-size;
-}
 
-.footer-heading {
-  font-size: 18px;
-  margin-bottom: $spacing-unit / 2;
-}
-
-.contact-list,
-.social-media-list {
-  list-style: none;
-  margin-left: 0;
-}
-
-.footer-col-wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  font-size: $small-font-size;
-  color: var(--blue-color-dark);
-  margin-left: -$spacing-unit / 2;
-}
-
-.footer-col {
-  padding-left: $spacing-unit / 2;
-  margin-bottom: $spacing-unit / 2;
-}
-
-.footer-col-1 {
-  flex: 0 0 30%;
-}
-
-.footer-col-2 {
-  flex: 0 0 25%;
-}
-
-.footer-col-3 {
-  flex: 0 0 45%;
-}
-
-@include media-query($on-laptop) {
-  .footer-col-1,
-  .footer-col-2 {
-    flex: 0 0 calc(50% - (#{$spacing-unit} / 2));
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
   }
 
-  .footer-col-3 {
-    flex: 0 0 calc(100% - (#{$spacing-unit} / 2));
-  }
-}
-
-@include media-query($on-palm) {
-  .footer-col {
-    flex: 0 0 calc(100% - (#{$spacing-unit} / 2));
+  [aria-current="page"] {
+    color: var(--muted-color);
   }
 }
 
@@ -306,7 +263,7 @@ body {
 
 .post-meta {
   font-size: $small-font-size;
-  color: var(--blue-color-dark);
+  color: var(--muted-color);
 
   // Separator between the date and the tags on one line
   .post-date + .tags::before {
@@ -352,7 +309,8 @@ body {
 
 .post-link {
   display: block;
-  font-size: 24px;
+  font-size: 22px;
+  font-weight: 600;
 }
 
 /**
@@ -364,12 +322,12 @@ body {
 }
 
 .post-title {
-  font-size: 42px;
+  font-size: 36px;
   letter-spacing: -1px;
-  line-height: 1;
+  line-height: 1.15;
 
   @include media-query($on-laptop) {
-    font-size: 36px;
+    font-size: 30px;
   }
 }
 
@@ -377,26 +335,26 @@ body {
   margin-bottom: $spacing-unit;
 
   h2 {
-    font-size: 32px;
+    font-size: 26px;
 
     @include media-query($on-laptop) {
-      font-size: 28px;
+      font-size: 24px;
     }
   }
 
   h3 {
-    font-size: 26px;
+    font-size: 21px;
 
     @include media-query($on-laptop) {
-      font-size: 22px;
+      font-size: 20px;
     }
   }
 
   h4 {
-    font-size: 20px;
+    font-size: 18px;
 
     @include media-query($on-laptop) {
-      font-size: 18px;
+      font-size: 17px;
     }
   }
 }
@@ -411,8 +369,7 @@ body {
   border-top: 1px solid var(--grey-color-light);
 
   .related-posts-title {
-    font-size: 16px;
-    font-weight: 400;
+    font-size: 18px;
     color: var(--grey-color-dark);
     margin-bottom: $spacing-unit / 2;
   }
@@ -439,11 +396,6 @@ body {
         }
       }
 
-      span {
-        font-size: $small-font-size;
-        color: var(--blue-color-dark);
-      }
-
       p {
         margin: 5px 0 0;
         font-size: $small-font-size;
@@ -457,10 +409,31 @@ body {
 */
 
 .post-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: $spacing-unit;
 
-  .pagination {
-    justify-content: space-between;
+  a {
+    flex: 1 1 260px;
+    padding: 10px 12px;
+    border: 1px solid var(--grey-color-light);
+    border-radius: 6px;
+
+    &:hover {
+      background-color: var(--grey-color-light);
+      text-decoration: none;
+    }
+  }
+
+  .post-nav-label {
+    display: block;
+    font-size: $small-font-size;
+    color: var(--muted-color);
+  }
+
+  .post-nav-older {
+    text-align: right;
   }
 }
 
@@ -476,33 +449,100 @@ body {
   font-size: $small-font-size;
 
   li {
-    margin-right: 5px;
+    margin-right: 6px;
   }
 
-  a {
+  li > a,
+  li > span {
     display: block;
-    padding: 5px 10px;
+    min-width: 40px;
+    line-height: 38px;
+    text-align: center;
     border: 1px solid var(--grey-color-light);
-    color: var(--blue-color-dark);
-    text-decoration: none;
     border-radius: 6px;
   }
 
   a:hover {
-    color: var(--link-hover-color);
     background-color: var(--grey-color-light);
+    text-decoration: none;
   }
 
-  .active a {
+  .active span {
     background-color: var(--button-color);
     color: var(--background-color);
     border-color: var(--button-color);
   }
 
-  .disabled a {
-    pointer-events: none;
+  .disabled span {
     color: var(--grey-color);
     background-color: var(--grey-color-light);
+  }
+}
+
+/**
+* Home introduction
+*/
+
+.intro {
+  margin-bottom: $spacing-unit;
+  padding-bottom: $spacing-unit / 2;
+  border-bottom: 1px solid var(--grey-color-light);
+
+  h1 {
+    margin-bottom: 4px;
+    font-size: 28px;
+    line-height: 1.3;
+  }
+}
+
+/**
+* About header
+*/
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: $spacing-unit;
+
+  img {
+    flex: none;
+    width: 112px;
+    border-radius: 50%;
+  }
+
+  h1 {
+    margin-bottom: 0;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+
+  .profile-role {
+    color: var(--muted-color);
+  }
+
+  .profile-links a {
+    display: inline-block;
+    text-decoration: none;
+    margin-right: 16px;
+    line-height: 32px;
+  }
+
+  @include media-query($on-palm) {
+    gap: 16px;
+
+    img {
+      width: 88px;
+    }
+
+    h1 {
+      font-size: 26px;
+    }
   }
 }
 
@@ -532,39 +572,15 @@ body {
     }
   }
 
-  .profile-image {
-    display: inline-block;
-    border-radius: 50%;
-    -webkit-border-radius: 50%;
-    -moz-border-radius: 50%;
-    -khtml-border-radius: 50%;
-    margin: 0 auto;
-    margin-bottom: $spacing-unit / 2;
-    width: 260px;
-    height: 260px;
-
-    img  {
-      border-radius: 50%;
-      -webkit-border-radius: 50%;
-      -moz-border-radius: 50%;
-      -khtml-border-radius: 50%;
-      vertical-align: middle;
-  }
-}
-
   h1 {
-    font-size: 42px;
-    margin-bottom: 0;
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 8px;
   }
 
   h2 {
     font-size: 26px;
     margin-bottom: 9px;
-  }
-
-  .social {
-    display: inline-block;
-    padding-right: 5px;
   }
 }
 
@@ -655,46 +671,43 @@ body {
 
 // Tag cloud
 ul.cloud {
-  list-style: none;
-  padding-left: 0;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
-  line-height: 2.75rem;
-  max-width: 550px;
+  gap: 8px 20px;
+  max-width: 600px;
   margin: 0 auto;
+  list-style: none;
 
-  // Non-linear scale for more dramatic size variation
-  a[data-weight="1"]  { --size: 1; }
-  a[data-weight="2"]  { --size: 2; }
-  a[data-weight="3"]  { --size: 3; }
-  a[data-weight="4"]  { --size: 4; }
-  a[data-weight="5"]  { --size: 6; }
-  a[data-weight="6"]  { --size: 8; }
-  a[data-weight="7"]  { --size: 10; }
-  a[data-weight="8"]  { --size: 13; }
-  a[data-weight="9"]  { --size: 16; }
-  a[data-weight="10"] { --size: 20; }
-
-  a {
-    --size: 4;
-    --color: var(--blue-color-dark);
-    color: var(--color);
-    font-size: calc(var(--size) * 0.25rem + 0.5rem);
-    display: block;
-    padding: 0.125rem 0.25rem;
-    text-decoration: none;
-
-    &:hover {
-      color: var(--link-hover-color);
-    }
-
-    &:focus {
-      outline: 1px dashed;
+  // Font size from 1rem to 2.5rem, by number of posts
+  @for $weight from 1 through 10 {
+    a[data-weight="#{$weight}"] {
+      font-size: 1rem + ($weight - 1) / 6;
     }
   }
 
+  a {
+    display: block;
+    padding: 6px 4px;
+    line-height: 1.2;
+  }
+
+  .count {
+    font-size: $small-font-size;
+    color: var(--muted-color);
+  }
+}
+
+// Plain list of links
+.link-list {
+  margin-left: 0;
+  list-style: none;
+
+  a {
+    display: inline-block;
+    padding: 6px 0;
+  }
 }
 
 // Search
@@ -709,6 +722,11 @@ ul.cloud {
     border-radius: 6px;
     background-color: var(--background-color);
     color: var(--text-color);
+  }
+
+  #search-suggestions h2 {
+    margin: 24px 0 4px;
+    font-size: 18px;
   }
 
   #search-results {
@@ -735,11 +753,6 @@ ul.cloud {
         &:hover {
           text-decoration: underline;
         }
-      }
-
-      span {
-        font-size: $small-font-size;
-        color: var(--blue-color-dark);
       }
 
       p {

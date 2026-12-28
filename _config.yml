@@ -2,11 +2,13 @@
 title: Markus Östberg
 email: markus@ostberg.dev
 description: >
-  Software Engineer fascinated by the web, language processing, machine learning and big data.
+  Principal Data Engineer fascinated by the web, language processing, machine learning and big data.
 baseurl: ""
 url: "https://www.ostberg.dev"
 github_username:  markusos
 linkedin_username: markusos
+twitter:
+  card: summary # A small card, because the default image is square
 paginate: 10
 paginate_path: "/page/:num/"
 
@@ -18,6 +20,7 @@ plugins:
   - jekyll-paginate
   - jekyll-sitemap
   - jekyll-redirect-from
+  - jekyll-seo-tag
 
 collections:
   post_tags:
@@ -25,6 +28,11 @@ collections:
     output: true
 
 defaults:
+  # Image for link previews. A post can set its own "image".
+  - scope:
+      path: ''
+    values:
+      image: /assets/me.jpeg
   - scope:
       path: ''
       type: post_tags
