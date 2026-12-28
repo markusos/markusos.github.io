@@ -661,8 +661,10 @@ $button-inset: 13px; // This is the space between the edge of a button and its i
     .app-grid-item {
         text-align: center;
 
-        img {
+        img,
+        video {
             width: 100%;
+            height: auto;
             border-radius: 8px;
         }
 

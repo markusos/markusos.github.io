@@ -13,7 +13,8 @@ layout: default
   </header>
 
   <article class="post-content">
-    {% include responsive-images.html html=content %}
+    {% capture html %}{% include responsive-images.html html=content %}{% endcapture %}
+    {% include animations.html html=html %}
   </article>
 
   <nav class="post-nav" aria-label="Posts">

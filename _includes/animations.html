@@ -1,0 +1,32 @@
+{%- comment -%}
+  Post content with a video in place of each GIF that has one.
+  html: the content of the post.
+  _images/video makes the video "x.mp4" and the picture "x-poster.jpg" from "x.gif".
+{%- endcomment -%}
+{%- assign html = include.html -%}
+{%- assign has_video = false -%}
+{%- for file in site.static_files -%}
+  {%- if file.extname == ".mp4" -%}
+    {%- assign name = file.path | remove: ".mp4" -%}
+    {%- capture relative %}<img src="{{ name }}.gif"{% endcapture -%}
+    {%- capture absolute %}<img src="{{ site.url }}{{ name }}.gif"{% endcapture -%}
+    {%- assign parts = html | replace: absolute, relative | split: relative -%}
+    {%- if parts.size > 1 -%}
+      {%- assign has_video = true -%}
+      {%- capture html -%}
+        {{ parts[0] }}
+        {%- for part in parts offset: 1 -%}
+          {%- assign tag = part | split: ">" | first -%}
+          {%- assign tag_end = tag | append: ">" -%}
+          {%- assign attributes = tag_end | remove: " />" | remove: ">" | remove: ' loading="lazy"' | replace: ' alt="', ' aria-label="' | strip -%}
+          <video src="{{ name }}.mp4" poster="{{ name }}-poster.jpg" {{ attributes }} autoplay loop muted playsinline></video>
+          {{- part | remove_first: tag_end -}}
+        {%- endfor -%}
+      {%- endcapture -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{{ html }}
+{%- if has_video %}
+<script defer src="{{ site.baseurl }}/assets/js/animations.js?v={{ site.time | date: "%s" }}"></script>
+{%- endif -%}

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Make a video and its first picture from large GIF animations. It needs ffmpeg.
+#   _images/video assets/demo.gif
+# The post layout then shows the video in place of the GIF. Keep the GIF, because the feed uses it.
+set -euo pipefail
+
+for gif in "$@"; do
+  name="${gif%.gif}"
+  # H.264 with yuv420p plays in all current browsers. It needs an even width and height.
+  ffmpeg -v error -y -i "$gif" -an -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" \
+    -c:v libx264 -preset veryslow -crf 26 -pix_fmt yuv420p -movflags +faststart "$name.mp4"
+  ffmpeg -v error -y -i "$name.mp4" -frames:v 1 -update 1 -q:v 5 "$name-poster.jpg"
+  ls -l "$gif" "$name.mp4" "$name-poster.jpg" | awk '{print int($5 / 1024) " KB", $NF}'
+done

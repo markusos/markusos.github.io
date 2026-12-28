@@ -122,6 +122,35 @@ for (const { name, width, scale, copy } of [
   });
 }
 
+test.describe('animations', () => {
+  const url = '/projects/2025/06/14/decoding-the-citys-pulse.html';
+  const failPlay = (name) => {
+    HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('', name));
+  };
+
+  test('stay still and get buttons if the reader wants less motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(url);
+    const video = page.locator('.post-content video').first();
+    await expect(video).toHaveJSProperty('controls', true);
+    await expect(video).toHaveJSProperty('paused', true);
+    await expect(page.locator('.post-content a video')).toHaveCount(0);
+  });
+
+  test('get buttons if the browser blocks autoplay', async ({ page }) => {
+    await page.addInitScript(failPlay, 'NotAllowedError');
+    await page.goto(url);
+    await expect(page.locator('.post-content video').first()).toHaveJSProperty('controls', true);
+  });
+
+  test('are GIFs if the browser cannot play the video', async ({ page }) => {
+    await page.addInitScript(failPlay, 'NotSupportedError');
+    await page.goto(url);
+    await expect(page.locator('.post-content video')).toHaveCount(0);
+    await expect(page.locator('.post-content img[src$="heatmap_by_hour.gif"]')).toBeVisible();
+  });
+});
+
 test('header buttons are large enough for touch', async ({ page }) => {
   await page.goto('/');
   const sizes = await page.locator('.site-header .menu-button').evaluateAll(

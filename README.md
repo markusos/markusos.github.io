@@ -25,6 +25,13 @@ After you add or replace a JPEG or PNG image over 80 KB in a post, run `_images/
 It makes smaller WebP copies in `assets/responsive` and a list of them in `_data/images.json`.
 The post layout then offers the copies to the browser. The post itself needs no change.
 
+Large animations in posts
+-------------------------
+
+Use a GIF in the post. If it is over 500 KB, run `_images/video assets/<name>.gif`. It needs `ffmpeg`.
+It makes `<name>.mp4` and `<name>-poster.jpg`, and the post layout shows the video in place of the GIF.
+Keep the GIF. The feed uses it, and so does a browser that cannot play the video.
+
 Link preview images
 -------------------
 
