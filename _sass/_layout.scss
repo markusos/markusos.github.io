@@ -502,6 +502,14 @@ body {
   }
 }
 
+// On the right side of the line with the first date
+.page-indicator {
+  float: right;
+  margin: 0;
+  font-size: $small-font-size;
+  color: var(--muted-color);
+}
+
 /**
 * About header
 */

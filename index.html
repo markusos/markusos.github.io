@@ -4,7 +4,6 @@ layout: default
 
 <div class="home">
 
-  {% if paginator.page == 1 %}
   <header class="intro">
     <h1>Hi, I'm Markus</h1>
     <p>
@@ -12,10 +11,9 @@ layout: default
       with a few hardware projects and trips in between. <a href="{{ site.baseurl }}/about/">More about me</a>
     </p>
   </header>
-  {% else %}
-  <header class="post-header">
-    <h1 class="post-title">Blog, page {{ paginator.page }}</h1>
-  </header>
+
+  {% if paginator.page > 1 %}
+  <p class="page-indicator">Page {{ paginator.page }} of {{ paginator.total_pages }}</p>
   {% endif %}
 
   <ul class="post-list">

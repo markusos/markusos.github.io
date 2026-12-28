@@ -76,6 +76,15 @@ for (const [size, viewport] of Object.entries({
   });
 }
 
+test('each blog page shows the introduction, and later pages show their number', async ({ page }) => {
+  await page.goto('/');
+  const intro = await page.locator('.intro').textContent();
+  await expect(page.locator('.page-indicator')).toHaveCount(0);
+  await page.goto('/page/2/');
+  await expect(page.locator('.intro')).toHaveText(intro);
+  await expect(page.locator('.page-indicator')).toHaveText(/^Page 2 of \d+$/);
+});
+
 test('tag links are large enough for touch on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
