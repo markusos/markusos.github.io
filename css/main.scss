@@ -4,12 +4,14 @@
 @charset "utf-8";
 
 // Our variables
-$base-font-family:  Helvetica, Arial, sans-serif;
-$base-font-size:    16px;
-$small-font-size:   $base-font-size * 0.875;
-$base-line-height:  1.5;
+$base-font-family:  -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$code-font-family:  ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+$base-font-size:    17px;
+$small-font-size:   14px;
+$base-line-height:  1.65;
 
 $spacing-unit:      30px;
+$text-spacing:      18px; // Below paragraphs, lists and code
 
 // SCSS variables kept for compile-time computations only.
 // Runtime colors are managed via CSS custom properties below.
@@ -48,7 +50,7 @@ $blue-color-dark:   darken($blue-color, 25%);
   --surface-color:       #ffffff;
   --input-border-color:  #cccccc;
   --link-hover-color:    #{darken($blue-color-dark, 10%)};
-  --card-border-color:   #{$grey-color};
+  --code-background:     #f4f5f6;
 }
 
 // Dark mode overrides — applied via OS preference unless manually overridden
@@ -70,7 +72,7 @@ $blue-color-dark:   darken($blue-color, 25%);
   --surface-color:       #252525;
   --input-border-color:  #444444;
   --link-hover-color:    #a9cde2;
-  --card-border-color:   #484848;
+  --code-background:     #2e2e2e;
 }
 
 @media (prefers-color-scheme: dark) {

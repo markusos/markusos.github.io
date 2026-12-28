@@ -30,45 +30,45 @@ body {
  * Site header
  */
 
+$button-size: 44px;
+$button-inset: 13px; // Space between the edge of a button and its icon
+
 .site-header {
   min-height: 56px;
 
   .site-header-col-wrapper {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 4px;
+    // Align the icons, not the edges of the buttons, with the text
+    margin: 0 (-$button-inset);
   }
 
   .site-title {
-    font-size: 26px;
+    font-size: 20px;
+    font-weight: 600;
     line-height: 56px;
-    letter-spacing: -1px;
     white-space: nowrap;
     color: var(--blue-color-dark);
-
-    @include media-query(360px) {
-      font-size: 22px;
-    }
   }
 
   .site-actions {
     display: flex;
-    gap: 8px;
     margin-left: auto;
   }
 }
 
 .menu-button {
   flex: none;
-  height: 36px;
-  width: 36px;
+  height: $button-size;
+  width: $button-size;
   padding: 0;
   font-size: 18px;
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  border: 1px solid var(--blue-color-dark);
+  border: 0;
   border-radius: 6px;
   background: none;
 
@@ -238,6 +238,17 @@ body {
   padding: $spacing-unit 0;
 }
 
+// The main title of each page
+@mixin page-title {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+
+  @include media-query($on-palm) {
+    font-size: 28px;
+  }
+}
+
 .page-heading {
   font-size: 20px;
 }
@@ -322,13 +333,7 @@ body {
 }
 
 .post-title {
-  font-size: 36px;
-  letter-spacing: -1px;
-  line-height: 1.15;
-
-  @include media-query($on-laptop) {
-    font-size: 30px;
-  }
+  @include page-title;
 }
 
 .post-content {
@@ -341,7 +346,9 @@ body {
     padding-bottom: 4px;
   }
 
-  h2 {
+  // More space above a heading than below, so it belongs to the text that follows
+  > h2 {
+    margin: 40px 0 12px;
     font-size: 26px;
 
     @include media-query($on-laptop) {
@@ -349,7 +356,8 @@ body {
     }
   }
 
-  h3 {
+  > h3 {
+    margin: 32px 0 10px;
     font-size: 21px;
 
     @include media-query($on-laptop) {
@@ -357,12 +365,19 @@ body {
     }
   }
 
-  h4 {
+  > h4 {
+    margin: 28px 0 8px;
     font-size: 18px;
+  }
 
-    @include media-query($on-laptop) {
-      font-size: 17px;
-    }
+  // Two headings in a row
+  > h2 + h3,
+  > h3 + h4 {
+    margin-top: 0;
+  }
+
+  > :first-child {
+    margin-top: 0;
   }
 }
 
@@ -389,7 +404,7 @@ body {
     li {
       margin-bottom: 15px;
       padding: 10px;
-      border: 1px solid var(--card-border-color);
+      border: 1px solid var(--grey-color-light);
       border-radius: 6px;
       background-color: var(--bg-color-dark);
 
@@ -496,9 +511,8 @@ body {
   border-bottom: 1px solid var(--grey-color-light);
 
   h1 {
-    margin-bottom: 4px;
-    font-size: 28px;
-    line-height: 1.3;
+    @include page-title;
+    margin-bottom: 8px;
   }
 }
 
@@ -527,10 +541,8 @@ body {
   }
 
   h1 {
+    @include page-title;
     margin-bottom: 0;
-    font-size: 32px;
-    line-height: 1.2;
-    letter-spacing: -1px;
   }
 
   p {
@@ -553,10 +565,6 @@ body {
 
     img {
       width: 88px;
-    }
-
-    h1 {
-      font-size: 26px;
     }
   }
 }
@@ -588,8 +596,7 @@ body {
   }
 
   h1 {
-    font-size: 32px;
-    line-height: 1.2;
+    @include page-title;
     margin-bottom: 8px;
   }
 
@@ -602,9 +609,10 @@ body {
 .center-image {
     margin: 0 auto;
     display: block;
-    max-width: 90%;
+    max-width: 100%;
     width: auto;
     height: auto;
+    border-radius: 6px;
 }
 
 .app-grid {
@@ -732,7 +740,8 @@ ul.cloud {
   #search-input {
     width: 100%;
     padding: 10px;
-    font-size: 16px;
+    font-family: inherit;
+    font-size: $base-font-size;
     border: 1px solid var(--input-border-color);
     border-radius: 6px;
     background-color: var(--background-color);
@@ -756,7 +765,7 @@ ul.cloud {
     li {
       margin-bottom: 15px;
       padding: 10px;
-      border: 1px solid var(--card-border-color);
+      border: 1px solid var(--grey-color-light);
       border-radius: 6px;
       background-color: var(--bg-color-dark);
 

@@ -92,6 +92,14 @@ test('tag links are large enough for touch on a phone', async ({ page }) => {
   expect(Math.min(...heights)).toBeGreaterThanOrEqual(32);
 });
 
+test('header buttons are large enough for touch', async ({ page }) => {
+  await page.goto('/');
+  const sizes = await page.locator('.site-header .menu-button').evaluateAll(
+    (buttons) => buttons.map((button) => Math.min(button.offsetWidth, button.offsetHeight)));
+  expect(sizes.length).toBe(3);
+  expect(Math.min(...sizes)).toBeGreaterThanOrEqual(44);
+});
+
 test('without JavaScript, the menu button leads to the footer links', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await context.newPage();
