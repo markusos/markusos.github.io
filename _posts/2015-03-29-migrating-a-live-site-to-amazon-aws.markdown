@@ -2,7 +2,8 @@
 layout: post
 title:  "Migrating a live site to Amazon AWS"
 date:   2015-03-29 17:00:00
-categories: engage
+categories: work
+redirect_from: /engage/2015/03/29/migrating-a-live-site-to-amazon-aws.html
 tags:
     - Dev
     - Web

@@ -2,7 +2,8 @@
 layout: post
 title:  "Automatically solve Kuku-Kube with JavaScript"
 date:   2015-04-10 23:59:00
-categories: engage
+categories: projects
+redirect_from: /engage/2015/04/10/automatically-solve-kuku-kube-with-javascript.html
 tags:
     - Dev
     - JavaScript

@@ -29,6 +29,9 @@ $blue-color-dark:   darken($blue-color, 25%);
 
 // CSS custom properties — light mode defaults
 :root {
+  // "only" stops Safari Adaptive Dark Mode, which darkens the light theme
+  // even when the visitor selects it.
+  color-scheme: only light;
   --text-color:          #{$text-color};
   --background-color:    #{$background-color};
   --bg-color-dark:       #{$bg-color-dark};
@@ -49,7 +52,8 @@ $blue-color-dark:   darken($blue-color, 25%);
 
 // Dark mode overrides — applied via OS preference unless manually overridden
 @mixin dark-theme {
-  --text-color:          #d4d4d4;
+  color-scheme: dark;
+  --text-color:         #d4d4d4;
   --background-color:    #1e1e1e;
   --bg-color-dark:       #282828;
   --brand-color:         #5a9fd4;

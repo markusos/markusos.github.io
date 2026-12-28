@@ -1,5 +1,15 @@
 <footer class="site-footer">
 
+  <nav id="site-links" class="footer-links" aria-label="Footer">
+    {% for group in site.data.navigation %}
+      {% if group.footer %}
+        {% for link in group.links %}
+          {% include nav_link link=link %}
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+  </nav>
+
   <div class="footer-col-wrapper">
     <div class="footer-col  footer-col-1">
       <ul class="contact-list">
