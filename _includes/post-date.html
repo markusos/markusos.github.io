@@ -1,0 +1,6 @@
+{%- comment -%} post: the post to describe. {%- endcomment -%}
+<span class="post-date">
+  {{- include.post.date | date: "%b %-d, %Y" -}}
+  {%- if include.post.author %} • {{ include.post.author }}{% endif -%}
+  {%- if include.post.meta %} • {{ include.post.meta }}{% endif -%}
+</span>

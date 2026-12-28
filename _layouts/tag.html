@@ -14,13 +14,7 @@ layout: default
         {% assign tag_posts = site.tags[tag] %}
         <ul class="post-list">
             {% for post in tag_posts %}
-            <li>
-                <h2>
-                    <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-                </h2>
-
-                {% include post-meta.html post=post hide_tag=page.title %}
-            </li>
+            {% include post-list-item.html post=post hide_tag=page.title %}
             {% endfor %}
         </ul>
 

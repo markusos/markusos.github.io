@@ -78,6 +78,12 @@
       for (const { post } of related) {
         const li = document.createElement('li');
 
+        // Date
+        const date = document.createElement('div');
+        date.className = 'post-meta';
+        date.textContent = post.date;
+        li.appendChild(date);
+
         // Title
         const link = document.createElement('a');
         link.className = 'post-link';
@@ -85,14 +91,10 @@
         link.textContent = post.title;
         li.appendChild(link);
 
-        // Date and tags
-        const meta = document.createElement('div');
-        meta.className = 'post-meta';
-        const date = document.createElement('span');
-        date.className = 'post-date';
-        date.textContent = post.date;
-        meta.appendChild(date);
+        // Tags
         if (post.tags && post.tags.length > 0) {
+          const meta = document.createElement('div');
+          meta.className = 'post-meta';
           const tagsSpan = document.createElement('span');
           tagsSpan.className = 'tags';
           for (const tag of post.tags) {
@@ -101,9 +103,9 @@
             a.textContent = `# ${tag.toLowerCase()}`;
             tagsSpan.append(a, ' ');
           }
-          meta.append(' ', tagsSpan);
+          meta.appendChild(tagsSpan);
+          li.appendChild(meta);
         }
-        li.appendChild(meta);
 
         // Excerpt
         if (post.excerpt) {

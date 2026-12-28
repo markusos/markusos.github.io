@@ -63,6 +63,12 @@ document.addEventListener("DOMContentLoaded", function() {
                 results.forEach(item => {
                     const li = document.createElement('li');
 
+                    // Date
+                    const date = document.createElement('div');
+                    date.className = 'post-meta';
+                    date.textContent = item.date;
+                    li.appendChild(date);
+
                     // Post title
                     const a = document.createElement('a');
                     a.className = 'post-link';
@@ -70,15 +76,10 @@ document.addEventListener("DOMContentLoaded", function() {
                     a.textContent = decodeHtml(item.title);
                     li.appendChild(a);
 
-                    // Date and tags
-                    const meta = document.createElement('div');
-                    meta.className = 'post-meta';
-                    const date = document.createElement('span');
-                    date.className = 'post-date';
-                    date.textContent = item.date;
-                    meta.appendChild(date);
-
+                    // Tags
                     if (item.tags && item.tags.length > 0) {
+                        const meta = document.createElement('div');
+                        meta.className = 'post-meta';
                         const tagsSpan = document.createElement('span');
                         tagsSpan.className = 'tags';
                         item.tags.forEach(tag => {
@@ -87,10 +88,9 @@ document.addEventListener("DOMContentLoaded", function() {
                             tagLink.textContent = '# ' + tag.toLowerCase();
                             tagsSpan.append(tagLink, ' ');
                         });
-                        meta.append(' ', tagsSpan);
+                        meta.appendChild(tagsSpan);
+                        li.appendChild(meta);
                     }
-
-                    li.appendChild(meta);
 
                     // Post excerpt
                     const p = document.createElement('p');

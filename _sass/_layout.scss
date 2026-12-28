@@ -297,7 +297,8 @@ body {
       line-height: 1.3;
     }
 
-    > .post-meta {
+    // Tags, below the title
+    > h2 + .post-meta {
       margin-bottom: 10px;
     }
   }
@@ -308,7 +309,7 @@ body {
   color: var(--blue-color-dark);
 
   // Separator between the date and the tags on one line
-  .tags::before {
+  .post-date + .tags::before {
     content: "•";
     margin-right: 4px;
   }
@@ -317,10 +318,10 @@ body {
   @include media-query($on-palm) {
     .tags {
       display: block;
+    }
 
-      &::before {
-        content: none;
-      }
+    .post-date + .tags::before {
+      content: none;
     }
   }
 

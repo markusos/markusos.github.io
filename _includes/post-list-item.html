@@ -1,0 +1,21 @@
+{%- comment -%}
+  One post in a list: date, title, tags and excerpt.
+  post: the post to show.
+  hide_tag: optional tag to leave out.
+  read_more: set to true to add a "Read more" button.
+{%- endcomment -%}
+<li>
+  <div class="post-meta">{% include post-date.html post=include.post %}</div>
+
+  <h2>
+    <a class="post-link" href="{{ include.post.url | prepend: site.baseurl }}">{{ include.post.title }}</a>
+  </h2>
+
+  <div class="post-meta">{% include post-tags.html post=include.post hide_tag=include.hide_tag %}</div>
+
+  {{ include.post.excerpt }}
+
+  {% if include.read_more %}
+  <a class="btn btn-sm" href="{{ include.post.url | prepend: site.baseurl }}" role="button">Read more</a>
+  {% endif %}
+</li>

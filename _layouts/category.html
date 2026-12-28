@@ -9,13 +9,7 @@ layout: default
 
   <ul class="post-list">
     {% for post in site.categories[page.category] %}
-    <li>
-      <h2>
-        <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-      </h2>
-
-      {% include post-meta.html post=post %}
-    </li>
+    {% include post-list-item.html post=post %}
     {% endfor %}
   </ul>
 

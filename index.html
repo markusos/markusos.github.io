@@ -6,18 +6,7 @@ layout: default
 
   <ul class="post-list">
     {% for post in paginator.posts %}
-      <li>
-        <h2>
-          <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-        </h2>
-
-        {% include post-meta.html post=post %}
-        
-        {{ post.excerpt }}
-
-        <a class="btn btn-sm" href="{{ post.url | prepend: site.baseurl }}" role="button">Read more</a>
-
-      </li>
+      {% include post-list-item.html post=post read_more=true %}
     {% endfor %}
   </ul>
 
