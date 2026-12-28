@@ -30,9 +30,30 @@ permalink: /about/
 
 ## About Me
 
-Data Engineer with over 10 years of experience, passionate about crafting and maintaining high-volume data systems that drive business insights. Currently, I am a Principal Data Engineer at CipherHealth, where I collaborate on designing and implementing complex data pipelines. I am always looking for ways to optimize performance, integrate AI into our solutions, and enjoy mentoring engineers to deliver impactful solutions together.
+I have spent over a decade building software and data systems at [CipherHealth](https://cipherhealth.com/), from full-stack engineer to Principal Data Engineer. I design and build ELT pipelines, Snowflake data models and the analytics layer for healthcare data. More recently, I also build the platform that runs AI apps, workflows and agents on top of that data. I set the technical direction and stay hands-on with the design, the code and the reviews, although AI agents now do most of the typing.
 
-I am proficient in a broad spectrum of technologies, including Python, SQL, MongoDB, Ruby, JavaScript, Apache Airflow, dbt, PostgreSQL, Snowflake and Terraform. I believe in learning from others and continually improving my skills to better serve our team's goals.
+I like problems that cross boundaries: from the application that creates the data, through the pipeline and the warehouse, to the person who needs an answer. Outside work I build [small projects](/projects/) and write about what I learn.
+
+## Work
+
+### CipherHealth
+
+CipherHealth makes software that hospitals use to follow up with patients and to improve care during their stay. I have worked on most layers of it:
+
+- **AI platform:** I lead the engineering effort for [CipherDelta](https://www.cipherhealth.com/products/ai-infrastructure), a platform where teams build and run apps, workflows and agents, with access control and approvals built in. It runs on TypeScript, Node and Google Cloud.
+- **Data platform:** I lead the architecture of the pipelines and models behind our analytics and reporting. Airflow moves data from MongoDB to Snowflake, and dbt turns it into tested models.
+- **Product engineering:** I started as a full-stack engineer on the main Ruby on Rails application. I was the lead developer of the Digital Rounding product, which was ranked first in its category in the [2019 Best in KLAS report](https://klasresearch.com/best-in-klas-ranking/digital-rounding/2019/340).
+
+### Before CipherHealth
+
+- **Engage, Washington, DC:** As a developer at this digital agency, now part of Forbes Tate Partners, I built custom sites and API integrations with Laravel, Django and WordPress. I also managed the hosting on AWS. Examples are a [move to a load-balanced AWS setup](/work/2015/03/29/migrating-a-live-site-to-amazon-aws.html) and [OverView](/work/2015/03/04/introducing-overview.html), a project view for Basecamp.
+- **[Trustly](https://www.trustly.com/), Stockholm:** I built and maintained bank integrations, and parts of the Java framework behind them, for a payment system that processed millions of transactions across Europe.
+
+## Tools
+
+- **Data:** Snowflake, dbt, Airflow, MongoDB, PostgreSQL, SQL
+- **Languages:** Python, TypeScript, JavaScript, Ruby
+- **Infrastructure:** Google Cloud, Docker, Terraform
 
 ## Education
 
