@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "5 days with Jules: Evaluating Google's AI coding assistant"
+image: /assets/previews/five-days-with-jules.jpg
 date:   2025-05-24 12:00:00
 categories: projects
 tags:

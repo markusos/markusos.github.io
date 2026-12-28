@@ -1,0 +1,92 @@
+// Draw a 1200 x 630 card for each post: the title, and the first image of the post if it has one.
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('@playwright/test');
+
+const SITE = '/site';
+const TYPES = { '.png': 'png', '.gif': 'gif', '.jpg': 'jpeg', '.jpeg': 'jpeg' };
+const GRID_SIZE = 6;
+
+const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+function readPost(file) {
+  const source = fs.readFileSync(path.join(SITE, '_posts', file), 'utf8');
+  const [, frontMatter, body] = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const field = (name) => frontMatter.match(new RegExp(`^${name}:\\s*"?(.*?)"?\\s*$`, 'm'))[1];
+  return {
+    slug: file.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.\w+$/, ''),
+    title: field('title'),
+    topic: field('categories'),
+    // A Set, because an image that links to itself appears two times.
+    images: [...new Set([...body.matchAll(/(?:src="|\]\(\{\{\s*site\.url\s*\}\})(\/assets\/[^")\s]+\.(?:png|gif|jpe?g))/g)]
+      .map((match) => match[1]))],
+  };
+}
+
+function imageTag(url) {
+  const type = TYPES[path.extname(url)];
+  const data = fs.readFileSync(path.join(SITE, url)).toString('base64');
+  return `<img class="${type}" src="data:image/${type};base64,${data}">`;
+}
+
+function panel(images) {
+  if (images.length === 0) return '';
+  // A post with many small images gets a grid.
+  if (images.length >= GRID_SIZE) {
+    return `<div class="panel grid">${images.slice(0, GRID_SIZE).map(imageTag).join('')}</div>`;
+  }
+  return `<div class="panel">${imageTag(images[0])}</div>`;
+}
+
+const card = ({ title, topic, images }) => `<!DOCTYPE html>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { display: flex; width: 1200px; height: 630px; background: #fdfdfd; color: #111;
+    font-family: Helvetica, Arial, sans-serif; border-top: 14px solid #337ab7; }
+  .text { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 56px 56px 52px 64px; }
+  .topic { color: #337ab7; font-size: 28px; font-weight: bold; text-transform: capitalize; }
+  h1 { margin: auto 0; font-size: 68px; line-height: 1.15; text-wrap: balance; }
+  h1 span { white-space: nowrap; }
+  .site { font-size: 28px; color: #555; }
+  .panel { width: 520px; height: 100%; background: #eef3f8; display: flex; align-items: center; justify-content: center; }
+  .panel img, .panel canvas { width: 100%; height: 100%; object-fit: contain; padding: 32px; }
+  .panel .jpeg { object-fit: cover; padding: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: center; justify-items: center; }
+  .grid img, .grid canvas { width: 184px; height: 184px; padding: 0; }
+</style>
+<div class="text">
+  <p class="topic">${escape(topic)}</p>
+  <h1>${title.split(' ').map((word) => `<span>${escape(word)}</span>`).join(' ')}</h1>
+  <p class="site">Markus Östberg · ostberg.dev</p>
+</div>
+${panel(images)}`;
+
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  for (const file of fs.readdirSync(path.join(SITE, '_posts')).sort()) {
+    const post = readPost(file);
+    await page.setContent(card(post), { waitUntil: 'load' });
+    await page.evaluate(async () => {
+      const images = [...document.images];
+      await Promise.all(images.map((image) => image.decode()));
+      // A canvas shows the first frame of an animation, so each run gives the same card.
+      for (const image of images.filter((item) => item.className === 'gif')) {
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        canvas.getContext('2d').drawImage(image, 0, 0);
+        image.replaceWith(canvas);
+      }
+      // Make a long title smaller until it fits.
+      const title = document.querySelector('h1');
+      for (let size = 68; size > 32; size -= 2) {
+        title.style.fontSize = `${size}px`;
+        if (title.offsetHeight <= 330 && title.scrollWidth <= title.clientWidth) break;
+      }
+    });
+    await page.screenshot({ path: `/previews/${post.slug}.jpg`, type: 'jpeg', quality: 85 });
+    console.log(`assets/previews/${post.slug}.jpg`);
+  }
+  await browser.close();
+})();

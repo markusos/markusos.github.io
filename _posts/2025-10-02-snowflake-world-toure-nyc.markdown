@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Snowflake World Tour NYC: Beyond the Warehouse and into AI"
+image: /assets/previews/snowflake-world-toure-nyc.jpg
 date:   2025-10-02 23:00:00
 categories: work
 tags:

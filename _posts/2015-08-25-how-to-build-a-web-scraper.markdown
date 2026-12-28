@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "How to build a Web scraper with DOM parsing in 10 minutes"
+image: /assets/previews/how-to-build-a-web-scraper.jpg
 date:   2015-08-25 22:30:00
 categories: projects
 tags:

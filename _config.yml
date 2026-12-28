@@ -28,11 +28,17 @@ collections:
     output: true
 
 defaults:
-  # Image for link previews. A post can set its own "image".
+  # Image for link previews. Posts set their own "image". Make it with _previews/run.
   - scope:
       path: ''
     values:
       image: /assets/me.jpeg
+  - scope:
+      path: ''
+      type: posts
+    values:
+      twitter:
+        card: summary_large_image # The preview images of posts are wide
   - scope:
       path: ''
       type: post_tags

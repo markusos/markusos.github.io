@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "MongoDB.local NYC: Embracing the AI Era with New Tools"
+image: /assets/previews/mongodb-local-nyc.jpg
 date:   2025-09-17 23:00:00
 categories: work
 tags:

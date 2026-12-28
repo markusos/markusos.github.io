@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Snowflake Key-Pair Authentication migration"
+image: /assets/previews/snowflake-key-pair-authentication.jpg
 date:   2025-01-25 00:00:00
 categories: projects
 tags:

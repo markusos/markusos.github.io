@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Migrating a live site to Amazon AWS"
+image: /assets/previews/migrating-a-live-site-to-amazon-aws.jpg
 date:   2015-03-29 17:00:00
 categories: work
 redirect_from: /engage/2015/03/29/migrating-a-live-site-to-amazon-aws.html

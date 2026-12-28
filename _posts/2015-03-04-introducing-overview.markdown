@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Introducing OverView for Basecamp"
+image: /assets/previews/introducing-overview.jpg
 date:   2015-03-04 17:00:00
 categories: work
 redirect_from: /engage/2015/03/04/introducing-overview.html

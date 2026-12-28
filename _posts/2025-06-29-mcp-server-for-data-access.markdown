@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "MCP Server for Data Access: The Future of Analytics?"
+image: /assets/previews/mcp-server-for-data-access.jpg
 date:   2025-06-29 23:00:00
 categories: projects
 tags:

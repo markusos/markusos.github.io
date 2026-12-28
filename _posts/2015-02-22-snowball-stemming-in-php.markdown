@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Snowball stemming in PHP"
+image: /assets/previews/snowball-stemming-in-php.jpg
 date:   2015-02-22 17:00:00
 categories: projects
 tags:

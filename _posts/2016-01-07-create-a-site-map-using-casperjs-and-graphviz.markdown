@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Create a site map using CasperJS and Graphviz"
+image: /assets/previews/create-a-site-map-using-casperjs-and-graphviz.jpg
 date:   2016-01-07 22:30:00
 categories: projects
 tags:

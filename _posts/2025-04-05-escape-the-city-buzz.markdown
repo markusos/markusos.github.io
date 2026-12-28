@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Escape the City Buzz: A Cozy Catskills Getaway"
+image: /assets/previews/escape-the-city-buzz.jpg
 date:   2025-04-05 19:00:00
 categories: travel
 tags:

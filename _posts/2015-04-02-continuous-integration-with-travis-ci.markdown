@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Continuous integration with Travis CI"
+image: /assets/previews/continuous-integration-with-travis-ci.jpg
 date:   2015-04-02 17:00:00
 categories: projects
 tags:
