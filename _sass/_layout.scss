@@ -597,7 +597,7 @@ body {
         p {
             margin: 4px 0 0;
             font-size: $small-font-size;
-            color: $grey-color;
+            color: var(--grey-color-dark);
         }
     }
 }
