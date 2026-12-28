@@ -183,7 +183,7 @@ body {
     border-radius: 6px;
 
     &:hover {
-      color: var(--blue-color-dark);
+      color: var(--link-hover-color);
       background-color: var(--grey-color-light);
       text-decoration: none;
     }
@@ -303,12 +303,22 @@ body {
     padding: 0px 4px;
     border: 1px solid var(--grey-color-light);
     margin-right: 2px;
-    color: var(--blue-color);
+    color: var(--blue-color-dark);
     text-decoration: none;
     border-radius: 6px;
 
     &:hover {
+      color: var(--link-hover-color);
       background-color: var(--grey-color-light);
+    }
+
+    // Larger touch targets, with space between them
+    @include media-query($on-palm) {
+      min-width: 40px;
+      margin: 4px 6px 4px 0;
+      padding: 0 8px;
+      line-height: 32px;
+      text-align: center;
     }
   }
 }
@@ -376,7 +386,7 @@ body {
   .related-posts-title {
     font-size: 16px;
     font-weight: 400;
-    color: var(--grey-color);
+    color: var(--grey-color-dark);
     margin-bottom: $spacing-unit / 2;
   }
 
@@ -446,12 +456,13 @@ body {
     display: block;
     padding: 5px 10px;
     border: 1px solid var(--grey-color-light);
-    color: var(--blue-color);
+    color: var(--blue-color-dark);
     text-decoration: none;
     border-radius: 6px;
   }
 
   a:hover {
+    color: var(--link-hover-color);
     background-color: var(--grey-color-light);
   }
 
@@ -463,6 +474,7 @@ body {
 
   .disabled a {
     pointer-events: none;
+    color: var(--grey-color);
     background-color: var(--grey-color-light);
   }
 }
@@ -574,12 +586,13 @@ body {
   display: inline-block;
   padding: 5px 10px;
   border: 1px solid var(--grey-color-light);
-  color: var(--blue-color);
+  color: var(--blue-color-dark);
   text-decoration: none;
   border-radius: 6px;
   font-size: $small-font-size;
 
   &:hover {
+    color: var(--link-hover-color);
     background-color: var(--grey-color-light);
     text-decoration: none;
   }
