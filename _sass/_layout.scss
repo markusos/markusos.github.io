@@ -31,7 +31,7 @@ body {
  */
 
 $button-size: 44px;
-$button-inset: 13px; // Space between the edge of a button and its icon
+$button-inset: 13px; // This is the space between the edge of a button and its icon.
 
 .site-header {
   min-height: 56px;
@@ -40,7 +40,7 @@ $button-inset: 13px; // Space between the edge of a button and its icon
     display: flex;
     align-items: center;
     gap: 4px;
-    // Align the icons, not the edges of the buttons, with the text
+    // This aligns the icons, not the edges of the buttons, with the text.
     margin: 0 (-$button-inset);
   }
 
@@ -238,7 +238,7 @@ $button-inset: 13px; // Space between the edge of a button and its icon
   padding: $spacing-unit 0;
 }
 
-// The main title of each page
+// This is the style of the main title on each page.
 @mixin page-title {
   font-size: 32px;
   line-height: 1.2;
@@ -346,7 +346,7 @@ $button-inset: 13px; // Space between the edge of a button and its icon
     padding-bottom: 4px;
   }
 
-  // More space above a heading than below, so it belongs to the text that follows
+  // A heading has more space above than below, so it belongs to the text that follows.
   > h2 {
     margin: 40px 0 12px;
     font-size: 26px;
@@ -370,7 +370,7 @@ $button-inset: 13px; // Space between the edge of a button and its icon
     font-size: 18px;
   }
 
-  // Two headings in a row
+  // A heading directly after another heading needs no extra space.
   > h2 + h3,
   > h3 + h4 {
     margin-top: 0;
@@ -516,7 +516,7 @@ $button-inset: 13px; // Space between the edge of a button and its icon
   }
 }
 
-// On the right side of the line with the first date
+// The page number is on the right side of the line with the first date.
 .page-indicator {
   float: right;
   margin: 0;
