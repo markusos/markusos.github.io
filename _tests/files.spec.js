@@ -1,0 +1,56 @@
+// Checks on the built files. They need no browser.
+const { test, expect } = require('@playwright/test');
+const { ORIGIN, exists, pages, posts, redirects } = require('./site');
+
+test('the build has the expected kinds of pages', () => {
+  expect(posts.length).toBeGreaterThan(0);
+  expect(redirects.length).toBeGreaterThan(0);
+  for (const url of ['/', '/about/', '/projects/', '/work/', '/travel/', '/tags/', '/search/', '/404.html']) {
+    expect(pages.map((page) => page.url)).toContain(url);
+  }
+});
+
+test('internal links and files exist', () => {
+  const broken = [];
+  for (const page of pages) {
+    const body = page.html.replace(/<(script|pre)\b[\s\S]*?<\/\1>/g, '');
+    for (const [, url] of body.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+      const internal = url.startsWith('/') && !url.startsWith('//');
+      if ((internal || url.startsWith(ORIGIN)) && !exists(url)) broken.push(`${page.url} -> ${url}`);
+    }
+  }
+  expect(broken).toEqual([]);
+});
+
+test('old URLs redirect to a page that exists', () => {
+  for (const { url, html } of redirects) {
+    const target = html.match(/rel="canonical" href="([^"]+)"/)[1];
+    expect(exists(target), `${url} -> ${target}`).toBe(true);
+  }
+});
+
+test('posts with math load KaTeX, and other pages do not', () => {
+  const wrong = pages.filter(({ html }) => {
+    const text = html.replace(/<(script|pre|code)\b[\s\S]*?<\/\1>/g, '');
+    const hasMath = /\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/.test(text);
+    return hasMath !== html.includes('/dist/katex.min.js');
+  });
+  expect(wrong.map((page) => page.url), 'Check "math: true" in the front matter').toEqual([]);
+});
+
+test('post images have a size and a description', () => {
+  const wrong = posts.flatMap(({ url, html }) =>
+    [...html.matchAll(/<img\b[^>]*>/g)]
+      .map(([tag]) => tag)
+      .filter((tag) => !(/\swidth="\d+"/.test(tag) && /\sheight="\d+"/.test(tag) && /\salt="[^"]+"/.test(tag)))
+      .map((tag) => `${url}: ${tag}`));
+  expect(wrong).toEqual([]);
+});
+
+test('pages have link preview tags', () => {
+  for (const { url, html } of pages) {
+    for (const property of ['og:title', 'og:description', 'og:image']) {
+      expect(html, `${property} on ${url}`).toMatch(new RegExp(`property="${property}" content="[^"]+"`));
+    }
+  }
+});

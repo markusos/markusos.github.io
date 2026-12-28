@@ -1,0 +1,8 @@
+{
+  "name": "site-tests",
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "1.56.0",
+    "axe-core": "4.10.3"
+  }
+}
