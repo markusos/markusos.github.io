@@ -3,6 +3,7 @@ layout: post
 title:  "Content Recommendation on GitHub Pages with TF-IDF"
 date:   2026-04-07 12:00:00
 categories: projects
+math: true
 tags:
     - Dev
     - Search
@@ -13,7 +14,7 @@ tags:
 
 In a [previous post]({{ site.baseurl }}/projects/2025/02/16/adding-search-to-github-pages.html) I added client-side search to this blog using a pre-built search index and TF-IDF scoring. The same index turns out to be all you need to build a related posts feature too, with no changes to the Jekyll build.
 
-[![Related Pages]({{site.url}}/assets/related-pages.png){: .center-image }]({{site.url}}/assets/related-pages.png)
+[![Related Pages]({{site.url}}/assets/related-pages.png){: .center-image width="1800" height="1229" }]({{site.url}}/assets/related-pages.png)
 
 
 ## What is TF-IDF?

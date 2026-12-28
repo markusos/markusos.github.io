@@ -4,8 +4,28 @@ title: Search
 permalink: /search/
 ---
 
+<header class="post-header">
+  <h1 class="post-title">Search</h1>
+</header>
+
 <div id="search" data-baseurl="{{ site.baseurl }}">
-  <input type="text" id="search-input" placeholder="Search articles..." autofocus>
+  <input type="search" id="search-input" placeholder="Search articles..." aria-label="Search articles" autofocus>
+
+  <div id="search-suggestions">
+    <h2>Topics</h2>
+    <ul class="link-list">
+      {% for group in site.data.navigation %}{% if group.title == "Topics" %}{% for link in group.links %}
+      <li>{% include nav_link link=link %}</li>
+      {% endfor %}{% endif %}{% endfor %}
+    </ul>
+
+    <h2>Recent posts</h2>
+    <ul class="link-list">
+      {% for post in site.posts limit: 5 %}
+      <li><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
 </div>
 
 <script src="{{ site.baseurl }}/assets/js/search.js"></script>

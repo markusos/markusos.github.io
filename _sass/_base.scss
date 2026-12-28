@@ -36,6 +36,7 @@ ul, ol, dl, figure,
  */
 img {
   max-width: 100%;
+  height: auto;
   vertical-align: middle;
 }
 
@@ -68,7 +69,7 @@ li {
  * Headings
  */
 h1, h2, h3, h4, h5, h6 {
-  font-weight: 300;
+  font-weight: 600;
 }
 
 /**
@@ -90,6 +91,21 @@ a {
   &.btn-primary {
     color: #FFF;
   }
+}
+
+// Underline links in running text, so that color is not the only sign
+main p a,
+.post-content > ul:not([class]) a,
+.post-content > ol:not([class]) a,
+.post-content td a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+// The body weight is 300, so the default "bolder" gives only 400
+strong,
+b {
+  font-weight: 600;
 }
 
 /**

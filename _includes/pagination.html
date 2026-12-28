@@ -1,7 +1,7 @@
 <!-- Pagination links -->
 
 {% if paginator.total_pages > 1 %}
-<nav>
+<nav aria-label="Pages">
   <ul class="pagination pagination-sm">
     
     {% if paginator.previous_page %}
@@ -11,12 +11,12 @@
         </a>
       </li>
     {% else %}
-      <li class="disabled"><a href="#" aria-label="Previous"><span aria-hidden="true">&laquo;</span></a></li>
+      <li class="disabled" aria-hidden="true"><span>&laquo;</span></li>
     {% endif %}
 
     {% for page in (1..paginator.total_pages) %}
       {% if page == paginator.page %}
-        <li class="active"><a href="#">{{ page }}</a></li>
+        <li class="active"><span aria-current="page">{{ page }}</span></li>
       {% elsif page == 1 %}
         <li><a href="{{ '/' | prepend: site.baseurl | replace: '//', '/' }}">{{ page }}</a></li>
       {% else %}
@@ -31,7 +31,7 @@
       </a>
     </li>
     {% else %}
-      <li class="disabled"><a href="#" aria-label="Next"><span aria-hidden="true">&raquo;</span></a></li>
+      <li class="disabled" aria-hidden="true"><span>&raquo;</span></li>
     {% endif %}
 
   </ul>

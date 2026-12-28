@@ -4,6 +4,20 @@ layout: default
 
 <div class="home">
 
+  {% if paginator.page == 1 %}
+  <header class="intro">
+    <h1>Hi, I'm Markus</h1>
+    <p>
+      I am a Principal Data Engineer at CipherHealth. I write about data, AI and web development,
+      with a few hardware projects and trips in between. <a href="{{ site.baseurl }}/about/">More about me</a>
+    </p>
+  </header>
+  {% else %}
+  <header class="post-header">
+    <h1 class="post-title">Blog, page {{ paginator.page }}</h1>
+  </header>
+  {% endif %}
+
   <ul class="post-list">
     {% for post in paginator.posts %}
       {% include post-list-item.html post=post %}

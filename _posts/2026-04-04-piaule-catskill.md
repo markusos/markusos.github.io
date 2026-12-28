@@ -14,7 +14,7 @@ We'd been eyeing [Piaule Catskill](https://www.piaule.com/) for a while. Friends
 
 Piaule bills itself as a "landscape hotel," and once you arrive it's clear why. The property sits on a west-facing hill overlooking the Catskill Escarpment, with 24 individual cabins scattered along footpaths through the woods. The design draws from Japanese and Scandinavian influences: clean lines, untreated cedar, warm white oak. The whole thing feels like it belongs in the landscape rather than being imposed on it.
 
-[![Piaule Cabin]({{site.url}}/assets/piaule-cabin.jpg){: .center-image }]({{site.url}}/assets/piaule-cabin.jpg)
+[![Piaule Cabin]({{site.url}}/assets/piaule-cabin.jpg){: .center-image width="1400" height="1400" }]({{site.url}}/assets/piaule-cabin.jpg)
 
 The standout feature of each cabin is the massive sliding glass wall facing west, essentially a 10-by-13-foot window that opens up completely. We had light rain on and off during our stay, and honestly it only made the cabin experience better. Lying in bed listening to the rain tap against the cedar while looking out at the misty mountains was the kind of reset we needed.
 
@@ -22,7 +22,7 @@ The standout feature of each cabin is the massive sliding glass wall facing west
 
 A short walk downhill from the cabins takes you to the [spa](https://www.piaule.com/spa), tucked beneath a green roof and almost hidden in the hillside. The facilities are laid out as a progressive circuit: hot pool, mineral plunge, cedar sauna, and a bluestone steam room. We used it multiple times during our stay, and for the most part we were the only ones there. Midweek perks.
 
-[![Piaule Spa]({{site.url}}/assets/piaule-spa.jpg){: .center-image }]({{site.url}}/assets/piaule-spa.jpg)
+[![Piaule Spa]({{site.url}}/assets/piaule-spa.jpg){: .center-image width="1400" height="1400" loading="lazy" }]({{site.url}}/assets/piaule-spa.jpg)
 
 The main jet pool has an uninterrupted view out toward the escarpment. We spent one afternoon just sitting there watching rain clouds drift across the valley, slowly dissolving and reforming over the ridgeline. One of those moments where you stop thinking about everything else. The spa is only open to overnight guests, which keeps it peaceful and unhurried.
 
@@ -30,7 +30,7 @@ The main jet pool has an uninterrupted view out toward the escarpment. We spent 
 
 Our first evening, we had dinner at the [on-site restaurant](https://www.piaule.com/restaurant). The dining room is oak and glass, with the entire western wall open to the view. We worked through a three-course prix fixe menu by Chef Ryan Tate, who previously earned a Michelin star at Le Restaurant in Tribeca. The menu changes with the seasons and leans heavily on local farms. Everything we had was thoughtfully prepared, inventive without being fussy.
 
-[![View from Piaule]({{site.url}}/assets/piaule-view.jpg){: .center-image }]({{site.url}}/assets/piaule-view.jpg)
+[![View from Piaule]({{site.url}}/assets/piaule-view.jpg){: .center-image width="1400" height="1400" loading="lazy" }]({{site.url}}/assets/piaule-view.jpg)
 
 What made it feel truly special was the intimacy. There were only one other couple dining with us that night, which gave the whole experience a sense of calm and exclusivity. It almost felt like we had the hotel to ourselves.
 

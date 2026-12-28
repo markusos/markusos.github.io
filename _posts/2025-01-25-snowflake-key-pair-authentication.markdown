@@ -11,7 +11,7 @@ tags:
 
 Snowflake is implementing an important security enhancement by phasing out the use of usernames and passwords for authentication in November 2025. This change necessitates a transition to a more secure authentication method known as Key-Pair Authentication. This change was announced on the [Snowflake Blog](https://www.snowflake.com/en/blog/blocking-single-factor-password-authentification/) and is part of Snowflake's ongoing commitment to enhancing security and protecting sensitive data.
 
-![Snowflake]({{site.url}}/assets/snowflake_security.png){: .center-image }
+![Snowflake]({{site.url}}/assets/snowflake_security.png){: .center-image width="300" height="300" }
 
 ### Understanding the Transition
 

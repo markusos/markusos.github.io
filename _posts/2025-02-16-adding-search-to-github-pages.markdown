@@ -13,7 +13,7 @@ tags:
 
 Adding search to a blog hosted on GitHub Pages can present some unique challenges. Because GitHub Pages doesn't support server-side code, traditional server-side search engines are off the table. This means we need to explore alternative approaches, primarily client-side solutions or leveraging third-party search services. In this post, we'll delve into how to implement a basic yet effective client-side search engine using the powerful combination of Jekyll and JavaScript. The implementation will involve pre-processing the blog content during the Jekyll build process to create a search index, enabling fast and efficient searching directly within the user's browser.
 
-[![Search]({{site.url}}/assets/search.png){: .center-image }]({{site.url}}/assets/search.png)
+[![Search]({{site.url}}/assets/search.png){: .center-image width="1800" height="1237" }]({{site.url}}/assets/search.png)
 
 ## Why Client-Side Search?
 

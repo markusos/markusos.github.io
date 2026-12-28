@@ -25,7 +25,7 @@ The good news is that servers are isolated from each other, ensuring they cannot
 
 To test this concept, I built an MCP server using the FastMCP framework with a DuckDB backend optimized for analytics requests. The server provides access to the full 2024 NYC 311 service requests dataset, comprising 3.5 million records with detailed location data (borough, ZIP, latitude/longitude), request specifics, and temporal information. 
 
-[![MCP Architecture]({{site.url}}/assets/mcp.png){: .center-image }]({{site.url}}/assets/mcp.png)
+[![MCP Architecture]({{site.url}}/assets/mcp.png){: .center-image width="722" height="232" }]({{site.url}}/assets/mcp.png)
 
 The core functionality centers around a `query_data` tool that executes read-only SELECT queries, plus a `schema` resource that provides table structure information. Security guardrails block SQL operations altering data (DROP, DELETE, UPDATE, INSERT, ALTER, CREATE, TRUNCATE, EXEC) and enforce LIMIT clauses for SELECT * queries. This allows the LLM to safely explore the dataset without risking accidental data corruption or excessive resource usage.
 
@@ -56,7 +56,7 @@ After setting up the MCP configuration and loading Google's `gemma-3-27b` LLM mo
 
 The assistant successfully analyzed complaint patterns, handled missing data gracefully, and even generated simple aggregations on demand. While these capabilities—basic text-to-SQL conversion and query execution—are impressive, MCP provides a crucial advantage: it establishes a standardized framework for LLMs to interact seamlessly with multiple tools, diverse data sources, and complex workflows.
 
-[![MCP Usage in LM Studio]({{site.url}}/assets/mcp_use_lm_studio.png){: .center-image }]({{site.url}}/assets/mcp_use_lm_studio.png)
+[![MCP Usage in LM Studio]({{site.url}}/assets/mcp_use_lm_studio.png){: .center-image width="1800" height="1077" loading="lazy" }]({{site.url}}/assets/mcp_use_lm_studio.png)
 
 During testing of the MCP server with LM Studio and the `google/gemma-3-27b` model, the AI assistant successfully generated SQL to aggregate data, such as identifying the Zip codes with the most service requests in Brooklyn. When encountering invalid column names, the LLM utilized the schema resource to understand the correct structure and re-queried the data. This highlights how LLMs can leverage structured metadata and iterative refinement to enhance query accuracy, representing a significant advancement beyond basic text-to-SQL conversion.
 

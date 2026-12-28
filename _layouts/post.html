@@ -15,19 +15,19 @@ layout: default
     {{ content }}
   </article>
 
-  <nav class="post-nav">
-    <ul class="pagination">
-      {% if page.next %}
-        <li><a href="{{ page.next.url | prepend: site.baseurl }}" aria-label="Next">&laquo;</a></li>
-      {% else %}
-        <li class="disabled"><a href="#" aria-label="Next">&laquo;</a></li>
-      {% endif %}
-      {% if page.previous %}
-        <li><a href="{{ page.previous.url | prepend: site.baseurl }}" aria-label="Previous">&raquo;</a></li>
-      {% else %}
-        <li class="disabled"><a href="#" aria-label="Previous">&raquo;</a></li>
-      {% endif %}
-    </ul>
+  <nav class="post-nav" aria-label="Posts">
+    {% if page.next %}
+    <a class="post-nav-newer" href="{{ page.next.url | prepend: site.baseurl }}">
+      <span class="post-nav-label">&larr; Newer post</span>
+      {{ page.next.title }}
+    </a>
+    {% endif %}
+    {% if page.previous %}
+    <a class="post-nav-older" href="{{ page.previous.url | prepend: site.baseurl }}">
+      <span class="post-nav-label">Older post &rarr;</span>
+      {{ page.previous.title }}
+    </a>
+    {% endif %}
   </nav>
 
   {% include related-posts.html %}
