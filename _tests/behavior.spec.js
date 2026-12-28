@@ -128,6 +128,12 @@ test.describe('animations', () => {
     HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('', name));
   };
 
+  test('open the video, not the GIF, from a link', async ({ request }) => {
+    const html = await (await request.get(url)).text();
+    expect(html.match(/<a href="[^"]+\.mp4"><video /g)).toHaveLength(2);
+    expect(html).not.toMatch(/href="[^"]+\.gif"/);
+  });
+
   test('stay still and get buttons if the reader wants less motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(url);
@@ -147,7 +153,7 @@ test.describe('animations', () => {
     await page.addInitScript(failPlay, 'NotSupportedError');
     await page.goto(url);
     await expect(page.locator('.post-content video')).toHaveCount(0);
-    await expect(page.locator('.post-content img[src$="heatmap_by_hour.gif"]')).toBeVisible();
+    await expect(page.locator('.post-content a[href$="heatmap_by_hour.gif"] img[src$="heatmap_by_hour.gif"]')).toBeVisible();
   });
 });
 

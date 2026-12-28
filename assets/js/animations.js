@@ -16,6 +16,8 @@
     image.className = video.className;
     image.width = video.getAttribute('width');
     image.height = video.getAttribute('height');
+    const link = video.closest('a');
+    if (link) link.href = image.src;
     video.replaceWith(image);
   }
 
