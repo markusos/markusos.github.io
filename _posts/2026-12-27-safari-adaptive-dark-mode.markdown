@@ -10,7 +10,7 @@ tags:
     - JavaScript
 ---
 
-This site has a switch for light and dark mode. This week it stopped working on my iPhone. I could select light mode on the home page, but the About page came up dark, and the switch did nothing. The cause was not in my code. It was a new feature in Safari 27.3, which Apple released with iOS 27.3 on December 14, 2026. The fix is one line of CSS.
+This site has a switch for light and dark mode. This week I noticed that it did not work on my iPhone. I could select light mode on the home page, but the About page came up dark, and the switch did nothing. The cause was not in my code. It was a new feature in Safari 27.3, which Apple released with iOS 27.3 on December 14, 2026. The fix is one line of CSS.
 
 ## The Symptoms
 
