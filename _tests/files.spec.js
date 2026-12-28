@@ -1,7 +1,7 @@
 // Checks on the built files. They need no browser.
 const fs = require('fs');
 const { test, expect } = require('@playwright/test');
-const { ORIGIN, exists, pages, posts, redirects } = require('./site');
+const { ORIGIN, exists, pages, posts, redirects, size } = require('./site');
 
 test('the build has the expected kinds of pages', () => {
   expect(posts.length).toBeGreaterThan(0);
@@ -52,6 +52,23 @@ test('post images have a size and a description', () => {
       .filter((tag) => !(/\swidth="\d+"/.test(tag) && /\sheight="\d+"/.test(tag) && /\salt="[^"]+"/.test(tag)))
       .map((tag) => `${url}: ${tag}`));
   expect(wrong).toEqual([]);
+});
+
+test('large post images have smaller copies', () => {
+  // _images/images.js uses the same limit.
+  const large = posts.flatMap(({ url, html }) =>
+    [...html.matchAll(/<img\b[^>]*\ssrc="([^"]+\.(?:png|jpe?g))"[^>]*>/g)]
+      .filter(([, src]) => size(src) > 80 * 1024)
+      .map(([tag, src]) => ({ url, src, srcset: (tag.match(/\ssrcset="([^"]+)"/) || [])[1] })));
+  expect(large.length).toBeGreaterThan(0);
+  for (const { url, src, srcset } of large) {
+    expect(srcset, `Run _images/run for ${src} in ${url}`).toBeTruthy();
+    for (const copy of srcset.split(', ')) {
+      const [file] = copy.split(' ');
+      expect(exists(file), `${url} -> ${file}`).toBe(true);
+      expect(size(file), `${file} is not smaller than ${src}`).toBeLessThan(size(src));
+    }
+  }
 });
 
 test('each post has its own preview image', () => {

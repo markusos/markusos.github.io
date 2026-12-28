@@ -1,0 +1,15 @@
+{%- comment -%}
+  Post content with smaller copies for its large images. The browser selects a copy that fits the screen.
+  html: the content of the post.
+  _images/run makes the copies and the list in _data/images.json.
+{%- endcomment -%}
+{%- assign html = include.html -%}
+{%- for image in site.data.images -%}
+  {%- capture attributes %} srcset="{{ image[1] }}" sizes="(max-width: 740px) calc(100vw - 30px), 680px"{% endcapture -%}
+  {%- capture relative %}src="{{ image[0] }}"{% endcapture -%}
+  {%- capture absolute %}src="{{ site.url }}{{ image[0] }}"{% endcapture -%}
+  {%- assign relative_new = relative | append: attributes -%}
+  {%- assign absolute_new = absolute | append: attributes -%}
+  {%- assign html = html | replace: relative, relative_new | replace: absolute, absolute_new -%}
+{%- endfor -%}
+{{ html }}

@@ -94,6 +94,23 @@ test('tag links are large enough for touch on a phone', async ({ page }) => {
   expect(Math.min(...heights)).toBeGreaterThanOrEqual(32);
 });
 
+for (const { name, width, scale, copy } of [
+  { name: 'phone', width: 390, scale: 3, copy: 1080 },
+  { name: 'desktop', width: 1280, scale: 2, copy: 1400 },
+]) {
+  test(`post images load a copy that fits a ${name}`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({
+      baseURL, viewport: { width, height: 844 }, deviceScaleFactor: scale,
+    });
+    const page = await context.newPage();
+    await page.goto('/travel/2026/12/24/new-paltz-way.html');
+    const image = page.locator('.post-content img').first();
+    await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0)).toBe(true);
+    expect(await image.evaluate((element) => element.currentSrc)).toContain(`/new-paltz-room-${copy}.webp`);
+    await context.close();
+  });
+}
+
 test('header buttons are large enough for touch', async ({ page }) => {
   await page.goto('/');
   const sizes = await page.locator('.site-header .menu-button').evaluateAll(

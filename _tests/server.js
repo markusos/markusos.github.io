@@ -12,6 +12,7 @@ const TYPES = {
   '.xml': 'application/xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.jpeg': 'image/jpeg',
   '.gif': 'image/gif',
 };
