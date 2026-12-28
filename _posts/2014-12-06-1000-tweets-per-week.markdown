@@ -2,7 +2,8 @@
 layout: post
 title:  "1000 Tweets per Week"
 date:   2014-12-06 12:00:00
-categories: engage
+categories: work
+redirect_from: /engage/2014/12/06/1000-tweets-per-week.html
 tags:
     - PHP
     - Dev

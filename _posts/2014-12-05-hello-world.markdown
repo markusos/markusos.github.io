@@ -2,7 +2,8 @@
 layout: post
 title:  "Hello World!"
 date:   2014-12-05 21:00:00
-categories: engage
+categories: work
+redirect_from: /engage/2014/12/05/hello-world.html
 tags:
     - Life
     - Work
