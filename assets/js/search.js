@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", function() {
     const searchInput = document.getElementById('search-input');
     const baseUrl = document.getElementById('search').dataset.baseurl;
+    const suggestions = document.getElementById('search-suggestions');
     let resultsContainer;
     const maxResults = 10;
 
@@ -34,6 +35,14 @@ document.addEventListener("DOMContentLoaded", function() {
 
             // Function to perform the search
             function performSearch(query) {
+                // Show the suggestions until there is a query
+                const isEmpty = query.trim() === '';
+                suggestions.hidden = !isEmpty;
+                if (isEmpty) {
+                    if (resultsContainer) resultsContainer.innerHTML = '';
+                    return;
+                }
+
                 query = query.toLowerCase();
                 const results = searchIndex.map(item => ({
                     ...item,
@@ -51,6 +60,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 if (!resultsContainer) {
                     resultsContainer = document.createElement('div');
                     resultsContainer.id = 'search-results';
+                    resultsContainer.setAttribute('aria-live', 'polite');
                     searchInput.parentNode.appendChild(resultsContainer);
                 }
                 resultsContainer.innerHTML = '';

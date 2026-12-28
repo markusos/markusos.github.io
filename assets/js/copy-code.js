@@ -53,5 +53,20 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', addCopyButtons);
+  // Let the keyboard scroll code that is wider than the page.
+  function updateScrollFocus() {
+    document.querySelectorAll('pre').forEach(function (pre) {
+      if (pre.scrollWidth > pre.clientWidth) {
+        pre.setAttribute('tabindex', '0');
+      } else {
+        pre.removeAttribute('tabindex');
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    addCopyButtons();
+    updateScrollFocus();
+  });
+  window.addEventListener('resize', updateScrollFocus);
 })();
