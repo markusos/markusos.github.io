@@ -46,8 +46,8 @@ CipherHealth makes software that hospitals use to follow up with patients and to
 
 ### Before CipherHealth
 
-- **Engage, Washington, DC:** I spent a year as a developer at this digital agency, which Forbes Tate Partners acquired in 2022. I worked on many client and internal projects. Two examples are the move of a client site to a [load-balanced setup on AWS](/work/2015/03/29/migrating-a-live-site-to-amazon-aws.html) and [OverView](/work/2015/03/04/introducing-overview.html), a project view for Basecamp that we released as open source.
-- **[Trustly](https://www.trustly.com/), Stockholm:** I worked on bank integrations and the payment platform for direct bank payments.
+- **Engage, Washington, DC:** As a developer at this digital agency, now part of Forbes Tate Partners, I built custom sites and API integrations with Laravel, Django and WordPress. I also managed the hosting on AWS. Examples are a [move to a load-balanced AWS setup](/work/2015/03/29/migrating-a-live-site-to-amazon-aws.html) and [OverView](/work/2015/03/04/introducing-overview.html), a project view for Basecamp.
+- **[Trustly](https://www.trustly.com/), Stockholm:** I built and maintained bank integrations, and parts of the Java framework behind them, for a payment system that processed millions of transactions across Europe.
 
 ## Tools
 
