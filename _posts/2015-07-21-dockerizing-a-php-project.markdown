@@ -17,9 +17,9 @@ After using Vagrant and VirtualBox at Engage for several months I finally stumbl
 
 The simple search engine project I worked on a few months back was a perfect candidate for Dockerization since it had dependencies on multiple services, databases, and libraries. Running the project on my local machine was a hassle and I had yet to set up a Vagrant box for it.
 
-### Get Docker up and running
+## Get Docker up and running
 
-There are many great tutorials out there, so I'm not going to dive too deeply into how to set up Docker on your local machine. If you, like me, are using a Mac for your development I suggest you start here: [docs.docker.com/installation/mac/](https://docs.docker.com/installation/mac/) to read about what you need to install Docker. In this post, I'll use Boot2Docker and Docker-Compose to set up and run my PHP application.
+There are many great tutorials out there, so I'm not going to dive too deeply into how to set up Docker on your local machine. If you, like me, are using a Mac for your development I suggest you start here: docs.docker.com/installation/mac/ to read about what you need to install Docker. In this post, I'll use Boot2Docker and Docker-Compose to set up and run my PHP application.
 
 ![boot2docker]({{site.url}}/assets/boot2docker.png){: .center-image width="1138" height="546" }
 
@@ -42,7 +42,7 @@ $ brew install docker-compose
 
 {% endhighlight %}
 
-### Define the Applications Dockerfile
+## Define the Applications Dockerfile
 
 Let's start by looking at a simple Dockerfile, the basic configuration that docker uses to build a container:
 
@@ -68,7 +68,7 @@ This basic file contains three commands `FROM`, `RUN` and `ADD`:
 
 `ADD . /code` mounts the current directory (the directory where the docker command is run from) to the code directory inside the container.
 
-### Docker-Compose
+## Docker-Compose
 
 If you want you can run build and run the container by itself, but we are going to use this container in combination with some other containers hosting the caching provider Memchached and the databases MySQL and MongoDB. To set this up we are going to use Docker-Compose.
 

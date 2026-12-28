@@ -74,7 +74,7 @@ We can compute TF-IDF vectors from those counts entirely client-side.
 
 The post layout includes a hidden HTML shell that JavaScript populates after the page loads:
 
-#### _includes/related-posts.html
+### _includes/related-posts.html
 {% raw %}
 ```html
 {% if page.url %}
@@ -90,7 +90,7 @@ The post layout includes a hidden HTML shell that JavaScript populates after the
 
 The script fetches the search index, computes IDF across all posts, builds TF-IDF vectors, and ranks every other post by cosine similarity against the current one. If there are results, it fills in the list and shows the section.
 
-#### assets/js/related-posts.js
+### assets/js/related-posts.js
 ```javascript
 (function () {
   const section = document.getElementById('related-posts');
