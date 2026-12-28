@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Kublet: A review of a failed Kickstarter promise"
+image: /assets/previews/kublet-a-review.jpg
 date:   2025-02-09 19:00:00
 categories: projects
 tags:

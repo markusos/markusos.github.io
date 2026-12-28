@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "1000 Tweets per Week"
+image: /assets/previews/1000-tweets-per-week.jpg
 date:   2014-12-06 12:00:00
 categories: work
 redirect_from: /engage/2014/12/06/1000-tweets-per-week.html

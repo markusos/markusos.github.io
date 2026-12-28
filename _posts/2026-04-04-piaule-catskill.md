@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Piaule Catskill: A Midweek Escape to the Mountains"
+image: /assets/previews/piaule-catskill.jpg
 date:   2026-04-04 19:00:00
 categories: travel
 tags:

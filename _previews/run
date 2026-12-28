@@ -1,0 +1,18 @@
+#!/bin/bash
+# Make a link preview image for each post, in Docker.
+# A post then needs this line in its front matter:
+#   image: /assets/previews/<file name without date and extension>.jpg
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+playwright_version="$(sed -n 's/.*"@playwright\/test": "\(.*\)".*/\1/p' "$root/_tests/package.json")"
+
+mkdir -p "$root/assets/previews"
+docker run --rm --init --ipc=host \
+  -v "$root:/site:ro" -v "$root/assets/previews:/previews" \
+  -v markusos-site-tests-npm:/root/.npm \
+  -w /work "mcr.microsoft.com/playwright:v${playwright_version}-noble" bash -euc '
+    cp /site/_tests/package.json /site/_tests/package-lock.json /site/_previews/previews.js .
+    npm ci --silent --prefer-offline
+    node previews.js
+  '

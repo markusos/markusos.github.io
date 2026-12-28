@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Exploring AI coding tools"
+image: /assets/previews/exploring-ai-coding-tools.jpg
 date:   2025-01-20 23:00:00
 categories: projects
 tags:

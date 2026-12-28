@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Brew after updating to El Capitan"
+image: /assets/previews/brew-on-el-capitan.jpg
 date:   2015-09-30 22:30:00
 categories: projects
 tags:

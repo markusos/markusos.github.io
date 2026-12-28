@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Dockerizing a PHP project - A short introduction"
+image: /assets/previews/dockerizing-a-php-project.jpg
 date:   2015-07-21 22:30:00
 categories: projects
 tags:

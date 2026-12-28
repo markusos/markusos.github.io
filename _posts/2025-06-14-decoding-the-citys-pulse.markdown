@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Decoding the City's Pulse: Analyzing NYC 311 Data with LLMs"
+image: /assets/previews/decoding-the-citys-pulse.jpg
 date:   2025-06-14 21:00:00
 categories: projects
 tags:

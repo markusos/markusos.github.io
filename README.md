@@ -17,3 +17,12 @@ Extra arguments go to Playwright:
     _tests/run -g "tag cloud"
 
 Screenshots of failed tests are in `_tests/results`.
+
+Link preview images
+-------------------
+
+After you add a post or change its title, run `_previews/run`. It needs Docker and a network connection.
+It makes `assets/previews/<name>.jpg` for each post, where `<name>` is the file name without the date.
+Then add the image to the front matter of the post:
+
+    image: /assets/previews/<name>.jpg

@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "MongoDB Community Edition: Vector Search for Everyone"
+image: /assets/previews/mongodb-community-vector-search.jpg
 date:   2025-10-12 23:00:00
 categories: work
 tags:

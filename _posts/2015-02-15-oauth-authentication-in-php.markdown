@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "OAuth authentication in PHP"
+image: /assets/previews/oauth-authentication-in-php.jpg
 date:   2015-02-17 17:00:00
 categories: projects
 tags:

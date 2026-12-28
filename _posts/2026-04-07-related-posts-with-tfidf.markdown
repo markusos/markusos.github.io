@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Content Recommendation on GitHub Pages with TF-IDF"
+image: /assets/previews/related-posts-with-tfidf.jpg
 date:   2026-04-07 12:00:00
 categories: projects
 math: true

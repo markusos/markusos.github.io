@@ -47,6 +47,17 @@ test('post images have a size and a description', () => {
   expect(wrong).toEqual([]);
 });
 
+test('each post has its own preview image', () => {
+  const images = posts.map(({ url, html }) => {
+    const image = html.match(/property="og:image" content="([^"]+)"/)[1];
+    expect(image, `Run _previews/run and set "image" in the front matter of ${url}`).toContain('/assets/previews/');
+    expect(exists(image), `${url} -> ${image}`).toBe(true);
+    expect(html, url).toContain('name="twitter:card" content="summary_large_image"');
+    return image;
+  });
+  expect(new Set(images).size).toBe(posts.length);
+});
+
 test('pages have link preview tags', () => {
   for (const { url, html } of pages) {
     for (const property of ['og:title', 'og:description', 'og:image']) {

@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Hello World!"
+image: /assets/previews/hello-world.jpg
 date:   2014-12-05 21:00:00
 categories: work
 redirect_from: /engage/2014/12/05/hello-world.html

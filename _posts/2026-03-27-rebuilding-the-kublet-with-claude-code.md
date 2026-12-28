@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Rebuilding the Kublet with Claude Code"
+image: /assets/previews/rebuilding-the-kublet-with-claude-code.jpg
 date:   2026-03-27 22:00:00
 categories: projects
 tags:

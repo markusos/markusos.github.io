@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Adding Search to GitHub Pages Hosted Sites"
+image: /assets/previews/adding-search-to-github-pages.jpg
 date:   2025-02-16 17:00:00
 categories: projects
 tags:
