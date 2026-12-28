@@ -71,6 +71,25 @@ test('large post images have smaller copies', () => {
   }
 });
 
+test('old technical posts have a note, and other posts do not', () => {
+  const fiveYears = 5 * 365.25 * 24 * 60 * 60 * 1000;
+  for (const { url, html } of posts) {
+    const year = url.match(/\/(\d{4})\/\d{2}\/\d{2}\//)[1];
+    const written = new Date(html.match(/"datePublished":"([^"]+)"/)[1]);
+    const header = html.match(/<header class="post-header">[\s\S]*?<\/header>/)[0];
+    const expected = Date.now() - written > fiveYears && header.includes('href="/tags/dev/"');
+    expect(header.includes(`This post is from ${year}, so`), url).toBe(expected);
+  }
+});
+
+test('each topic page shows its number of posts', () => {
+  for (const topic of ['projects', 'work', 'travel']) {
+    const { html } = pages.find(({ url }) => url === `/${topic}/`);
+    const count = (html.match(/class="post-link"/g) || []).length;
+    expect(html, topic).toContain(`<p class="post-note">${count} post${count === 1 ? '' : 's'}</p>`);
+  }
+});
+
 test('each post has its own preview image', () => {
   const images = posts.map(({ url, html }) => {
     const image = html.match(/property="og:image" content="([^"]+)"/)[1];

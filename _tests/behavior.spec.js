@@ -87,6 +87,17 @@ test('each blog page shows the introduction, and later pages show their number',
   await expect(page).toHaveTitle('Markus Östberg, page 2');
 });
 
+test('the page arrows have a label and a tooltip', async ({ page }) => {
+  await page.goto('/page/2/');
+  const pages = page.getByRole('navigation', { name: 'Pages' });
+  for (const [name, arrow, url] of [['Newer posts', '«', '/'], ['Older posts', '»', '/page/3/']]) {
+    const link = pages.getByRole('link', { name, exact: true });
+    await expect(link).toHaveText(arrow);
+    await expect(link).toHaveAttribute('title', name);
+    await expect(link).toHaveAttribute('href', url);
+  }
+});
+
 test('tag links are large enough for touch on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
