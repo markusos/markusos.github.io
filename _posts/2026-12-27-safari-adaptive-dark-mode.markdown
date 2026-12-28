@@ -29,7 +29,7 @@ What finally helped was a diagnostic page and a screen recording from the phone.
 
 Safari 27.3 for iPhone, iPad and Mac introduced [Adaptive Dark Mode](https://webkit.org/blog/18541/introducing-adaptive-dark-mode/). When the device is in dark mode and the feature is on, Safari looks at the colors of a page. If the page is mostly light, Safari makes it dark.
 
-[![The Adaptive Dark Mode menu in Safari on an iPhone, set to On, with the option Turn Off for This Website]({{site.url}}/assets/safari-adaptive-dark-mode-menu.jpg){: .center-image width="1600" height="1200" }]({{site.url}}/assets/safari-adaptive-dark-mode-menu.jpg)
+[![The Adaptive Dark Mode menu in Safari on an iPhone, set to On, with the option Turn Off for This Website](/assets/safari-adaptive-dark-mode-menu.jpg){: .center-image width="1600" height="1200" }](/assets/safari-adaptive-dark-mode-menu.jpg)
 
 The page menu in Safari shows the setting. It works only when the visitor turns it on, and a visitor can turn it off again for one website.
 
@@ -87,7 +87,7 @@ test('the light theme opts out of Safari Adaptive Dark Mode', async ({ page }) =
 
 The real check still needs a phone in dark mode with the feature turned on. While Safari changes a page, the address bar briefly shows "Applying Dark Mode":
 
-[![Hacker News in Safari on an iPhone with dark colors, and the text Applying Dark Mode in the address bar]({{site.url}}/assets/safari-applying-dark-mode.jpg){: .center-image width="1600" height="900" }]({{site.url}}/assets/safari-applying-dark-mode.jpg)
+[![Hacker News in Safari on an iPhone with dark colors, and the text Applying Dark Mode in the address bar](/assets/safari-applying-dark-mode.jpg){: .center-image width="1600" height="900" }](/assets/safari-applying-dark-mode.jpg)
 
 Hacker News has no dark theme of its own, so it is a good page to try.
 

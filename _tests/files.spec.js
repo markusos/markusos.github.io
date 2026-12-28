@@ -1,4 +1,5 @@
 // Checks on the built files. They need no browser.
+const fs = require('fs');
 const { test, expect } = require('@playwright/test');
 const { ORIGIN, exists, pages, posts, redirects } = require('./site');
 
@@ -20,6 +21,12 @@ test('internal links and files exist', () => {
     }
   }
   expect(broken).toEqual([]);
+});
+
+test('the feed has full addresses only', () => {
+  const feed = fs.readFileSync('/build/feed.xml', 'utf8');
+  expect(feed).toContain('<item>');
+  expect(feed.match(/(?:src|href)=&quot;\/[^&]*/g)).toBeNull();
 });
 
 test('old URLs redirect to a page that exists', () => {
