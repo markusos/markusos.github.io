@@ -1,0 +1,184 @@
+// Checks on what visitors can do, in each browser.
+const { test, expect } = require('@playwright/test');
+const { posts } = require('./site');
+
+const LIGHT = 'rgb(253, 253, 253)';
+const DARK = 'rgb(30, 30, 30)';
+const mathPost = posts.find((post) => post.html.includes('/dist/katex.min.js'));
+
+for (const [size, viewport] of Object.entries({
+  phone: { width: 390, height: 844 },
+  desktop: { width: 1280, height: 900 },
+})) {
+  test.describe(size, () => {
+    test.use({ viewport });
+
+    test('the side menu opens, closes and returns the focus', async ({ page }) => {
+      await page.goto('/about/');
+      const toggle = page.locator('#menu-toggle');
+      const menu = page.locator('#side-menu');
+      await expect(menu).toBeHidden();
+
+      await toggle.click();
+      await expect(menu).toBeVisible();
+      await expect.poll(async () => (await menu.boundingBox()).x).toBe(0);
+      await expect(menu.locator('[aria-current="page"]')).toHaveText('About');
+
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeHidden();
+      await expect(toggle).toBeFocused();
+
+      await page.keyboard.press('Space');
+      await expect(menu).toBeVisible();
+      await page.mouse.click(viewport.width - 10, 400);
+      await expect(menu).toBeHidden();
+
+      await toggle.click();
+      await menu.getByRole('link', { name: 'Projects' }).click();
+      await expect(page.locator('h1')).toHaveText('Projects');
+    });
+
+    test('lists show date, title, tags and excerpt in this order', async ({ page }) => {
+      for (const url of ['/', '/projects/', '/tags/dev/']) {
+        await page.goto(url);
+        const wrong = await page.locator('.post-list > li').evaluateAll((items) => items.filter((item) => {
+          const parts = [
+            item.querySelector('.post-date'),
+            item.querySelector('.post-link'),
+            item.querySelector('.tags'),
+            item.querySelector(':scope > p'),
+          ];
+          if (!parts[0] || !parts[1] || !parts[3]) return true;
+          const boxes = parts.filter(Boolean).map((part) => part.getBoundingClientRect());
+          return boxes.some((box, i) => i > 0 && box.top < boxes[i - 1].bottom - 3);
+        }).map((item) => item.textContent.trim().slice(0, 60)));
+        expect(wrong, url).toEqual([]);
+        expect(await page.locator('.post-list > li').count()).toBeGreaterThan(0);
+      }
+    });
+
+    test('the tag cloud is sorted, readable and has no overlap', async ({ page }) => {
+      await page.goto('/tags/');
+      const tags = await page.locator('.cloud a').evaluateAll((links) => links.map((link) => {
+        const { left, right, top, bottom } = link.getBoundingClientRect();
+        return { name: link.firstChild.textContent.trim(), left, right, top, bottom,
+          size: parseFloat(getComputedStyle(link).fontSize) };
+      }));
+      expect(tags.length).toBeGreaterThan(1);
+      const names = tags.map((tag) => tag.name);
+      expect(names).toEqual([...names].sort());
+      expect(Math.min(...tags.map((tag) => tag.size))).toBeGreaterThanOrEqual(16);
+      const overlaps = tags.flatMap((a, i) => tags.slice(i + 1)
+        .filter((b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)
+        .map((b) => `${a.name} and ${b.name}`));
+      expect(overlaps).toEqual([]);
+    });
+  });
+}
+
+test('tag links are large enough for touch on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const heights = await page.locator('.tags a').evaluateAll((links) => links.map((link) => link.offsetHeight));
+  expect(Math.min(...heights)).toBeGreaterThanOrEqual(32);
+});
+
+test('without JavaScript, the menu button leads to the footer links', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/');
+  await page.locator('#menu-toggle').click();
+  await expect(page).toHaveURL(/#site-links$/);
+  await context.close();
+});
+
+test('search shows suggestions, results and an empty state', async ({ page }) => {
+  await page.goto('/search/', { waitUntil: 'networkidle' });
+  const input = page.locator('#search-input');
+  const suggestions = page.locator('#search-suggestions');
+  const results = page.locator('#search-results');
+  await expect(suggestions).toBeVisible();
+
+  await input.fill('snowflake');
+  await expect(results.locator('li').first()).toBeVisible();
+  await expect(suggestions).toBeHidden();
+
+  await input.fill('zzzzzz');
+  await expect(results).toContainText('No results found');
+
+  await input.fill('');
+  await expect(suggestions).toBeVisible();
+  await expect(results).toBeEmpty();
+});
+
+test('a post links to its neighbors and to related posts', async ({ page }) => {
+  await page.goto('/');
+  const urls = await page.locator('.post-link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  await page.goto(urls[1]);
+  await expect(page.locator('.post-nav-newer')).toHaveAttribute('href', urls[0]);
+  await expect(page.locator('.post-nav-older')).toHaveAttribute('href', urls[2]);
+
+  await page.goto(mathPost.url);
+  await expect(page.locator('.related-posts-list li').first()).toBeVisible();
+});
+
+test('formulas render', async ({ page }) => {
+  await page.goto(mathPost.url);
+  await expect(page.locator('.katex').first()).toBeVisible();
+  await expect(page.locator('.katex-error')).toHaveCount(0);
+});
+
+test.describe('theme', () => {
+  test.use({ colorScheme: 'dark' });
+
+  test('the choice stays when the page changes', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('body')).toHaveCSS('background-color', DARK);
+    await page.locator('#theme-toggle').click();
+    await expect(page.locator('body')).toHaveCSS('background-color', LIGHT);
+    await page.goto('/about/');
+    await expect(page.locator('body')).toHaveCSS('background-color', LIGHT);
+    await expect(page.locator('#theme-toggle')).toHaveAttribute('aria-label', 'Switch to dark mode');
+  });
+
+  test('the light theme opts out of Safari Adaptive Dark Mode', async ({ page }) => {
+    await page.goto('/');
+    const scheme = () => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+    expect(await scheme()).toBe('dark');
+    await page.locator('#theme-toggle').click();
+    // Browsers report "only light" or "light only".
+    expect((await scheme()).split(' ').sort()).toEqual(['light', 'only']);
+  });
+
+  test('the page follows the device until the visitor chooses', async ({ page }) => {
+    await page.goto('/');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(page.locator('body')).toHaveCSS('background-color', LIGHT);
+    await page.locator('#theme-toggle').click();
+    await expect(page.locator('body')).toHaveCSS('background-color', DARK);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(page.locator('body')).toHaveCSS('background-color', DARK);
+  });
+
+  test('the choice stays when the browser blocks storage', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+      get() { throw new DOMException('denied', 'SecurityError'); },
+    }));
+    await page.goto('/');
+    await page.locator('#theme-toggle').click();
+    await page.goto('/about/');
+    await expect(page.locator('body')).toHaveCSS('background-color', LIGHT);
+  });
+
+  test('the switch and the menu do not wait for KaTeX', async ({ page }) => {
+    // Never answer, like a CDN that hangs.
+    await page.route('**/cdn.jsdelivr.net/**', () => {});
+    await page.goto(mathPost.url, { waitUntil: 'commit' });
+    await page.locator('#theme-toggle').click();
+    await expect(page.locator('body')).toHaveCSS('background-color', LIGHT);
+    await expect(page.locator('#menu-toggle')).toHaveAttribute('role', 'button');
+    await page.locator('#menu-toggle').click();
+    await expect(page.locator('#side-menu')).toBeVisible();
+  });
+});

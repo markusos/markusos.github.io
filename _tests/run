@@ -1,0 +1,38 @@
+#!/bin/bash
+# Build the site and test it in Docker. Extra arguments go to Playwright.
+#   _tests/run                       all tests
+#   _tests/run --project=webkit      one browser
+#   _tests/run -g "tag cloud"        tests with a matching name
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+ruby_image="ruby:$(sed 's/^ruby-//' "$root/.ruby-version")"
+# The image and the playwright package in package.json must have the same version.
+playwright_version="$(sed -n 's/.*"@playwright\/test": "\(.*\)".*/\1/p' "$root/_tests/package.json")"
+playwright_image="mcr.microsoft.com/playwright:v${playwright_version}-noble"
+# Jekyll removes old files from this volume at each build.
+build="markusos-site-tests-build"
+
+echo "Building the site with $ruby_image"
+docker run --rm \
+  -v "$root:/site:ro" -v "$build:/build" -v markusos-site-tests-gems:/gems \
+  -w /tmp -e LANG=C.UTF-8 -e JEKYLL_ENV=production \
+  -e BUNDLE_PATH=/gems -e BUNDLE_FROZEN=true -e BUNDLE_GEMFILE=/site/Gemfile \
+  "$ruby_image" bash -euc '
+    git config --global --add safe.directory "*"
+    bundle install --quiet
+    # Point absolute URLs at the test server, so that no test reads the live site.
+    echo "url: http://127.0.0.1:4010" > /tmp/test.yml
+    bundle exec jekyll build --quiet --source /site --destination /build --config /site/_config.yml,/tmp/test.yml
+  '
+
+echo "Testing with $playwright_image"
+mkdir -p "$root/_tests/results"
+docker run --rm --init --ipc=host \
+  -v "$root/_tests:/src:ro" -v "$build:/build:ro" -v "$root/_tests/results:/results" \
+  -v markusos-site-tests-npm:/root/.npm \
+  -w /tests "$playwright_image" bash -euc '
+    cp /src/package.json /src/package-lock.json /src/*.js .
+    npm ci --silent --prefer-offline
+    npx playwright test "$@"
+  ' -- "$@"

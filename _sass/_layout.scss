@@ -334,6 +334,13 @@ body {
 .post-content {
   margin-bottom: $spacing-unit;
 
+  // Scroll a wide formula in its own area, not the whole page.
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+  }
+
   h2 {
     font-size: 26px;
 
