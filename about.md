@@ -30,7 +30,7 @@ permalink: /about/
 
 ## About Me
 
-I am a Principal Data Engineer at [CipherHealth](https://cipherhealth.com/) and have been there for over 10 years. I build the systems that move, model and explain healthcare data, and more recently the platform that lets people build AI tools on top of it. I set the technical direction, and I still write a lot of the code.
+I have spent over a decade building software and data systems at [CipherHealth](https://cipherhealth.com/), from full-stack engineer to Principal Data Engineer. I design and build ELT pipelines, Snowflake data models and the analytics layer for healthcare data. More recently, I also build the platform that runs AI apps, workflows and agents on top of that data. I set the technical direction and stay hands-on with the design, the code and the reviews, although AI agents now do most of the typing.
 
 I like problems that cross boundaries: from the application that creates the data, through the pipeline and the warehouse, to the person who needs an answer. Outside work I build [small projects](/projects/) and write about what I learn.
 
@@ -46,8 +46,8 @@ CipherHealth makes software that hospitals use to follow up with patients and to
 
 ### Before CipherHealth
 
-- **Engage, Washington, DC:** I spent a year as a developer at this digital agency, which Forbes Tate Partners acquired in 2022. I moved a client site to a [load-balanced setup on AWS](/work/2015/03/29/migrating-a-live-site-to-amazon-aws.html) and built [OverView](/work/2015/03/04/introducing-overview.html), a project view for Basecamp that we released as open source.
-- **[Trustly](https://www.trustly.com/), Stockholm:** My first job after university. I worked on bank integrations and the payment platform for direct bank payments.
+- **Engage, Washington, DC:** I spent a year as a developer at this digital agency, which Forbes Tate Partners acquired in 2022. I worked on many client and internal projects. Two examples are the move of a client site to a [load-balanced setup on AWS](/work/2015/03/29/migrating-a-live-site-to-amazon-aws.html) and [OverView](/work/2015/03/04/introducing-overview.html), a project view for Basecamp that we released as open source.
+- **[Trustly](https://www.trustly.com/), Stockholm:** I worked on bank integrations and the payment platform for direct bank payments.
 
 ## Tools
 
