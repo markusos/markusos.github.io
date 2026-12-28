@@ -229,6 +229,12 @@ pre {
   width: 100%;
   margin-bottom: $spacing-unit / 2;
   border-collapse: collapse;
+
+  // Scroll a wide table in its own area, not the whole page.
+  @include media-query($on-palm) {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
 th {

@@ -53,13 +53,13 @@
     });
   }
 
-  // Let the keyboard scroll code that is wider than the page.
+  // Let the keyboard scroll code, formulas and tables that are wider than the page.
   function updateScrollFocus() {
-    document.querySelectorAll('pre').forEach(function (pre) {
-      if (pre.scrollWidth > pre.clientWidth) {
-        pre.setAttribute('tabindex', '0');
+    document.querySelectorAll('pre, .katex-display, table').forEach(function (element) {
+      if (element.scrollWidth > element.clientWidth) {
+        element.setAttribute('tabindex', '0');
       } else {
-        pre.removeAttribute('tabindex');
+        element.removeAttribute('tabindex');
       }
     });
   }
@@ -68,5 +68,7 @@
     addCopyButtons();
     updateScrollFocus();
   });
+  // The formula styles can load late and change the width.
+  window.addEventListener('load', updateScrollFocus);
   window.addEventListener('resize', updateScrollFocus);
 })();
