@@ -15,6 +15,7 @@ const TYPES = {
   '.webp': 'image/webp',
   '.jpeg': 'image/jpeg',
   '.gif': 'image/gif',
+  '.mp4': 'video/mp4',
 };
 
 http.createServer((request, response) => {

@@ -81,6 +81,27 @@ test('large post images have smaller copies', () => {
   }
 });
 
+test('large animations are videos', () => {
+  const large = posts.flatMap(({ url, html }) =>
+    [...html.matchAll(/<img\b[^>]*\ssrc="([^"]+\.gif)"/g)]
+      .filter(([, src]) => size(src) > 500 * 1024)
+      .map(([, src]) => `Run _images/video for ${src} in ${url}`));
+  expect(large).toEqual([]);
+
+  const videos = posts.flatMap(({ html }) => html.match(/<video\b[^>]*>/g) || []);
+  expect(videos.length).toBeGreaterThan(0);
+  for (const video of videos) {
+    const [, src] = video.match(/\ssrc="([^"]+)"/);
+    const [, poster] = video.match(/\sposter="([^"]+)"/);
+    expect(exists(poster), poster).toBe(true);
+    expect(size(src), src).toBeLessThan(size(src.replace(/\.mp4$/, '.gif')));
+    for (const attribute of ['aria-label="[^"]+"', 'width="\\d+"', 'height="\\d+"', 'autoplay', 'loop', 'muted', 'playsinline']) {
+      expect(video).toMatch(new RegExp(`\\s${attribute}`));
+    }
+  }
+  expect(fs.readFileSync('/build/feed.xml', 'utf8')).not.toContain('&lt;video');
+});
+
 test('old technical posts have a note, and other posts do not', () => {
   const fiveYears = 5 * 365.25 * 24 * 60 * 60 * 1000;
   for (const { url, html } of posts) {
