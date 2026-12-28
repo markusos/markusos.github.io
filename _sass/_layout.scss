@@ -336,6 +336,17 @@ $button-inset: 13px; // This is the space between the edge of a button and its i
   @include page-title;
 }
 
+// This is a small line below the title or the date.
+.post-note {
+  margin: 10px 0 0;
+  font-size: $small-font-size;
+  color: var(--muted-color);
+
+  .post-title + & {
+    margin-top: -10px;
+  }
+}
+
 .post-content {
   margin-bottom: $spacing-unit;
 

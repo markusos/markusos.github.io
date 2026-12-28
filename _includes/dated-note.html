@@ -1,0 +1,11 @@
+{%- comment -%}
+  A note on technical posts that are more than five years old.
+  post: the post to check.
+{%- endcomment -%}
+{%- assign now = site.time | date: "%s" | plus: 0 -%}
+{%- assign written = include.post.date | date: "%s" | plus: 0 -%}
+{%- assign age = now | minus: written -%}
+{%- assign five_years = 157788000 -%}
+{%- if include.post.tags contains "Dev" and age > five_years -%}
+<p class="post-note">This post is from {{ include.post.date | date: "%Y" }}, so some details may be out of date.</p>
+{%- endif -%}
