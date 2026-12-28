@@ -336,14 +336,36 @@ $button-inset: 13px; // This is the space between the edge of a button and its i
   @include page-title;
 }
 
-// This is a small line below the title or the date.
+// This is a small line below the title.
 .post-note {
-  margin: 10px 0 0;
+  margin: -10px 0 0;
   font-size: $small-font-size;
   color: var(--muted-color);
 
-  .post-title + & {
-    margin-top: -10px;
+}
+
+// This is the box on old technical posts.
+.post-warning {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--warning-border);
+  border-radius: 6px;
+  background-color: var(--warning-background);
+  font-size: 15px;
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
+
+  svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    fill: var(--warning-icon);
   }
 }
 
