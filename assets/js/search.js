@@ -63,25 +63,11 @@ document.addEventListener("DOMContentLoaded", function() {
                 results.forEach(item => {
                     const li = document.createElement('li');
 
-                    // Post metadata
-                    const span = document.createElement('span');
-                    span.className = 'post-meta';
-                    span.textContent = item.date;
-
-                    if (item.tags && item.tags.length > 0) {
-                        span.textContent += ' • ';
-                        const tagsSpan = document.createElement('span');
-                        tagsSpan.className = 'tags';
-                        item.tags.forEach(tag => {
-                            const tagLink = document.createElement('a');
-                            tagLink.href = `${baseUrl}/tags/${tag.toLowerCase()}/`;
-                            tagLink.textContent = '# ' + tag.toLowerCase();
-                            tagsSpan.appendChild(tagLink);
-                        });
-                        span.appendChild(tagsSpan);
-                    }
-
-                    li.appendChild(span);
+                    // Date
+                    const date = document.createElement('div');
+                    date.className = 'post-meta';
+                    date.textContent = item.date;
+                    li.appendChild(date);
 
                     // Post title
                     const a = document.createElement('a');
@@ -89,6 +75,22 @@ document.addEventListener("DOMContentLoaded", function() {
                     a.href = item.url;
                     a.textContent = decodeHtml(item.title);
                     li.appendChild(a);
+
+                    // Tags
+                    if (item.tags && item.tags.length > 0) {
+                        const meta = document.createElement('div');
+                        meta.className = 'post-meta';
+                        const tagsSpan = document.createElement('span');
+                        tagsSpan.className = 'tags';
+                        item.tags.forEach(tag => {
+                            const tagLink = document.createElement('a');
+                            tagLink.href = `${baseUrl}/tags/${tag.toLowerCase()}/`;
+                            tagLink.textContent = '# ' + tag.toLowerCase();
+                            tagsSpan.append(tagLink, ' ');
+                        });
+                        meta.appendChild(tagsSpan);
+                        li.appendChild(meta);
+                    }
 
                     // Post excerpt
                     const p = document.createElement('p');
