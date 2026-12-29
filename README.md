@@ -18,6 +18,18 @@ Extra arguments go to Playwright:
 
 Screenshots of failed tests are in `_tests/results`.
 
+The tests also look for accessibility problems on each page, in the menu and in the photo viewer.
+They do this in both themes, on a phone and on a desktop.
+They use three scanners: axe, IBM Equal Access and HTML CodeSniffer. To run only the checks on each page:
+
+    _tests/run --project=pages
+
+Menu
+----
+
+The links of the menu and the footer are in `_data/navigation.yml`. Each link in the menu needs an icon from `_data/icons.yml`.
+To add an icon, copy its `viewBox` and path from [Font Awesome Free](https://fontawesome.com/search?ic=free) to that file.
+
 Large images in posts
 ---------------------
 

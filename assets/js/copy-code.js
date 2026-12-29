@@ -62,11 +62,16 @@
   // Let the keyboard scroll code, formulas and tables that are wider than the page.
   function updateScrollFocus() {
     document.querySelectorAll('pre, .katex-display, table').forEach(function (element) {
-      if (element.scrollWidth > element.clientWidth) {
-        element.setAttribute('tabindex', '0');
-      } else {
-        element.removeAttribute('tabindex');
-      }
+      var isWide = element.scrollWidth > element.clientWidth;
+      // A screen reader says this name when the element gets the focus.
+      var label = element.matches('pre') ? 'Code' : element.matches('table') ? 'Table' : 'Formula';
+      var attributes = { tabindex: '0', 'aria-label': label };
+      // A table already has a role.
+      if (label !== 'Table') attributes.role = 'group';
+      Object.keys(attributes).forEach(function (name) {
+        if (isWide) element.setAttribute(name, attributes[name]);
+        else element.removeAttribute(name);
+      });
     });
   }
 

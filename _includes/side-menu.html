@@ -1,8 +1,14 @@
 <dialog id="side-menu" class="side-menu" aria-label="Menu">
+  <!-- Icons: Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc. -->
   <div class="side-menu-panel">
 
     <div class="side-menu-header">
-      <span class="side-menu-title">Menu</span>
+      <!-- "lazy" keeps the browser from loading the portrait before the menu opens. -->
+      <img src="{{ site.baseurl }}/assets/me.jpeg" alt="" width="48" height="48" loading="lazy">
+      <p>
+        <span class="side-menu-name">{{ site.title }}</span>
+        <span class="side-menu-role">Principal Data Engineer</span>
+      </p>
       <button type="button" class="menu-button side-menu-close" aria-label="Close menu">
         <svg xmlns="http://www.w3.org/2000/svg" class="icon-line" aria-hidden="true" focusable="false" viewBox="0 0 16 16">
           <path d="M3 3l10 10M13 3L3 13"/>
@@ -12,10 +18,11 @@
 
     <nav aria-label="Site">
       {% for group in site.data.navigation %}
+      {% assign style = group.style | default: "row" %}
       <h2 class="side-menu-group" id="side-menu-group-{{ forloop.index }}">{{ group.title }}</h2>
-      <ul aria-labelledby="side-menu-group-{{ forloop.index }}">
+      <ul class="side-menu-{{ style }}s" aria-labelledby="side-menu-group-{{ forloop.index }}">
         {% for link in group.links %}
-        <li>{% include nav_link link=link %}</li>
+        <li>{% include nav_link link=link style=style %}</li>
         {% endfor %}
       </ul>
       {% endfor %}

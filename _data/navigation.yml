@@ -1,40 +1,58 @@
 # Links in the side menu and the footer.
 # Internal links start with "/". Set "footer: true" to repeat a group in the footer.
 # Set "footer: false" on a link to leave it out there.
+# The side menu shows the "icon" from _data/icons.yml, and the number of posts in the "category".
+# Set "style: icon" on a group to show only the icons, in one line.
 - title: Main
   footer: true
   links:
     - title: Blog
       url: /
+      icon: newspaper
     - title: About
       url: /about/
+      icon: user
     - title: Search
       url: /search/
+      icon: magnifying-glass
 
 - title: Topics
   footer: true
   links:
     - title: Projects
       url: /projects/
+      icon: screwdriver-wrench
+      category: projects
       footer: false
     - title: Work
       url: /work/
+      icon: briefcase
+      category: work
       footer: false
     - title: Travel
       url: /travel/
+      icon: mountain-sun
+      category: travel
       footer: false
     - title: Photos
       url: /photos/
+      icon: camera
     - title: All tags
       url: /tags/
+      icon: tags
 
 - title: Connect
+  style: icon
   links:
     - title: GitHub
       url: https://github.com/markusos
+      icon: github
     - title: LinkedIn
       url: https://www.linkedin.com/in/markusos
+      icon: linkedin
     - title: Email
       url: mailto:markus@ostberg.dev
+      icon: envelope
     - title: RSS
       url: /feed.xml
+      icon: rss

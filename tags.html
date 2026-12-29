@@ -29,7 +29,7 @@ description: All tags on this site, with the number of posts for each one, such 
                 {% assign tag_weight = 10 %}
             {% endif %}
 
-            <a href="{{tag.url}}" data-weight="{{ tag_weight }}"># {{ tag.title | downcase }} <span class="count" aria-label="{{ tag_count }} post{% unless tag_count == 1 %}s{% endunless %}">{{ tag_count }}</span></a>
+            <a href="{{tag.url}}" data-weight="{{ tag_weight }}"># {{ tag.title | downcase }} <span class="count">{{ tag_count }}<span class="visually-hidden"> post{% unless tag_count == 1 %}s{% endunless %}</span></span></a>
         </li>
     {% endfor %}
 </ul>
