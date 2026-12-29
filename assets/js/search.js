@@ -28,21 +28,36 @@
     return [topicTerms, longTerms, terms].find((list) => list.length > 0) ?? [];
   }
 
+  // Many posts have the same words, so normalize and stem each word one time.
+  const preparedWords = new Map();
+  function prepareWord(word) {
+    if (!preparedWords.has(word)) {
+      const text = normalize(word);
+      preparedWords.set(word, { text, stem: window.stem(text) });
+    }
+    return preparedWords.get(word);
+  }
+
   // Prepare the words of a post one time, because the search runs at each keystroke.
-  function prepare(post) {
+  function preparePost(post) {
     return {
       post,
-      keywords: Object.entries(post.keywords).map(([keyword, count]) => [normalize(keyword), count]),
+      keywords: Object.entries(post.keywords).map(([keyword, count]) => ({ word: prepareWord(keyword), count })),
       // The keywords leave out stop words, but the title and the tags can have them. For example, "Work" is a tag.
-      titleWords: splitWords([post.title, ...post.tags].join(' ')),
+      titleWords: splitWords([post.title, ...post.tags].join(' ')).map(prepareWord),
     };
   }
 
-  // Count the words of a post that start with the term.
+  // "dock" matches "docker" because of the start, and "scraping" matches "scrape" because of the stem.
+  function isMatch(word, term) {
+    return word.text.startsWith(term.text) || word.stem === term.stem;
+  }
+
+  // Count the words of a post that match the term.
   function countMatches({ keywords, titleWords }, term) {
-    let sum = titleWords.some((word) => word.startsWith(term)) ? TITLE_WEIGHT : 0;
-    for (const [keyword, count] of keywords) {
-      if (keyword.startsWith(term)) sum += count;
+    let sum = titleWords.some((word) => isMatch(word, term)) ? TITLE_WEIGHT : 0;
+    for (const { word, count } of keywords) {
+      if (isMatch(word, term)) sum += count;
     }
     return sum;
   }
@@ -51,7 +66,8 @@
   // A term that each post has adds nothing to the score. Posts with the same score stay in date order.
   function findPosts(index, terms) {
     const candidates = index.map(({ post }) => ({ post, matchedTerms: 0, score: 0 }));
-    for (const term of terms) {
+    for (const text of terms) {
+      const term = { text, stem: window.stem(text) };
       const counts = index.map((prepared) => countMatches(prepared, term));
       const inverseDocumentFrequency = Math.log(index.length / counts.filter(Boolean).length);
       counts.forEach((count, i) => {
@@ -84,7 +100,7 @@
 
   window.postCards.loadIndex(baseUrl)
     .then((posts) => {
-      const index = posts.map(prepare);
+      const index = posts.map(preparePost);
       input.addEventListener('input', () => search(index));
       // The visitor can type before the index is ready, and the browser can restore an old query.
       search(index);
