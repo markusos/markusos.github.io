@@ -181,6 +181,21 @@ test('each topic page shows its number of posts', () => {
   }
 });
 
+test('each topic and tag page shows its own description', () => {
+  const lists = pages.filter(({ url }) => /^\/(?:projects|work|travel|tags\/[^/]+)\/$/.test(url));
+  expect(lists.length).toBeGreaterThan(3);
+  const descriptions = lists.map(({ url, html }) => {
+    const [, description] = html.match(/<meta name="description" content="([^"]+)"/);
+    // A search engine can cut a longer text.
+    expect(description.length, `Set "description" in the front matter of ${url}`).toBeGreaterThan(70);
+    expect(description.length, url).toBeLessThanOrEqual(160);
+    // A page without a description gets the text of the site, and does not show it.
+    expect(html, url).toContain(`<p>${description}</p>`);
+    return description;
+  });
+  expect(new Set(descriptions).size).toBe(lists.length);
+});
+
 test('each post has its own preview image', () => {
   const images = posts.map(({ url, html }) => {
     const image = html.match(/property="og:image" content="([^"]+)"/)[1];
