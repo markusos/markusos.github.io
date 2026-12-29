@@ -1,0 +1,125 @@
+/**
+ * Side menu
+ */
+
+@keyframes side-menu-in {
+  from { transform: translateX(-100%); }
+}
+
+@keyframes side-menu-out {
+  to { transform: translateX(-100%); }
+}
+
+@keyframes side-menu-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes side-menu-fade-out {
+  to { opacity: 0; }
+}
+
+// The photo viewer uses this class too.
+.menu-open {
+  overflow: hidden;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: auto;
+  width: 300px;
+  max-width: 85vw;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--grey-color-light);
+  color: var(--text-color);
+  background-color: var(--background-color);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &[open] {
+    animation: side-menu-in 0.2s ease-out;
+  }
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: side-menu-fade-in 0.2s ease-out;
+  }
+
+  &.closing {
+    animation: side-menu-out 0.15s ease-in forwards;
+  }
+
+  &.closing::backdrop {
+    animation: side-menu-fade-out 0.15s ease-in forwards;
+  }
+
+  .side-menu-panel {
+    min-height: 100%;
+    padding: 12px 12px $spacing-unit;
+  }
+
+  .side-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 12px;
+  }
+
+  .side-menu-title {
+    font-size: 20px;
+  }
+
+  .icon-line {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--blue-color-dark);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .side-menu-group {
+    margin: 20px 0 4px;
+    padding-left: 12px;
+    font-size: $small-font-size;
+    font-weight: 400;
+    color: var(--muted-color);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 6px;
+
+    &:hover {
+      color: var(--link-hover-color);
+      background-color: var(--grey-color-light);
+      text-decoration: none;
+    }
+
+    &[aria-current="page"] {
+      font-weight: bold;
+      background-color: var(--blue-color-light);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-menu,
+  .side-menu::backdrop {
+    animation: none !important;
+  }
+}

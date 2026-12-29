@@ -65,8 +65,15 @@ async function main() {
     const sizes = copies.map(({ width, data }) => `${width}: ${Math.round((data.length * 0.75) / 1024)} KB`);
     console.log(`${url} ${Math.round(file.length / 1024)} KB -> ${sizes.join(', ')}`);
   }
-  fs.writeFileSync('/data/images.json', `${JSON.stringify(list, null, 2)}\n`);
+  const json = `${JSON.stringify(list, null, 2)}\n`;
+  fs.writeFileSync('/data/images.json', json);
   await browser.close();
+
+  // Delete the copies that are not in the list, for example those of a deleted image.
+  for (const file of fs.readdirSync('/responsive').filter((name) => !json.includes(`/assets/responsive/${name} `))) {
+    fs.unlinkSync(`/responsive/${file}`);
+    console.log(`Deleted assets/responsive/${file}`);
+  }
 }
 
 main().catch((error) => {

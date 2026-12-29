@@ -4,10 +4,15 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # The posts with a marked photo, and all entries without a post.
-files="$(grep -lE '\{:[^}]*\.photo\b' _posts/* || true)
+files="$(grep -lE '\{:[^}]*\.photo[ }]' _posts/* || true)
 $(find _photos -name '*.md')"
 years="$(echo "$files" | while read -r file; do
-  if [ -n "$file" ]; then sed -n 's/^date: *\([0-9]\{4\}\).*/\1/p' "$file" | head -1; fi
+  if [ -n "$file" ]; then
+    year="$(sed -n "s/^date: *[\"']\{0,1\}\([0-9]\{4\}\).*/\1/p" "$file" | head -1)"
+    # Without a date in the front matter, Jekyll uses the date in the file name.
+    if [ -z "$year" ]; then year="$(basename "$file" | cut -c1-4)"; fi
+    echo "$year"
+  fi
 done | sort -ru)"
 newest="$(echo "$years" | head -1)"
 

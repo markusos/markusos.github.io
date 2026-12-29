@@ -8,7 +8,7 @@ permalink: /search/
   <h1 class="post-title">Search</h1>
 </header>
 
-<div id="search" data-baseurl="{{ site.baseurl }}">
+<div id="search" data-baseurl="{{ site.baseurl }}" data-split-chars="{{ site.data.split_chars.chars | join: "" | escape }}">
   <input type="search" id="search-input" placeholder="Search articles..." aria-label="Search articles" autofocus>
 
   <div id="search-suggestions">
@@ -26,6 +26,9 @@ permalink: /search/
       {% endfor %}
     </ul>
   </div>
+
+  <div id="search-results" aria-live="polite"></div>
 </div>
 
-<script src="{{ site.baseurl }}/assets/js/search.js?v={{ site.time | date: "%s" }}"></script>
+<script defer src="{{ site.baseurl }}/assets/js/post-cards.js?v={{ site.time | date: "%s" }}"></script>
+<script defer src="{{ site.baseurl }}/assets/js/search.js?v={{ site.time | date: "%s" }}"></script>

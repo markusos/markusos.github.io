@@ -39,7 +39,6 @@ $blue-color-dark:   darken($blue-color, 25%);
   --bg-color-dark:       #{$bg-color-dark};
   --brand-color:         #{$brand-color};
   --button-color:        #{$button-color};
-  --button-color-hover:  #{darken($button-color, 10%)};
   --grey-color:          #{$grey-color};
   --grey-color-light:    #{$grey-color-light};
   --grey-color-dark:     #{$grey-color-dark};
@@ -47,7 +46,6 @@ $blue-color-dark:   darken($blue-color, 25%);
   --blue-color:          #{$blue-color};
   --blue-color-light:    #{$blue-color-light};
   --blue-color-dark:     #{$blue-color-dark};
-  --surface-color:       #ffffff;
   --input-border-color:  #cccccc;
   --link-hover-color:    #{darken($blue-color-dark, 10%)};
   --code-background:     #f4f5f6;
@@ -57,15 +55,26 @@ $blue-color-dark:   darken($blue-color, 25%);
   --warning-icon:        #8f6000;
 }
 
-// Dark mode overrides — applied via OS preference unless manually overridden
-@mixin dark-theme {
+// Styles for the dark theme: the visitor selected it, or the device uses it and the visitor did not select the light theme.
+@mixin on-dark {
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+      @content;
+    }
+  }
+
+  html[data-theme="dark"] {
+    @content;
+  }
+}
+
+@include on-dark {
   color-scheme: dark;
   --text-color:         #d4d4d4;
   --background-color:    #1e1e1e;
   --bg-color-dark:       #282828;
   --brand-color:         #5a9fd4;
   --button-color:        #5a9fd4;
-  --button-color-hover:  #3a7db5;
   --grey-color:          #999999;
   --grey-color-light:    #383838;
   --grey-color-dark:     #c0c0c0;
@@ -73,7 +82,6 @@ $blue-color-dark:   darken($blue-color, 25%);
   --blue-color:          #7fb3d3;
   --blue-color-light:    #1e3040;
   --blue-color-dark:     #7fb3d3;
-  --surface-color:       #252525;
   --input-border-color:  #444444;
   --link-hover-color:    #a9cde2;
   --code-background:     #2e2e2e;
@@ -83,16 +91,6 @@ $blue-color-dark:   darken($blue-color, 25%);
   --warning-icon:        #e3b341;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    @include dark-theme;
-  }
-}
-
-:root[data-theme="dark"] {
-  @include dark-theme;
-}
-
 // Width of the content area
 $content-width:     800px;
 $on-palm:           600px;
@@ -100,8 +98,6 @@ $on-laptop:         800px;
 
 // Default to border-box for box-sizing
 * {
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
 }
 
@@ -118,9 +114,28 @@ $on-laptop:         800px;
     }
 }
 
+// This is the style of the main title on each page.
+@mixin page-title {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+
+  @include media-query($on-palm) {
+    font-size: 28px;
+  }
+}
+
+// Size of the round and square icon buttons
+$button-size: 44px;
+
 // Import partials from `sass_dir` (defaults to `_sass`)
 @import
         "base",
         "layout",
+        "side-menu",
+        "post-list",
+        "post",
+        "pages",
+        "photos",
         "syntax-highlighting"
 ;

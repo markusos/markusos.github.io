@@ -10,10 +10,8 @@ layout: default
     <article class="post-content">
         <p>{{ content }}</p>
 
-        {% assign tag = page.title | sluggify %}
-        {% assign tag_posts = site.tags[tag] %}
         <ul class="post-list">
-            {% for post in tag_posts %}
+            {% for post in site.tags[page.title] %}
             {% include post-list-item.html post=post index=forloop.index hide_tag=page.title %}
             {% endfor %}
         </ul>

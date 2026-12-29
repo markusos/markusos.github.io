@@ -66,7 +66,7 @@
 }
 
 // Dark mode syntax highlighting overrides
-@mixin dark-syntax {
+@include on-dark {
     .highlight {
         .c, .cm, .c1         { color: #8b949e } // Comments
         .cs, .cp             { color: #8b949e }
@@ -101,14 +101,4 @@
         .gi .x               { color: #aff5b4; background-color: #0f5323 }
         .w                   { color: #8b949e }
     }
-}
-
-@media (prefers-color-scheme: dark) {
-    html:not([data-theme="light"]) {
-        @include dark-syntax;
-    }
-}
-
-html[data-theme="dark"] {
-    @include dark-syntax;
 }

@@ -18,6 +18,7 @@ test('internal links and files exist', () => {
     for (const [, url] of body.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
       const internal = url.startsWith('/') && !url.startsWith('//');
       if ((internal || url.startsWith(ORIGIN)) && !exists(url)) broken.push(`${page.url} -> ${url}`);
+      if (url.startsWith('#') && !page.html.includes(` id="${url.slice(1)}"`)) broken.push(`${page.url} -> ${url}`);
     }
   }
   expect(broken).toEqual([]);
@@ -219,8 +220,33 @@ test('each post with an image has its own thumbnail in the lists', () => {
   expect(new Set(thumbnails.values()).size).toBe(thumbnails.size);
 });
 
+test('each tag of a post has a page', () => {
+  const index = JSON.parse(fs.readFileSync('/build/search_index.json', 'utf8'));
+  expect(index.length).toBe(posts.length);
+  for (const { url, tags } of index) {
+    const { html } = posts.find((post) => post.url === url);
+    for (const tag of tags) {
+      const page = `/tags/${tag.toLowerCase()}/`;
+      expect(exists(page), `Add a file to _post_tags for the tag "${tag}" of ${url}`).toBe(true);
+      expect(html, `The title in _post_tags must be "${tag}"`).toContain(`<a href="${page}">`);
+    }
+  }
+});
+
+test('the site uses each image that a script makes', () => {
+  const site = pages.map(({ html }) => html).join('\n');
+  for (const [folder, script] of [['previews', '_previews'], ['thumbnails', '_previews'], ['responsive', '_images']]) {
+    const files = fs.readdirSync(`/build/assets/${folder}`);
+    expect(files.length).toBeGreaterThan(0);
+    const unused = files.filter((file) => !site.includes(`/assets/${folder}/${file}`));
+    expect(unused, `Run ${script}/run to delete old images in assets/${folder}`).toEqual([]);
+  }
+});
+
 test('pages have link preview tags', () => {
   for (const { url, html } of pages) {
+    // The site has no Twitter account.
+    expect(html, url).not.toContain('twitter:site');
     for (const property of ['og:title', 'og:description', 'og:image']) {
       expect(html, `${property} on ${url}`).toMatch(new RegExp(`property="${property}" content="[^"]+"`));
     }
