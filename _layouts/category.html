@@ -9,6 +9,8 @@ layout: default
     <p class="post-note">{{ topic_posts.size }} post{% unless topic_posts.size == 1 %}s{% endunless %}</p>
   </header>
 
+  <p>{{ page.description | escape }}</p>
+
   <ul class="post-list">
     {% for post in topic_posts %}
     {% include post-list-item.html post=post index=forloop.index %}
