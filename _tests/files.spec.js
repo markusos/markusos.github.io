@@ -233,6 +233,22 @@ test('each tag of a post has a page', () => {
   }
 });
 
+test('the search index leaves out stop words that YAML can read as another type', () => {
+  const index = JSON.parse(fs.readFileSync('/build/search_index.json', 'utf8'));
+  const words = index.flatMap(({ keywords }) => Object.keys(keywords));
+  expect(words.length).toBeGreaterThan(0);
+  const found = ['on', 'off', 'no', '39'].filter((word) => words.includes(word));
+  expect(found, 'Put quotes around these words in _data/stop_words.yml').toEqual([]);
+});
+
+test('the words in the search index have only letters and numbers', () => {
+  const index = JSON.parse(fs.readFileSync('/build/search_index.json', 'utf8'));
+  const words = new Set(index.flatMap(({ keywords }) => Object.keys(keywords)));
+  expect(words.size).toBeGreaterThan(0);
+  const wrong = [...words].filter((word) => !/^[\p{L}\p{M}\p{N}]+$/u.test(word));
+  expect(wrong, 'Add the other characters to _data/split_chars.yml').toEqual([]);
+});
+
 test('the site uses each image that a script makes', () => {
   const site = pages.map(({ html }) => html).join('\n');
   for (const [folder, script] of [['previews', '_previews'], ['thumbnails', '_previews'], ['responsive', '_images']]) {

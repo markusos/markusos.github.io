@@ -2,6 +2,7 @@
   const section = document.getElementById('related-posts');
   const { url: currentUrl, baseurl: baseUrl } = section.dataset;
   const MAX_RESULTS = 3;
+  const MIN_SCORE = 0.09; // Posts with a lower score have little in common.
 
   // A plain object already has names such as "constructor", and a post can contain that word.
   const emptyObject = () => Object.create(null);
@@ -61,7 +62,7 @@
       const related = index
         .filter(p => p !== currentPost)
         .map(p => ({ post: p, score: cosine(currentVec, toVector(p)) }))
-        .filter(c => c.score > 0.10)
+        .filter(c => c.score > MIN_SCORE)
         .sort((a, b) => b.score - a.score)
         .slice(0, MAX_RESULTS);
 

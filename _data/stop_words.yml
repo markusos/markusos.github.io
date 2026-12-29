@@ -1,64 +1,114 @@
+# Words that the search index leaves out.
+# Put quotes around numbers and around words such as "on" and "no". YAML reads them as numbers, true or false.
 words:
   - a
+  - able
   - about
   - above
+  - absolutely
+  - across
+  - actually
   - after
   - again
   - against
+  - ago
   - all
+  - almost
+  - along
+  - already
   - also
+  - although
+  - always
   - am
+  - among
   - an
   - and
   - another
   - any
+  - anything
+  - anywhere
   - are
   - around
   - as
   - at
   - back
   - based
+  - basically
   - be
+  - became
   - because
+  - become
+  - becomes
   - been
   - before
+  - behind
   - being
   - below
   - between
+  - beyond
   - both
   - but
   - by
   - came
   - can
+  - cannot
   - come
   - comes
   - could
+  - couple
+  - currently
+  - definitely
   - did
   - different
   - do
   - does
   - doing
   - don
+  - done
   - down
   - due
   - during
   - each
+  - easily
   - either
+  - else
+  - enough
+  - entirely
+  - especially
+  - etc
   - even
+  - ever
   - every
+  - everyone
+  - everything
+  - everywhere
+  - exactly
   - example
+  - far
   - few
+  - finally
   - first
+  - five
   - following
   - for
+  - found
+  - four
   - from
   - further
+  - generally
+  - genuinely
   - get
   - gets
+  - getting
   - give
   - given
+  - gives
+  - giving
   - go
   - goes
+  - going
+  - gone
+  - gonna
   - got
   - had
   - has
@@ -72,6 +122,8 @@ words:
   - him
   - himself
   - his
+  - honestly
+  - hopefully
   - how
   - however
   - i
@@ -87,40 +139,61 @@ words:
   - just
   - keep
   - keeps
+  - kind
   - know
   - knows
   - last
+  - later
+  - least
+  - less
   - let
+  - lets
   - like
+  - likely
+  - little
   - look
+  - looking
   - lot
   - made
+  - mainly
   - make
   - makes
+  - making
   - many
   - may
+  - maybe
   - me
+  - means
+  - might
   - more
   - most
+  - mostly
   - much
+  - must
   - my
   - myself
   - need
+  - needed
   - needs
+  - never
   - new
   - next
-  - no
+  - "no"
+  - none
   - nor
   - not
+  - nothing
   - now
   - of
-  - off
+  - "off"
   - often
-  - on
+  - "on"
   - once
   - one
+  - ones
   - only
   - or
+  - originally
   - other
   - our
   - ours
@@ -128,12 +201,22 @@ words:
   - out
   - over
   - own
+  - particularly
   - per
+  - perhaps
+  - pretty
+  - previously
+  - probably
   - put
   - puts
+  - quickly
   - quite
+  - rather
   - really
+  - recently
+  - relatively
   - right
+  - roughly
   - run
   - runs
   - s
@@ -142,18 +225,28 @@ words:
   - say
   - says
   - see
+  - seeing
   - seem
+  - seemed
   - seems
   - set
   - sets
+  - several
   - she
   - should
+  - simply
   - since
+  - slightly
   - so
   - some
+  - someone
   - something
+  - sometimes
+  - soon
+  - started
   - still
   - such
+  - sure
   - t
   - take
   - takes
@@ -166,41 +259,60 @@ words:
   - themselves
   - then
   - there
+  - therefore
   - these
   - they
+  - thing
+  - things
   - think
   - thinks
   - this
   - those
   - though
+  - three
   - through
   - thus
   - to
+  - together
   - too
   - took
+  - toward
+  - towards
+  - tried
+  - truly
+  - try
+  - trying
   - two
   - under
   - until
   - up
+  - us
   - use
   - used
+  - uses
   - using
+  - usually
   - very
   - via
   - want
+  - wanted
   - wants
   - was
+  - way
+  - ways
   - we
   - well
   - went
   - were
   - what
+  - whatever
   - when
   - where
   - whether
   - which
   - while
   - who
+  - whole
   - whom
   - why
   - will
@@ -209,15 +321,30 @@ words:
   - without
   - work
   - works
+  - would
   - yet
   - you
   - your
   - yours
   - yourself
   - yourselves
+  # Parts of short forms. The index splits "doesn't" into "doesn" and "t".
+  - aren
+  - couldn
+  - didn
+  - doesn
+  - hasn
+  - haven
+  - isn
+  - ll
+  - re
+  - ve
+  - wasn
+  - weren
+  - wouldn
   # HTML entity artifacts from escape filter
   - quot
   - amp
   - gt
   - lt
-  - 39
+  - "39"
