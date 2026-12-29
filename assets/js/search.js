@@ -8,14 +8,9 @@
   const MAX_CARDS = 10;
   const TITLE_WEIGHT = 10; // A match in the title or the tags counts as much as 10 matches in the text.
 
-  // Use lowercase letters without accents, so that "cafe" finds "café".
-  function normalize(text) {
-    return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-  }
-
   // The words in search_index.json have only letters and numbers.
   function splitWords(text) {
-    return normalize(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    return window.searchIndex.normalize(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   }
 
   function splitQuery(query) {
@@ -28,12 +23,11 @@
     return [topicTerms, longTerms, terms].find((list) => list.length > 0) ?? [];
   }
 
-  // Many posts have the same words, so normalize and stem each word one time.
+  // Many posts have the same words, so prepare each word one time.
   const preparedWords = new Map();
   function prepareWord(word) {
     if (!preparedWords.has(word)) {
-      const text = normalize(word);
-      preparedWords.set(word, { text, stem: window.stem(text) });
+      preparedWords.set(word, { text: window.searchIndex.normalize(word), stem: window.searchIndex.stem(word) });
     }
     return preparedWords.get(word);
   }
@@ -67,7 +61,7 @@
   function findPosts(index, terms) {
     const candidates = index.map(({ post }) => ({ post, matchedTerms: 0, score: 0 }));
     for (const text of terms) {
-      const term = { text, stem: window.stem(text) };
+      const term = { text, stem: window.searchIndex.stem(text) };
       const counts = index.map((prepared) => countMatches(prepared, term));
       const inverseDocumentFrequency = Math.log(index.length / counts.filter(Boolean).length);
       counts.forEach((count, i) => {
@@ -98,7 +92,7 @@
     cards.replaceChildren(...posts.slice(0, MAX_CARDS).map((post) => window.postCards.card(post, baseUrl)));
   }
 
-  window.postCards.loadIndex(baseUrl)
+  window.searchIndex.load(baseUrl)
     .then((posts) => {
       const index = posts.map(preparePost);
       input.addEventListener('input', () => search(index));

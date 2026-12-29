@@ -268,7 +268,7 @@ test.describe('search', () => {
   // These tests use their own small index, so that new posts do not change the results.
   const searchIn = async (page, index, query) => {
     const json = index.map((post) => ({ date: 'Jan 1, 2026', tags: [], url: '/', excerpt: '', ...post }));
-    await page.route('**/search_index.json', (route) => route.fulfill({ json }));
+    await page.route('**/search_index.json?v=*', (route) => route.fulfill({ json }));
     return search(page, query);
   };
 
@@ -359,7 +359,7 @@ test.describe('search', () => {
 });
 
 test('search tells the visitor when the index does not load', async ({ page }) => {
-  await page.route('**/search_index.json', (route) => route.fulfill({ status: 404, body: 'Not found' }));
+  await page.route('**/search_index.json?v=*', (route) => route.fulfill({ status: 404, body: 'Not found' }));
   await page.goto('/search/');
   await expect(page.locator('#search-results')).toHaveText('Search is not available.');
 });
@@ -376,7 +376,7 @@ test('a post links to its neighbors and to related posts', async ({ page }) => {
 });
 
 test('related posts work with a word that is also a property of each object', async ({ page }) => {
-  await page.route('**/search_index.json', async (route) => {
+  await page.route('**/search_index.json?v=*', async (route) => {
     const response = await route.fetch();
     const index = await response.json();
     index.find((post) => post.url === mathPost.url).keywords.constructor = 1;
@@ -384,6 +384,74 @@ test('related posts work with a word that is also a property of each object', as
   });
   await page.goto(mathPost.url);
   await expect(page.locator('#related-posts li').first()).toBeVisible();
+});
+
+test('related posts can have other forms of the same words', async ({ page }) => {
+  const post = (title, url, keywords) => ({ title, url, keywords, date: 'Jan 1, 2026', tags: [], excerpt: '' });
+  await page.route('**/search_index.json?v=*', (route) => route.fulfill({ json: [
+    post('Current', mathPost.url, { migrations: 2, databases: 1 }),
+    post('Same words', '/same', { migrating: 1, database: 2 }),
+    post('Other words', '/other', { travel: 1 }),
+  ] }));
+  await page.goto(mathPost.url);
+  await expect(page.locator('#related-posts .post-link')).toHaveText(['Same words']);
+});
+
+test.describe('stem cache', () => {
+  // Count the words that a page stems until it shows posts.
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      let stem;
+      window.stemmedWords = 0;
+      Object.defineProperty(window, 'stem', {
+        get: () => (word) => { window.stemmedWords += 1; return stem(word); },
+        set: (value) => { stem = value; },
+      });
+    });
+  });
+  const openPost = async (page) => {
+    await page.goto(mathPost.url);
+    await expect(page.locator('#related-posts li').first()).toBeVisible();
+    return page.evaluate(() => window.stemmedWords);
+  };
+  const openSearch = async (page) => {
+    await page.goto('/search/');
+    await page.locator('#search-input').fill('hotels');
+    await expect(page.locator('#search-results li').first()).toBeVisible();
+    return page.evaluate(() => window.stemmedWords);
+  };
+  const changeCache = (page, change) => page.evaluate((values) => {
+    localStorage.setItem('stems', JSON.stringify({ ...JSON.parse(localStorage.getItem('stems')), ...values }));
+  }, change);
+
+  test('a post and the search page share the stems', async ({ page }) => {
+    expect(await openPost(page)).toBeGreaterThan(1000);
+    expect(await openPost(page)).toBe(0);
+    // The index does not have all words of the titles, so the search stems a few of them.
+    expect(await openSearch(page)).toBeLessThan(500);
+  });
+
+  test('the stems expire after 4 hours', async ({ page }) => {
+    await openPost(page);
+    const hours = await page.evaluate(() => (JSON.parse(localStorage.getItem('stems')).expires - Date.now()) / 3600000);
+    expect(hours).toBeGreaterThan(3.9);
+    expect(hours).toBeLessThanOrEqual(4);
+    await changeCache(page, { expires: Date.now() - 1 });
+    expect(await openPost(page)).toBeGreaterThan(1000);
+  });
+
+  test('a new build of the site does not use old stems', async ({ page }) => {
+    await openPost(page);
+    await changeCache(page, { version: '?v=1' });
+    expect(await openPost(page)).toBeGreaterThan(1000);
+  });
+
+  test('the pages work when the browser blocks storage', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+      get() { throw new DOMException('denied', 'SecurityError'); },
+    }));
+    expect(await openPost(page)).toBeGreaterThan(1000);
+  });
 });
 
 test('the copy button works when the browser blocks the clipboard', async ({ page }) => {

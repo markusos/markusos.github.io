@@ -7,8 +7,19 @@
   // A plain object already has names such as "constructor", and a post can contain that word.
   const emptyObject = () => Object.create(null);
 
-  window.postCards.loadIndex(baseUrl)
-    .then(index => {
+  // Count the forms of a word as one term. "search" and "searching" have the same stem.
+  function countStems(keywords) {
+    const counts = emptyObject();
+    for (const [word, count] of Object.entries(keywords)) {
+      const stem = window.searchIndex.stem(word);
+      counts[stem] = (counts[stem] || 0) + count;
+    }
+    return counts;
+  }
+
+  window.searchIndex.load(baseUrl)
+    .then(posts => {
+      const index = posts.map(post => ({ ...post, keywords: countStems(post.keywords) }));
       const N = index.length;
 
       // Document frequency: number of posts each term appears in
