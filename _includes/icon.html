@@ -1,2 +1,2 @@
 {%- assign icon = site.data.icons[include.name] -%}
-<svg xmlns="http://www.w3.org/2000/svg" class="icon" aria-hidden="true" focusable="false" viewBox="{{ icon.view_box }}"><path d="{{ icon.path }}"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="icon{% if include.class %} {{ include.class }}{% endif %}" aria-hidden="true" focusable="false" viewBox="{{ icon.view_box }}"><path d="{{ icon.path }}"/></svg>
