@@ -1,4 +1,4 @@
-# Characters between words. The search index and the search box split text at these characters.
+# Characters between words. The search index splits text at these characters.
 chars:
   - "$"
   - "%"
