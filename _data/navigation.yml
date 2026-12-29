@@ -1,5 +1,6 @@
 # Links in the side menu and the footer.
 # Internal links start with "/". Set "footer: true" to repeat a group in the footer.
+# Set "footer: false" on a link to leave it out there.
 - title: Main
   footer: true
   links:
@@ -15,10 +16,13 @@
   links:
     - title: Projects
       url: /projects/
+      footer: false
     - title: Work
       url: /work/
+      footer: false
     - title: Travel
       url: /travel/
+      footer: false
     - title: All tags
       url: /tags/
 

@@ -4,7 +4,7 @@
     {% for group in site.data.navigation %}
       {% if group.footer %}
         {% for link in group.links %}
-          {% include nav_link link=link %}
+          {% unless link.footer == false %}{% include nav_link link=link %}{% endunless %}
         {% endfor %}
       {% endif %}
     {% endfor %}
