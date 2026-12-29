@@ -2,6 +2,7 @@
 layout: default
 title: Search
 permalink: /search/
+description: Search all posts on this site by word, title or tag, or start from a topic or one of the recent posts.
 ---
 
 <header class="post-header">

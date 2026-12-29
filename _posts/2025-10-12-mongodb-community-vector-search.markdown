@@ -8,6 +8,7 @@ tags:
     - AI
     - Data
     - Search
+    - Work
 ---
 
 I've been itching to try MongoDB's vector search ever since I saw it demoed at MongoDB.local NYC back in September. But here's the thing: until recently, it was Atlas-only. If you wanted to build a RAG application or experiment with semantic search, you either paid for Atlas or jury-rigged something with Pinecone or Weaviate alongside your MongoDB instance. It works, but it always felt like a duct taped solution.

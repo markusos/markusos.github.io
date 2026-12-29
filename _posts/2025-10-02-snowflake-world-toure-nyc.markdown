@@ -8,6 +8,7 @@ place: New York, NY
 tags:
     - AI
     - Data
+    - Work
 ---
 
 Is it just me, or is every data conference at the Javits Center this year the exact same conference? A couple of weeks ago it was MongoDB's turn, and today I just got back from the [Snowflake World Tour](https://www.snowflake.com/en/world-tour/nyc/). It felt like deja vu. The lights are different, the logos are different, but the theme being blasted from the keynote stage is identical: AI is here, and we’re the platform you need for it.
