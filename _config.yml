@@ -11,7 +11,8 @@ paginate: 10
 paginate_path: "/page/:num/"
 
 # Build settings
-exclude: # This list replaces the default list of Jekyll, so the Gemfiles are here too.
+exclude: # This list replaces the default lists of Jekyll and GitHub Pages, so the Gemfiles and CNAME are here too.
+  - CNAME
   - Gemfile
   - Gemfile.lock
   - README.md

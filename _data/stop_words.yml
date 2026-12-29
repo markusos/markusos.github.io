@@ -1,3 +1,5 @@
+# Words that the search index leaves out.
+# Put quotes around numbers and around words such as "on" and "no". YAML reads them as numbers, true or false.
 words:
   - a
   - about
@@ -109,14 +111,14 @@ words:
   - needs
   - new
   - next
-  - no
+  - "no"
   - nor
   - not
   - now
   - of
-  - off
+  - "off"
   - often
-  - on
+  - "on"
   - once
   - one
   - only
@@ -220,4 +222,4 @@ words:
   - amp
   - gt
   - lt
-  - 39
+  - "39"
