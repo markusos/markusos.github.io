@@ -5,11 +5,13 @@ words:
   - able
   - about
   - above
+  - absolutely
   - across
   - actually
   - after
   - again
   - against
+  - ago
   - all
   - almost
   - along
@@ -31,6 +33,7 @@ words:
   - at
   - back
   - based
+  - basically
   - be
   - became
   - because
@@ -48,9 +51,13 @@ words:
   - by
   - came
   - can
+  - cannot
   - come
   - comes
   - could
+  - couple
+  - currently
+  - definitely
   - did
   - different
   - do
@@ -62,9 +69,12 @@ words:
   - due
   - during
   - each
+  - easily
   - either
   - else
   - enough
+  - entirely
+  - especially
   - etc
   - even
   - ever
@@ -72,20 +82,33 @@ words:
   - everyone
   - everything
   - everywhere
+  - exactly
   - example
+  - far
   - few
+  - finally
   - first
+  - five
   - following
   - for
+  - found
+  - four
   - from
   - further
+  - generally
+  - genuinely
   - get
   - gets
+  - getting
   - give
   - given
+  - gives
+  - giving
   - go
   - goes
   - going
+  - gone
+  - gonna
   - got
   - had
   - has
@@ -99,6 +122,8 @@ words:
   - him
   - himself
   - his
+  - honestly
+  - hopefully
   - how
   - however
   - i
@@ -114,36 +139,47 @@ words:
   - just
   - keep
   - keeps
+  - kind
   - know
   - knows
   - last
+  - later
   - least
   - less
   - let
   - lets
   - like
+  - likely
+  - little
   - look
+  - looking
   - lot
   - made
+  - mainly
   - make
   - makes
+  - making
   - many
   - may
   - maybe
   - me
+  - means
   - might
   - more
   - most
+  - mostly
   - much
   - must
   - my
   - myself
   - need
+  - needed
   - needs
   - never
   - new
   - next
   - "no"
+  - none
   - nor
   - not
   - nothing
@@ -154,8 +190,10 @@ words:
   - "on"
   - once
   - one
+  - ones
   - only
   - or
+  - originally
   - other
   - our
   - ours
@@ -163,15 +201,22 @@ words:
   - out
   - over
   - own
+  - particularly
   - per
   - perhaps
   - pretty
+  - previously
+  - probably
   - put
   - puts
+  - quickly
   - quite
   - rather
   - really
+  - recently
+  - relatively
   - right
+  - roughly
   - run
   - runs
   - s
@@ -180,21 +225,28 @@ words:
   - say
   - says
   - see
+  - seeing
   - seem
+  - seemed
   - seems
   - set
   - sets
+  - several
   - she
   - should
   - simply
   - since
+  - slightly
   - so
   - some
   - someone
   - something
   - sometimes
+  - soon
+  - started
   - still
   - such
+  - sure
   - t
   - take
   - takes
@@ -210,17 +262,26 @@ words:
   - therefore
   - these
   - they
+  - thing
+  - things
   - think
   - thinks
   - this
   - those
   - though
+  - three
   - through
   - thus
   - to
+  - together
   - too
   - took
   - toward
+  - towards
+  - tried
+  - truly
+  - try
+  - trying
   - two
   - under
   - until
@@ -228,12 +289,17 @@ words:
   - us
   - use
   - used
+  - uses
   - using
+  - usually
   - very
   - via
   - want
+  - wanted
   - wants
   - was
+  - way
+  - ways
   - we
   - well
   - went
@@ -246,6 +312,7 @@ words:
   - which
   - while
   - who
+  - whole
   - whom
   - why
   - will
