@@ -12,6 +12,8 @@ tags:
 
 API:s are a developer's best friends when accessing remote data, but great API:s does not grow on trees. So what do you do when the data you need isn't accessible through a well-designed API, or no API at all for that matter? As long as the data is accessible through your Web browser, you can always just scrape it yourself! In this post, I'll go through how to build a simple Web scraper in 10 min using Guzzle and PHP's DOM parser. I'll also give a brief introduction to XPaths.
 
+![A robot on a small ladder picks one glowing box from a tree of boxes](/assets/robot-web-scraper.png){: .center-image width="1398" height="928" }
+
 > Web scraping is the art of fetching and parsing a Web document to extract information.
 
 When scraping a Web site we first need to request the page and receive the page HTML DOM tree. There are a bunch of tools that could be used for this. One of the more well-known tools is [cURL](http://php.net/manual/en/book.curl.php), a library and command-line tool that can be used to transfer data using a wide range of protocols, including HTTP.
@@ -167,7 +169,7 @@ $posts = $scraper->getNodes('//ul[@class="post-list"]/li');
 
 foreach($posts as $post) {
   $postLink = $scraper->getNode('./h2/a[@class="post-link"]', $post);
-  $date = $scraper->getNode('./span[@class="post-meta"]', $post);
+  $date = $scraper->getNode('./div[@class="post-meta"]/span[@class="post-date"]', $post);
   $excerpt = $scraper->getNode('./p', $post);
 
   echo $postLink->nodeValue;

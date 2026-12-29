@@ -12,6 +12,8 @@ tags:
 
 I recently challenged myself to start learning CasperJS, a scripting tool that is using the PhantomJS WebKit headless browser to navigate the web. For one of my first projects, I decided to build a site map generation script. Since I was already familiar with the Graphviz tools I decided to use the Graphviz sfdp command-line tool to generate visual site maps. This post is a short introduction to the tool, and how to use it.
 
+![A robot connects floating web pages to a larger page with string](/assets/robot-site-map.png){: .center-image width="1400" height="985" }
+
 > CasperJS is an open-source navigation scripting & testing utility written in Javascript for the PhantomJS WebKit headless browser and SlimerJS (Gecko). It eases the process of defining a full navigation scenario and provides useful high-level functions, methods & syntactic sugar. - [casperjs](https://github.com/casperjs/casperjs)
 
 The site mapper tool is available on [Github](https://github.com/markusos/site-mapper).
@@ -56,7 +58,7 @@ $ sfdp -Tsvg map.dot -o sitemap.svg
 
 This creates an SVG image of the site map. It could look something like this:
 
-[![Site map]({{site.url}}/assets/sitemap.png){: .center-image width="2000" height="1651" }]({{site.url}}/assets/sitemap.png)
+[![Site map]({{site.url}}/assets/sitemap.png){: .center-image width="2000" height="1651" loading="lazy" }]({{site.url}}/assets/sitemap.png)
 
 Have any questions or ways to improve the script? Leave a question here below!
 

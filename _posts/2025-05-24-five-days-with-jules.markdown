@@ -12,13 +12,13 @@ tags:
 
 For many in software engineering, the idea of an AI coding assistant feels a bit like magic. You give it a task, and it dives into the codebase to help out. Pretty exciting, right? So, when Google recently opened up access to [Jules](http://jules.google), their new Gemini-powered AI coding agent, I was keen to see how it worked in practice. After trying it out for five days, here’s a look at what I found.
 
+![A robot looks through a magnifying glass at a page of code from a smaller robot, next to a calendar with five days](/assets/robot-jules.png){: .center-image width="1400" height="919" }
+
 ## Getting Started: The Initial "Wow"
 
 First off, let's be clear: the concept is super cool. Imagine an AI that can clone your repository, understand your instructions, and then try to write code, fix bugs, or even update dependencies. When I first set it up and gave Jules its initial tasks, it definitely felt like I was looking at a new way of working.
 
 During this trial period, Google offers five free tasks per day, which provided ample opportunity to experiment without cost concerns.
-
-[![Jules]({{site.url}}/assets/jules.png){: .center-image width="1800" height="1081" }]({{site.url}}/assets/jules.png)
 
 ## What Happens When Jules Gets to Work?
 
@@ -37,6 +37,8 @@ At one point, I was trying to convince Jules to validate the VM status by runnin
 ## Communicating with Jules: Interface and Code Quality
 
 **Feedback Mechanisms:** Currently, communication with Jules happens primarily through a chat interface. While this works for general feedback, it lacks the ability to comment on specific lines of code that Jules suggests. Adding inline code commenting would significantly improve the feedback refinement process.
+
+[![Jules]({{site.url}}/assets/jules.png){: .center-image width="1800" height="1081" loading="lazy" }]({{site.url}}/assets/jules.png)
 
 **Project Context:** I experimented with providing Jules repository-specific context. While we all have project-specific guidelines, there's currently no dedicated mechanism to share this information with Jules (unlike GitHub's `copilot-instructions.md` approach). I tried adding context to the main `README.md` file, but Jules' adoption of this information seemed inconsistent.
 

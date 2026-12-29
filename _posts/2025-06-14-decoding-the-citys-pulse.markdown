@@ -12,13 +12,15 @@ tags:
 
 NYC's 311 system generated ~3.5 million service requests in 2024, a perfect dataset for testing whether local LLMs can handle large-scale text analysis without API costs or rate limits. In this post, I’ll walk through how I used a local LLM to categorize and analyze these requests, revealing insights into the city's pulse.
 
+![A robot with a headset sorts a pile of paper slips into boxes for noise, water, cars and trash, in front of a city skyline](/assets/robot-nyc-311.png){: .center-image width="1400" height="933" }
+
 Instead of processing each request individually, I reduced the dataset to ~1,200 unique combinations of agency, complaint type, and descriptor fields, then used a local LLM to categorize these patterns. This approach works well for pre-computing categories to later use for analysis, such as identifying hotspots or trends. 
 
 ## Visualizing the Baseline Data
 
 Before diving into LLM categorization, let's examine the spatial and temporal patterns in the raw data:
 
-[![2024 311 Requests Heatmap]({{site.url}}/assets/2024_nyc_service_requests_heatmap_by_hour.gif){: .center-image width="864" height="576" }]({{site.url}}/assets/2024_nyc_service_requests_heatmap_by_hour.gif)
+[![2024 311 Requests Heatmap]({{site.url}}/assets/2024_nyc_service_requests_heatmap_by_hour.gif){: .center-image width="864" height="576" loading="lazy" }]({{site.url}}/assets/2024_nyc_service_requests_heatmap_by_hour.gif)
 
 The heatmap shows expected patterns, high density correlates with population density. More interesting is the per-capita analysis:
 

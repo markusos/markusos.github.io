@@ -12,6 +12,8 @@ tags:
 
 In recent years, AI coding tools for software engineers have rapidly improved. Tools like GitHub Copilot, which has been around for over three years, are becoming an integral part of many developers' workflows. However, the question remains: Do these tools really provide value? While I’ve seen the rise of these technologies, it wasn’t until last year that I had the opportunity to use them in my day-to-day work. After experimenting with Google's Gemini coding assistant at work, I decided to explore and compare a few different AI tools in my own time.
 
+![A robot with a clipboard compares two smaller robots at their desks, one with a straight tower of blocks and one with a crooked tower](/assets/robot-ai-tools.png){: .center-image width="1400" height="742" }
+
 For my experiments, I chose GitHub Copilot (which is powered by OpenAI’s GPT-4o model), as well as a local model I had access to via LM Studio: `Llama-3.2-3B-Instruct-4bit`. While the Llama model is less powerful than Copilot’s underlying GPT-4o model, I thought it would be a useful point of comparison, especially since I was able to run it locally on my MacBook.
 
 To make this comparison meaningful, I created a small Python CLI app to solve the classic [Knight's Tour problem](https://en.wikipedia.org/wiki/Knight%27s_tour) — a well-known backtracking problem in mathematics and computer science. The goal is to move a knight around a chessboard, visiting each square exactly once. It's a problem often used to evaluate algorithmic problem-solving and the capabilities of AI in programming tasks.
@@ -25,7 +27,7 @@ The first phase of my experiment was to test whether these AI tools could help m
 
 This initial comparison made it clear that while both tools could help get started, GitHub Copilot was far better at generating a comprehensive, working solution on the first try. However, there was still room for improvement in terms of code quality, as I’ll explain below.
 
-[![LM Studio]({{site.url}}/assets/lm_studio.png){: .center-image width="1800" height="1339" }]({{site.url}}/assets/lm_studio.png)
+[![LM Studio]({{site.url}}/assets/lm_studio.png){: .center-image width="1800" height="1339" loading="lazy" }]({{site.url}}/assets/lm_studio.png)
 
 ## Code Optimization and Performance
 Once the basic solution was in place, I moved on to testing how well the tools could help improve the performance and structure of the code. Specifically, I wanted to see if they could suggest optimizations, such as using Warnsdorf's Rule, which is a heuristic for solving the Knight's Tour problem more efficiently by reducing the number of moves at each step.
