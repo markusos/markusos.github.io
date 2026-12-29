@@ -1,4 +1,5 @@
-// Make WebP copies of each large JPEG and PNG image in the posts, and write the list of copies.
+// Make WebP copies of each large JPEG and PNG image in the posts and on the Photos page.
+// Then write the list of copies.
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('@playwright/test');
@@ -8,11 +9,18 @@ const WIDTHS = [720, 1080, 1400]; // The text is 680 px wide, so 1400 px is enou
 const MIN_BYTES = 80 * 1024; // The test "large post images have smaller copies" uses the same limit.
 const QUALITY = 0.8;
 const IMAGE = /(?:!\[[^\]]*\]\(|<img\b[^>]*?\ssrc=["'])(?:\{\{\s*site\.url\s*\}\})?(\/assets\/[^"')\s]+\.(?:png|jpe?g))/g;
+const PHOTO = /^\s*-?\s*src:\s*["']?(\/assets\/[^"'\s]+\.(?:png|jpe?g))/gm; // In the entries of the Photos page
 
 function largeImages() {
   const posts = fs.readdirSync(path.join(SITE, '_posts'))
     .map((file) => fs.readFileSync(path.join(SITE, '_posts', file), 'utf8'));
-  const urls = posts.flatMap((source) => [...source.matchAll(IMAGE)].map((match) => match[1]));
+  const folder = path.join(SITE, '_photos');
+  const photos = (fs.existsSync(folder) ? fs.readdirSync(folder) : [])
+    .map((file) => fs.readFileSync(path.join(SITE, '_photos', file), 'utf8'));
+  const urls = [
+    ...posts.flatMap((source) => [...source.matchAll(IMAGE)].map((match) => match[1])),
+    ...photos.flatMap((source) => [...source.matchAll(PHOTO)].map((match) => match[1])),
+  ];
   return [...new Set(urls)].sort().filter((url) => fs.statSync(path.join(SITE, url)).size > MIN_BYTES);
 }
 

@@ -23,6 +23,8 @@ plugins:
   - jekyll-seo-tag
 
 collections:
+  photos: # Photos without a post, for the Photos page. Add them with _images/photo.
+    output: false
   post_tags:
     permalink: /tags/:name/
     output: true

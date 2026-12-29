@@ -23,6 +23,8 @@
     - title: Travel
       url: /travel/
       footer: false
+    - title: Photos
+      url: /photos/
     - title: All tags
       url: /tags/
 

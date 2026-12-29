@@ -122,6 +122,39 @@ for (const { name, width, scale, copy } of [
   });
 }
 
+test.describe('photo viewer', () => {
+  const position = (page) => page.locator('.photo-slides').evaluate((slides) => slides.scrollLeft / slides.clientWidth);
+
+  test('opens the selected photo, moves with the keys, and closes', async ({ page }) => {
+    await page.goto('/photos/');
+    const second = page.locator('.photo-grid a').nth(1);
+    await second.click();
+    const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
+    await expect(viewer).toBeVisible();
+    await expect.poll(() => position(page)).toBe(1);
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => position(page)).toBe(2);
+    await viewer.getByRole('button', { name: 'Previous photo' }).click();
+    await expect.poll(() => position(page)).toBe(1);
+    await page.keyboard.press('ArrowLeft');
+    await expect.poll(() => position(page)).toBe(0);
+    await expect(viewer.locator('.photo-previous')).toBeDisabled();
+    await page.keyboard.press('Escape');
+    await expect(viewer).toBeHidden();
+    await expect(second).toBeFocused();
+  });
+
+  test('moves one photo for each key press, also after a button becomes disabled', async ({ page }) => {
+    await page.goto('/photos/');
+    await page.locator('.photo-grid a').nth(1).click();
+    await page.locator('.photo-previous').click();
+    await expect(page.locator('.photo-previous')).toBeDisabled();
+    await expect.poll(() => position(page)).toBe(0);
+    for (let i = 0; i < 4; i += 1) await page.keyboard.press('ArrowRight');
+    await expect.poll(() => position(page)).toBe(4);
+  });
+});
+
 test.describe('animations', () => {
   const url = '/projects/2025/06/14/decoding-the-citys-pulse.html';
   const failPlay = (name) => {

@@ -4,6 +4,7 @@ title:  "Hello World!"
 image: /assets/previews/hello-world.jpg
 date:   2014-12-05 21:00:00
 categories: work
+place: Washington, DC
 redirect_from: /engage/2014/12/05/hello-world.html
 tags:
     - Life
@@ -14,4 +15,4 @@ A little more than a month ago I left almost everything back in Sweden to go to 
 
 I'm gonna use this site to share my experiences and some of the things that I learn during my adventures here in the US.
 
-![Lincoln Memorial]({{site.url}}/assets/lincoln.jpg){: .center-image width="1400" height="1400" }
+![Lincoln Memorial]({{site.url}}/assets/lincoln.jpg){: .center-image .photo width="1400" height="1400" }
