@@ -2,6 +2,7 @@
 layout: about
 title: About
 permalink: /about/
+description: Markus Östberg is a Principal Data Engineer at CipherHealth in New York City who builds data pipelines, Snowflake models and a platform for AI apps.
 ---
 
 <header class="profile">

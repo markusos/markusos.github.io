@@ -196,6 +196,21 @@ test('each topic and tag page shows its own description', () => {
   expect(new Set(descriptions).size).toBe(lists.length);
 });
 
+test('the About, Tags and Search pages have their own description, only for links', () => {
+  const read = (url) => {
+    const { html } = pages.find((page) => page.url === url);
+    return { html, description: html.match(/<meta name="description" content="([^"]+)"/)[1] };
+  };
+  const descriptions = ['/about/', '/tags/', '/search/'].map((url) => {
+    const { html, description } = read(url);
+    expect(description.length, url).toBeLessThanOrEqual(160);
+    expect(html, url).not.toContain(`<p>${description}</p>`);
+    return description;
+  });
+  // The home page has the description of the site.
+  expect(new Set([read('/').description, ...descriptions]).size).toBe(4);
+});
+
 test('each post has its own preview image', () => {
   const images = posts.map(({ url, html }) => {
     const image = html.match(/property="og:image" content="([^"]+)"/)[1];

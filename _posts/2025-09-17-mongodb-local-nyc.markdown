@@ -8,6 +8,7 @@ place: New York, NY
 tags:
     - AI
     - Data
+    - Work
 ---
 
 Just got back from [MongoDB.local NYC](https://www.mongodb.com/company/blog/events/local-nyc-2025-defining-ideal-database-for-ai-era), and my head is still buzzing a bit. It was a long day, but a good one. The theme was pretty much blasted from the stage all day: data infrastructure for the AI era. They kept framing MongoDB as the "memory" for AI agents: the thing that provides context and state so the agents aren't just stateless parrots.
