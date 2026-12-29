@@ -42,6 +42,13 @@ The second night we drove down to Hudson for a completely different vibe. [Lil' 
 
 We can wholeheartedly recommend the whole fried fish, crispy and flaky with a bright citrusy sauce, paired with the Plato Tropical: beans, herbed rice, and garlicky greens. Really, everything we tried was great. After two days of quiet contemplation, the lively restaurant was a welcome jolt of energy and a nice reminder of how much the Hudson Valley has to offer.
 
+<div class="callout">
+    <strong>Update: Dec 29, 2026</strong>
+    <p>
+        Lil' Deb's Oasis has closed. Its website lists October 12, 2026 as the final service.
+    </p>
+</div>
+
 ## Final Thoughts
 
 If you're looking for a genuinely restorative getaway, Piaule is hard to beat. Go midweek if you can. The quiet makes a huge difference, and a little rain doesn't hurt either. And leave one evening for dinner in Hudson. The shift from Piaule's stillness to the lively dining scene there makes the whole trip feel that much richer.

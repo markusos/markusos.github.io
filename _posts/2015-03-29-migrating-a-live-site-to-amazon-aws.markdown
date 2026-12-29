@@ -48,7 +48,7 @@ Below are some of the steps needed to complete the migration, including some goo
     Depending on how much traffic your site has, this might not be the optimal solution. Try to do the database migration when the traffic to the site is at a minimum to minimize the number of transactions you have to recreate manually after the migration.
 
 - Deploy the app to AWS
-    - Set up the project so that you can deploy with the [EB CLI Tool](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create_deploy_PHP_eb.sdlc.html).
+    - Set up the project so that you can deploy with the [EB CLI Tool](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3.html).
     - Deploy using the `eb deploy` command.
     - Open the app site with the `eb open` command.
     <br /><br />
