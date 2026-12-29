@@ -191,6 +191,34 @@ test('each post has its own preview image', () => {
   expect(new Set(images).size).toBe(posts.length);
 });
 
+test('each post with an image has its own thumbnail in the lists', () => {
+  // _previews/previews.js uses the same types of images. The page can show a GIF as a video.
+  const withImage = new Set(posts.filter(({ html }) => {
+    const [content] = html.match(/<article class="post-content">[\s\S]*?<\/article>/);
+    return /<video\b|<img\b[^>]*\ssrc="[^"]*\/assets\/[^"]+\.(?:png|gif|jpe?g)"/.test(content);
+  }).map(({ url }) => url));
+  expect(withImage.size).toBeGreaterThan(0);
+
+  const thumbnails = new Map();
+  const listed = new Set();
+  for (const { url, html } of pages) {
+    const [, list] = html.match(/<ul class="post-list">([\s\S]*?)<\/ul>/) || [];
+    if (!list) continue;
+    for (const item of list.split(/<li\b/).slice(1)) {
+      const [, post] = item.match(/<a class="post-link" href="([^"]+)"/);
+      const [, image] = item.match(/<img src="([^"]+)"/) || ['', ''];
+      listed.add(post);
+      // A post without an image has no thumbnail.
+      if (!image && !withImage.has(post)) continue;
+      expect(image, `Run _previews/run to make the thumbnail of ${post} on ${url}`).toMatch(/^\/assets\/thumbnails\/[^"]+\.webp$/);
+      expect(exists(image), `${url} -> ${image}`).toBe(true);
+      thumbnails.set(post, image);
+    }
+  }
+  expect(listed.size).toBe(posts.length);
+  expect(new Set(thumbnails.values()).size).toBe(thumbnails.size);
+});
+
 test('pages have link preview tags', () => {
   for (const { url, html } of pages) {
     for (const property of ['og:title', 'og:description', 'og:image']) {

@@ -50,15 +50,16 @@ Use a GIF in the post. If it is over 500 KB, run `_images/video assets/<name>.gi
 It makes `<name>.mp4` and `<name>-poster.jpg`, and the post layout shows the video in place of the GIF.
 Keep the GIF. The feed uses it, and so does a browser that cannot play the video.
 
-Link preview images
--------------------
+Link preview images and thumbnails
+----------------------------------
 
-After you add a post or change its title, run `_previews/run`. It needs Docker and a network connection.
+After you add a post, or change its title or first image, run `_previews/run`. It needs Docker and a network connection.
 It makes `assets/previews/<name>.jpg` for each post, where `<name>` is the file name without the date.
-Then add the image to the front matter of the post:
+It also makes `assets/thumbnails/<name>.webp` for the lists of posts. A post without an image gets no thumbnail, and the lists show only its text.
+Then add the preview image to the front matter of the post. The lists find the thumbnail by the same name:
 
     image: /assets/previews/<name>.jpg
 
-The card shows the first image of the post. To use another image, add its address before you run the script:
+Both show the first image of the post. To use another image, add its address before you run the script:
 
     preview_photo: /assets/<photo>.jpg
