@@ -12,6 +12,8 @@ tags:
 
 After spending some time with Anthropic's [Model Context Protocol (MCP)](https://modelcontextprotocol.io), I'm cautiously optimistic about what might be a fundamental shift in how we interact with data. MCP promises to be the "USB-C port for AI applications": a standardized way for LLMs to access external data and tools. While the protocol itself may seem like yet another abstraction layer, the bigger question is whether we're witnessing the early stages of LLMs becoming the primary interface for data exploration.
 
+![A robot holds a cable that is connected to a large database, and data moves through the cable to the robot](/assets/robot-mcp.png){: .center-image width="1400" height="810" }
+
 To test this in practice, I built an NYC 311 Data MCP Server that exposes 3.5 million New York City service requests from 2024, enabling LLMs to interact with the data. The server lets AI assistants run read-only SQL queries against the full dataset: complaint types, geographic patterns, temporal trends. It's built on DuckDB for performance and includes some security guardrails to prevent dangerous operations.
 
 **The bottom line**: It works surprisingly well for basic exploratory data analysis, and raises interesting questions about whether traditional dashboards and BI tools might eventually give way to conversational analytics.
@@ -26,7 +28,7 @@ The good news is that servers are isolated from each other, ensuring they cannot
 
 To test this concept, I built an MCP server using the FastMCP framework with a DuckDB backend optimized for analytics requests. The server provides access to the full 2024 NYC 311 service requests dataset, comprising 3.5 million records with detailed location data (borough, ZIP, latitude/longitude), request specifics, and temporal information. 
 
-[![MCP Architecture]({{site.url}}/assets/mcp.png){: .center-image width="722" height="232" }]({{site.url}}/assets/mcp.png)
+[![MCP Architecture]({{site.url}}/assets/mcp.png){: .center-image width="722" height="232" loading="lazy" }]({{site.url}}/assets/mcp.png)
 
 The core functionality centers around a `query_data` tool that executes read-only SELECT queries, plus a `schema` resource that provides table structure information. Security guardrails block SQL operations altering data (DROP, DELETE, UPDATE, INSERT, ALTER, CREATE, TRUNCATE, EXEC) and enforce LIMIT clauses for SELECT * queries. This allows the LLM to safely explore the dataset without risking accidental data corruption or excessive resource usage.
 

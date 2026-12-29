@@ -1,9 +1,24 @@
 {%- comment -%}
-  One post in a list: date, title, tags and excerpt.
+  One post in a list: thumbnail, date, title, tags and excerpt.
   post: the post to show.
+  index: the position of the post in the list, from 1. The first two thumbnails load immediately.
   hide_tag: optional tag to leave out.
+  _previews/run makes the thumbnail together with the link preview image, so both have the same name.
+  A post without an image has no thumbnail file. A post without its own preview image has the default image of the site.
 {%- endcomment -%}
-<li>
+{%- assign thumbnail = nil -%}
+{%- if include.post.image contains "/previews/" -%}
+  {%- assign thumbnail_path = include.post.image | replace: "/previews/", "/thumbnails/" | replace: ".jpg", ".webp" -%}
+  {%- assign thumbnail = site.static_files | where: "path", thumbnail_path | first -%}
+{%- endif -%}
+<li{% unless thumbnail %} class="no-thumbnail"{% endunless %}>
+  {% if thumbnail %}
+  {% comment %} The title has the same link, so the keyboard and screen readers skip this one. {% endcomment %}
+  <a class="post-thumbnail" href="{{ include.post.url | prepend: site.baseurl }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ thumbnail.path | prepend: site.baseurl }}" alt="" width="480" height="320"{% if include.index > 2 %} loading="lazy"{% endif %}>
+  </a>
+  {% endif %}
+
   <div class="post-meta">{% include post-date.html post=include.post %}</div>
 
   <h2>
@@ -12,5 +27,6 @@
 
   <div class="post-meta">{% include post-tags.html post=include.post hide_tag=include.hide_tag %}</div>
 
-  {{ include.post.excerpt }}
+  {% comment %} The style hides the end of a long excerpt. Without links, the keyboard cannot reach hidden text. {% endcomment %}
+  <p>{{ include.post.excerpt | strip_html | strip }}</p>
 </li>

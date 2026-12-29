@@ -14,7 +14,7 @@ layout: default
         {% assign tag_posts = site.tags[tag] %}
         <ul class="post-list">
             {% for post in tag_posts %}
-            {% include post-list-item.html post=post hide_tag=page.title %}
+            {% include post-list-item.html post=post index=forloop.index hide_tag=page.title %}
             {% endfor %}
         </ul>
 

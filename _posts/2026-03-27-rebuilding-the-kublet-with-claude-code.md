@@ -12,6 +12,8 @@ tags:
 
 Last year I wrote about [my disappointment with the Kublet Kickstarter]({% post_url 2025-02-09-kublet-a-review %}), a $150,000 campaign that shipped nice hardware with software that never lived up to its promise. My three Kublets had been sitting in a drawer ever since. This past week, I pulled them out and, with the help of Claude Code and the new Opus 4.6 model, turned them into the devices I originally backed.
 
+![A robot repairs a small square display at a workbench, next to two displays that show a sun and a line chart](/assets/robot-kublet.png){: .center-image width="1400" height="864" }
+
 ## From paperweight to project
 
 The Kublet hardware is fine. It's a compact ESP32 with a 240x240 LCD, WiFi, and a single button. The software is what let it down. The official app store had almost nothing in it, the companion app didn't do much, and the developer tools barely worked.

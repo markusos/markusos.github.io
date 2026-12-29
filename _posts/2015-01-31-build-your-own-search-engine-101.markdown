@@ -14,6 +14,7 @@ tags:
 
 For many of us, there is something magical with a search engine. You type in a few well selected words and out comes, hopefully, exactly what we are looking for. So how does it work? In this post I'll go through some of the basic building blocks needed for a basic search engine.
 
+![A robot with a magnifying glass pulls one glowing card from a drawer of a card catalog](/assets/robot-search-index.png){: .center-image width="1400" height="835" }
 
 ## Search index
 
@@ -91,7 +92,7 @@ $$
 The weights used to calculate the dot product between a document d and the query q is the TF-IDF scores for each token in the query, calculated both on the query and for the document.
 
 $$
-d \centerdot d = d[0] q[0] + d[1] q[1] + ... + d[n] q[n]
+d \centerdot q = d[0] q[0] + d[1] q[1] + ... + d[n] q[n]
 $$
 
 $$

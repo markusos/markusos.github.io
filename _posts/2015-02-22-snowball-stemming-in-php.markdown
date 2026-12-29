@@ -12,6 +12,8 @@ tags:
 
 When working on my PHP search engine I needed a stemmer to improve the tokenization and search index. After some research, I found the [PECL Stem package](http://pecl.php.net/package/stem), which uses the [Snowball Stemming algorithm](http://snowball.tartarus.org/texts/introduction.html) and has support for multiple languages. Exactly what I needed!
 
+![A robot with pruning shears cuts three potted plants down to their stems](/assets/robot-stemming.png){: .center-image width="1400" height="857" }
+
 The PECL Stem package supports the following languages through these functions:
 
 - **Danish** => stem_danish()

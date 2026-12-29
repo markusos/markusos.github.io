@@ -12,11 +12,11 @@ tags:
 
 Testing is an important aspect of software development, no matter if you use unit testing or if you run the software and manually test the features. In larger more complex systems, the latter method is usually very time-consuming and prone to miss a lot of bugs. That is why we have tools like unit tests and integration tests. To make our lives easier as developers, but also to make us more self-confident when pushing code changes.
 
+![A robot with a checklist gives a thumbs up to boxes that pass through a test gate on a conveyor belt](/assets/robot-travis-ci.png){: .center-image width="1400" height="702" }
+
 Most of us developers have probably been in a situation where we think everything is working fine, just to later find out that a small change we made broke something else. One way to avoid this is to have a build system, like Travis CI hooked up to your git repository. This means that every time you push new changes you know that the whole systems test suite will run. This means that it might be enough to do less local testing when doing minor changes, which speeds up the development process.
 
 In this post, I'm gonna walk through the basics of setting up Travis CI for your GitHub repository.
-
-![Travis CI]({{site.url}}/assets/travis.png){: .center-image width="1612" height="1114" }
 
 The first thing you need to do is to take a look at the [Travis CI website](https://travis-ci.org/) to see what it is all about.
 
@@ -28,6 +28,8 @@ To get started testing your own projects you need to go through these four steps
 - Push the changes to GitHub
 
 Now, each time you push some code your test suit will be run!
+
+![Travis CI]({{site.url}}/assets/travis.png){: .center-image width="1612" height="1114" loading="lazy" }
 
 But wait a minute! Now you probably wonder what a *.travis.yml* file is and what it contains?
 

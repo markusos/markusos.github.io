@@ -14,6 +14,8 @@ tags:
 
 How do you generate and post thousands of tweets in a week? One of my first projects at Engage was to scrape data and generate tweets for all new records fetched from an external API. Your first thought might be to store the data in a database and just remove or flag the record when it has been processed and the tweet has been posted. This might work depending on your setup, but it is not a [good solution](http://programmers.stackexchange.com/questions/231410/why-database-as-queue-so-bad). A better solution is to use a work queue system, like [Beanstalkd](http://kr.github.io/beanstalkd/), to solve the problem.
 
+![A robot releases one bird at a time from a line of birds on a conveyor belt, below a clock](/assets/robot-tweet-queue.png){: .center-image width="1400" height="801" }
+
 > Beanstalk is a simple, fast work queue.
 > Its interface is generic, but was originally designed for reducing the latency of page views in high-volume web applications by running time-consuming tasks asynchronously.
 

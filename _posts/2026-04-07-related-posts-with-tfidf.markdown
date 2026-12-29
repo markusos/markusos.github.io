@@ -15,8 +15,7 @@ tags:
 
 In a [previous post]({{ site.baseurl }}/projects/2025/02/16/adding-search-to-github-pages.html) I added client-side search to this blog using a pre-built search index and TF-IDF scoring. The same index turns out to be all you need to build a related posts feature too, with no changes to the Jekyll build.
 
-[![Related Pages]({{site.url}}/assets/related-pages.png){: .center-image width="1800" height="1229" }]({{site.url}}/assets/related-pages.png)
-
+![A robot looks at a balance scale where one small glowing gem is heavier than a pile of pebbles](/assets/robot-tfidf.png){: .center-image width="1400" height="868" }
 
 ## What is TF-IDF?
 
@@ -177,6 +176,8 @@ The script fetches the search index, computes IDF across all posts, builds TF-ID
 ```
 
 The full file including the DOM rendering code that builds each card is on [GitHub](https://github.com/markusos/markusos.github.io/blob/master/assets/js/related-posts.js). The rendering just creates list items with the same structure as the search results page so they share the same card styling.
+
+[![Related Pages]({{site.url}}/assets/related-pages.png){: .center-image width="1800" height="1229" loading="lazy" }]({{site.url}}/assets/related-pages.png)
 
 The script is loaded with `defer` in the site `<head>` so it does not block page rendering.
 

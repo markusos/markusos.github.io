@@ -1,4 +1,5 @@
 // Draw a 1200 x 630 card for each post: the title, and the first image of the post if it has one.
+// Make a thumbnail of the same image for the lists of posts.
 // A post can select another image with "preview_photo" in its front matter.
 const fs = require('fs');
 const path = require('path');
@@ -7,7 +8,7 @@ const yaml = require('yaml');
 
 const SITE = '/site';
 const TYPES = { '.png': 'png', '.gif': 'gif', '.jpg': 'jpeg', '.jpeg': 'jpeg' };
-const GRID_SIZE = 6;
+const THUMBNAIL = { width: 480, height: 320, quality: 0.8 }; // Lists show it at 240 px, so 480 px is enough for a sharp screen.
 
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -24,7 +25,7 @@ function readPost(file) {
     slug: file.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.\w+$/, ''),
     title: String(title),
     topic: String(topic),
-    images: photo ? [photo] : [...body.matchAll(IMAGE)].map((match) => match[1]),
+    image: photo || [...body.matchAll(IMAGE)].map((match) => match[1])[0],
   };
 }
 
@@ -34,16 +35,23 @@ function imageTag(url) {
   return `<img class="${type}" src="data:image/${type};base64,${data}">`;
 }
 
-function panel(images) {
-  if (images.length === 0) return '';
-  // A post with many small images gets a grid.
-  if (images.length >= GRID_SIZE) {
-    return `<div class="panel grid">${images.slice(0, GRID_SIZE).map(imageTag).join('')}</div>`;
-  }
-  return `<div class="panel">${imageTag(images[0])}</div>`;
+// The browser draws the thumbnail. A photo fills it, and other images fit inside it with a margin.
+function thumbnail({ width, height, quality }) {
+  const image = document.querySelector('.panel img');
+  if (!image) return null;
+  const scales = [width / image.naturalWidth, height / image.naturalHeight];
+  const scale = image.className === 'jpeg' ? Math.max(...scales) : Math.min(...scales) * 0.92;
+  const [w, h] = [image.naturalWidth * scale, image.naturalHeight * scale];
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext('2d');
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+  return canvas.toDataURL('image/webp', quality).split(',')[1];
 }
 
-const card = ({ title, topic, images }) => `<!DOCTYPE html>
+const card = ({ title, topic, image }) => `<!DOCTYPE html>
 <style>
   * { box-sizing: border-box; margin: 0; }
   body { display: flex; width: 1200px; height: 630px; background: #fdfdfd; color: #111;
@@ -56,15 +64,13 @@ const card = ({ title, topic, images }) => `<!DOCTYPE html>
   .panel { width: 520px; height: 100%; background: #eef3f8; display: flex; align-items: center; justify-content: center; }
   .panel img, .panel canvas { width: 100%; height: 100%; object-fit: contain; padding: 32px; }
   .panel .jpeg { object-fit: cover; padding: 0; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: center; justify-items: center; }
-  .grid img, .grid canvas { width: 184px; height: 184px; padding: 0; }
 </style>
 <div class="text">
   <p class="topic">${escape(topic)}</p>
   <h1>${title.split(' ').map((word) => `<span>${escape(word)}</span>`).join(' ')}</h1>
   <p class="site">Markus Östberg · ostberg.dev</p>
 </div>
-${panel(images)}`;
+${image ? `<div class="panel">${imageTag(image)}</div>` : ''}`;
 
 async function main() {
   // Read all posts first, so that an error stops the script before it writes a card.
@@ -79,9 +85,11 @@ async function main() {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   for (const post of posts) {
     await page.setContent(card(post), { waitUntil: 'load' });
-    await page.evaluate(async () => {
+    await page.evaluate(() => Promise.all([...document.images].map((image) => image.decode())));
+    const small = await page.evaluate(thumbnail, THUMBNAIL);
+    if (small) fs.writeFileSync(`/thumbnails/${post.slug}.webp`, Buffer.from(small, 'base64'));
+    await page.evaluate(() => {
       const images = [...document.images];
-      await Promise.all(images.map((image) => image.decode()));
       // A canvas shows the first frame of an animation, so each run gives the same card.
       for (const image of images.filter((item) => item.className === 'gif')) {
         const canvas = document.createElement('canvas');

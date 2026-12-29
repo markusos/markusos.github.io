@@ -13,11 +13,13 @@ tags:
 
 For the last week, I've spent a lot of time migrating one of Engage's clients from a single server setup hosted on DigitalOcean to a load-balanced multi-node server cluster setup on Amazon AWS. This post is a high-level walkthrough of the steps needed to migrate to Amazon AWS.
 
+![A robot moves boxes on a hand truck from one small server to a group of three servers below a cloud](/assets/robot-aws-migration.png){: .center-image width="1400" height="602" }
+
 The client site has a couple of thousands of unique visitors a month. The main reason for the move was not that the single server could not handle the traffic, but that the client had strict demands on the site uptime. We minimize the risk of server maintenance or other unforeseeable events leading to site downtime, by using a multi-node setup.
 
 The figure below shows how the infrastructure is set up in the new AWS environment.
 
-![AWS Setup]({{site.url}}/assets/AWS_setup.png){: .center-image width="565" height="678" }
+![AWS Setup]({{site.url}}/assets/AWS_setup.png){: .center-image width="565" height="678" loading="lazy" }
 
 The setup consists of an Elastic Beanstalk setup with two app server web nodes behind a load balancer. They use an AWS RDS Multi-AZ instance for database storage and an AWS S3 instance for website assets like images and other documents. We also have a separate AWS EC2 instance as a worker server to handle Cron jobs and queuing tasks for the site.
 

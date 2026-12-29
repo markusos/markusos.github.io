@@ -13,9 +13,11 @@ tags:
 
 Yesterday during my lunch break one of my co-workers introduced me, and the other developers at Engage, to the color puzzle game [Kuku-Kube](http://www.kuku-kube.com/). The goal of the game is to as quickly as possible identify and click on a uniquely colored square in a grid of squares. The game has been featured on a number of big sites during the last day, including [Reddit](http://www.reddit.com/r/InternetIsBeautiful/comments/31xz0w/test_your_color_perception/) and [Business Insider](http://www.businessinsider.com/what-is-kukukube-2015-4). This post is about how I build an automatic solver in JavaScript over a lunch break.
 
-![Kuku-Kube Easy]({{site.url}}/assets/KukuKubeEasy.png){: .center-image width="1202" height="1162" }
+![A robot points at the one tile with a lighter color in a grid of 25 tiles](/assets/robot-kuku-kube.png){: .center-image width="1400" height="807" }
 
 It starts off easy, with just a few squares and a significant difference between the colors. But as you play it quickly gets harder. The number of squares increase and the difference in color decrease. After just a few successful clicks there is only a small difference in hue between one square and all the other squares in the grid.
+
+![Kuku-Kube Easy]({{site.url}}/assets/KukuKubeEasy.png){: .center-image width="1202" height="1162" loading="lazy" }
 
 After giving it a few tries I came up with the idea of writing a script that automatically plays the game. The plan was to see what kind of score a perfect player would get compare to the scores we got when we played ourselves.
 

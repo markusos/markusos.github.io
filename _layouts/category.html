@@ -11,7 +11,7 @@ layout: default
 
   <ul class="post-list">
     {% for post in topic_posts %}
-    {% include post-list-item.html post=post %}
+    {% include post-list-item.html post=post index=forloop.index %}
     {% endfor %}
   </ul>
 
