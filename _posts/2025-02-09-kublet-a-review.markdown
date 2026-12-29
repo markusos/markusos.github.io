@@ -15,7 +15,7 @@ The promise was a minimalist device with customizable apps and an active develop
 
 [![Kublet]({{site.url}}/assets/kublet.jpeg){: .center-image width="600" height="396" }]({{site.url}}/assets/kublet.jpeg)
 
-I backed the project soon after it's launce in 2023, and I was excited to receive my 3 Kublets almost a year later in 2024. The device itself seemed decently well-designed and aesthetically pleasing, even though it did feel a bit cheep. The software was a different story. The Kublet apps where slow, buggy, and lacked many of the features promised in the campaign. The [companion mobile app](https://apps.apple.com/us/app/kublet/id6476105211) was empty, and the few available apps for the Kublet were poorly designed and often didn't work. My Kublets quickly became a glorified paperweight, sitting on my desk and displaying outdated information most of the time.
+I backed the project soon after its launch in 2023, and I was excited to receive my 3 Kublets almost a year later in 2024. The device itself seemed decently well-designed and aesthetically pleasing, even though it did feel a bit cheap. The software was a different story. The Kublet apps were slow, buggy, and lacked many of the features promised in the campaign. The [companion mobile app](https://apps.apple.com/us/app/kublet/id6476105211) was empty, and the few available apps for the Kublet were poorly designed and often didn't work. My Kublets quickly became glorified paperweights, sitting on my desk and displaying outdated information most of the time.
 
 Beyond the product itself, communication from the creators dwindled. Concerns raised in the comments were often met with silence or generic troubleshooting advice. Shipping issues added to the frustration, with unexpected costs and address errors. The promised developer community never took off because the tools and support weren't there.
 
@@ -27,6 +27,6 @@ Both projects show how fragile these niche hardware ecosystems are. They depend 
 
 For backers of both projects, the lack of support feels like a betrayal. You're left with devices that have limited functionality and no clear future. It also makes it harder to trust the next Kickstarter campaign for this kind of product.
 
-Months after the initial shipments, the Kublet Kickstarter page and Discord channels remains largely inactive. Updates have ceased, and the creators' presence in the comments has become non-existent. The Tidbyt situation follows a similar trajectory. For many backers of both projects, they have become synonymous with broken promises and a creator team that appears to have vanished. 
+Months after the initial shipments, the Kublet Kickstarter page and Discord channels remain largely inactive. Updates have ceased, and the creators' presence in the comments has become non-existent. The Tidbyt situation follows a similar trajectory. For many backers of both projects, they have become synonymous with broken promises and a creator team that appears to have vanished. 
 
 Both projects are a good reminder that even promising Kickstarter campaigns can end in silence. You're left with hardware that works fine but software that was never finished.

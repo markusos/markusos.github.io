@@ -27,13 +27,13 @@ Use Composer to add the dependencies for the Beanstalkd PHP library:
 $ composer require pda/pheanstalk
 {% endhighlight %}
 
-To send the tweets I used the library [twitter-api-php](https://github.com/J7mbo/twitter-api-php). Lets use Composer to add that to our dependencies too:
+To send the tweets I used the library [twitter-api-php](https://github.com/J7mbo/twitter-api-php). Let's use Composer to add that to our dependencies too:
 
 {% highlight bash %}
 $ composer require j7mbo/twitter-api-php
 {% endhighlight %}
 
-The Composer.json file should now contain something like this:
+The composer.json file should now contain something like this:
 
 {% highlight json %}
 "require": {
@@ -83,9 +83,9 @@ class QueueTweet {
 
 You need to replace the strings in the `$settings` array with your Twitter access tokens. You can create your own Twitter app and generate the access tokens needed here: [apps.twitter.com](https://apps.twitter.com/).
 
-Now we only need to push the messages onto the queue and Beanstalked will take care of the rest.
+Now we only need to push the messages onto the queue and Beanstalkd will take care of the rest.
 
-We use Laravel's built-in [Queue component](http://laravel.com/docs/4.2/queues#basic-usage)  to post the job to Beanstalkd. Since I want the tweets posted spread out during the week I use the `Queue::later()` function, which allows us to add a date and time for when the job should be processed. [Carbon](https://github.com/briannesbitt/Carbon) is a great library for handling dates in PHP, and since Laravel already is dependent on it, we don't need to import anything else to use it.
+We use Laravel's built-in [Queue component](http://laravel.com/docs/4.2/queues#basic-usage)  to post the job to Beanstalkd. Since I want the tweets spread out during the week, I use the `Queue::later()` function, which allows us to add a date and time for when the job should be processed. [Carbon](https://github.com/briannesbitt/Carbon) is a great library for handling dates in PHP, and since Laravel already depends on it, we don't need to import anything else to use it.
 
 {% highlight php %}
 <?php
@@ -112,9 +112,9 @@ If you run into problems and want to inspect Beanstalkd's queue you can use teln
 $ telnet localhost 11300
 $ stats			# show Beanstalkd status
 $ peek-delayed 		# show the next delayed job
-$ stats-job <id>	# show detaild stats of a job, peek-delayed wil give you the id.
+$ stats-job <id>	# show detailed stats of a job, peek-delayed will give you the id.
 {% endhighlight %}
 
 More commands for Beanstalkd can be found [here](https://github.com/kr/beanstalkd/blob/master/doc/protocol.txt).
 
-A sample implementation can be found on [Github](https://github.com/markusos/Twitter-Queue)
+A sample implementation can be found on [GitHub](https://github.com/markusos/Twitter-Queue).

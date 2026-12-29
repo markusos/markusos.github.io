@@ -38,7 +38,7 @@ To install, run:
 $ pecl install stem
 {% endhighlight %}
 
-During the installation process, you will be prompted which languages to install support for. Make sure you select [yes] for all the languages you want to use.
+During the installation process, you will be asked which languages to install support for. Make sure you select [yes] for all the languages you want to use.
 
 After the extension is installed, make sure that your php.ini file contains the line:
 
@@ -46,9 +46,9 @@ After the extension is installed, make sure that your php.ini file contains the 
 extension="stem.so"
 {% endhighlight %}
 
-Remember to reload apache, or whatever webserver you are using.
+Remember to reload Apache, or whatever web server you are using.
 
-To check that if the extension has been correctly loaded by PHP, run:
+To check that the extension has been correctly loaded by PHP, run:
 {% highlight bash %}
 $ php -i | grep 'stem support'
 {% endhighlight %}

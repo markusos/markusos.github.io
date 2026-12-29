@@ -20,7 +20,7 @@ To test this in practice, I built an NYC 311 Data MCP Server that exposes 3.5 mi
 
 ## MCP Architecture
 
-MCP uses a client-server architecture where the host (Claude Desktop, LM Studio, VS Code, etc) coordinates everything and enforces security, while clients maintain isolated sessions with servers that expose data through standardized primitives.
+MCP uses a client-server architecture where the host (Claude Desktop, LM Studio, VS Code, etc.) coordinates everything and enforces security, while clients maintain isolated sessions with servers that expose data through standardized primitives.
 
 The good news is that servers are isolated from each other, ensuring they cannot access the full conversation history. Capability negotiation occurs upfront, allowing you to understand what features are supported before proceeding. While this adds complexity compared to a simple REST endpoint, MCP offers a lightweight and practical standard for tool interoperability. However, as MCP is still in its early stages and evolving rapidly, its long-term adoption remains uncertain.
 
@@ -61,7 +61,7 @@ The assistant successfully analyzed complaint patterns, handled missing data gra
 
 [![MCP Usage in LM Studio]({{site.url}}/assets/mcp_use_lm_studio.png){: .center-image width="1800" height="1077" loading="lazy" }]({{site.url}}/assets/mcp_use_lm_studio.png)
 
-During testing of the MCP server with LM Studio and the `google/gemma-3-27b` model, the AI assistant successfully generated SQL to aggregate data, such as identifying the Zip codes with the most service requests in Brooklyn. When encountering invalid column names, the LLM utilized the schema resource to understand the correct structure and re-queried the data. This highlights how LLMs can leverage structured metadata and iterative refinement to enhance query accuracy, representing a significant advancement beyond basic text-to-SQL conversion.
+During testing of the MCP server with LM Studio and the `google/gemma-3-27b` model, the AI assistant successfully generated SQL to aggregate data, such as identifying the ZIP codes with the most service requests in Brooklyn. When encountering invalid column names, the LLM utilized the schema resource to understand the correct structure and re-queried the data. This highlights how LLMs can leverage structured metadata and iterative refinement to enhance query accuracy, representing a significant advancement beyond basic text-to-SQL conversion.
 
 ```sql
 SELECT 
@@ -89,7 +89,7 @@ What's particularly impressive is how the LLM can enrich raw query results with 
 | 11205 | Park Slope | 649 |
 | 11233 | Flatbush | 648 |
 
-The system works well for natural language to insights without manual SQL writing. While someone fluent in SQL could write these queries more accurately and efficiently, LLMs with MCP enables individuals without SQL expertise to access and interact with data in ways that were previously inaccessible, opening up new possibilities for data exploration.
+The system works well for going from natural language to insights without manual SQL writing. While someone fluent in SQL could write these queries more accurately and efficiently, LLMs with MCP enable individuals without SQL expertise to access and interact with data in ways that were previously inaccessible, opening up new possibilities for data exploration.
 
 ## LLMs as the New Dashboard?
 

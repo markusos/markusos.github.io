@@ -34,7 +34,7 @@ Our first evening, we had dinner at the [on-site restaurant](https://www.piaule.
 
 [![View from Piaule]({{site.url}}/assets/piaule-view.jpg){: .center-image .photo width="1400" height="1400" loading="lazy" }]({{site.url}}/assets/piaule-view.jpg)
 
-What made it feel truly special was the intimacy. There were only one other couple dining with us that night, which gave the whole experience a sense of calm and exclusivity. It almost felt like we had the hotel to ourselves.
+What made it feel truly special was the intimacy. There was only one other couple dining with us that night, which gave the whole experience a sense of calm and exclusivity. It almost felt like we had the hotel to ourselves.
 
 ## Lil' Deb's Oasis
 
