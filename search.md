@@ -35,4 +35,5 @@ permalink: /search/
 
 <script defer src="{{ site.baseurl }}/assets/js/post-cards.js?v={{ site.time | date: "%s" }}"></script>
 <script defer src="{{ site.baseurl }}/assets/js/stemmer.js?v={{ site.time | date: "%s" }}"></script>
+<script defer src="{{ site.baseurl }}/assets/js/search-index.js?v={{ site.time | date: "%s" }}"></script>
 <script defer src="{{ site.baseurl }}/assets/js/search.js?v={{ site.time | date: "%s" }}"></script>

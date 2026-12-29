@@ -1,11 +1,5 @@
-// The search page and the related posts use this script to read the search index and to show posts as cards.
+// The search page and the related posts use this script to show posts as cards.
 window.postCards = (function () {
-  async function loadIndex(baseUrl) {
-    const response = await fetch(`${baseUrl}/search_index.json`);
-    if (!response.ok) throw new Error(`The search index has the status ${response.status}.`);
-    return response.json();
-  }
-
   // Titles and excerpts can contain HTML entities.
   function decodeHtml(html) {
     return new DOMParser().parseFromString(html, 'text/html').documentElement.textContent;
@@ -38,5 +32,5 @@ window.postCards = (function () {
     return item;
   }
 
-  return { loadIndex, card };
+  return { card };
 })();

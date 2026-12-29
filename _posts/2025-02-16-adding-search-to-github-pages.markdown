@@ -16,6 +16,8 @@ Adding search to a blog hosted on GitHub Pages can present some unique challenge
 
 ![A robot walks with a small card catalog on its back, and one glowing card comes out of a drawer](/assets/robot-client-search.png){: .center-image width="1400" height="953" }
 
+**Update, December 2026:** The search now supports stemming, and the code has changed since I wrote this post. Read more in [Adding Stemming to GitHub Pages Search]({% post_url 2026-12-29-adding-stemming-to-github-pages-search %}).
+
 ## Why Client-Side Search?
 
 While third-party search solutions are available, client-side search offers some compelling advantages, especially for smaller blogs. First and foremost, it avoids any external dependencies, keeping your site architecture simple and eliminating reliance on external services. This also gives you complete control over the search functionality and how it's implemented, allowing for customization and fine-tuning to perfectly match your blog's needs. And, of course, a significant benefit is that it's cost-effective, avoiding any recurring costs associated with third-party search services.
