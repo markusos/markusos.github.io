@@ -2,18 +2,29 @@
 # Put quotes around numbers and around words such as "on" and "no". YAML reads them as numbers, true or false.
 words:
   - a
+  - able
   - about
   - above
+  - across
+  - actually
   - after
   - again
   - against
   - all
+  - almost
+  - along
+  - already
   - also
+  - although
+  - always
   - am
+  - among
   - an
   - and
   - another
   - any
+  - anything
+  - anywhere
   - are
   - around
   - as
@@ -21,12 +32,17 @@ words:
   - back
   - based
   - be
+  - became
   - because
+  - become
+  - becomes
   - been
   - before
+  - behind
   - being
   - below
   - between
+  - beyond
   - both
   - but
   - by
@@ -41,13 +57,21 @@ words:
   - does
   - doing
   - don
+  - done
   - down
   - due
   - during
   - each
   - either
+  - else
+  - enough
+  - etc
   - even
+  - ever
   - every
+  - everyone
+  - everything
+  - everywhere
   - example
   - few
   - first
@@ -61,6 +85,7 @@ words:
   - given
   - go
   - goes
+  - going
   - got
   - had
   - has
@@ -92,7 +117,10 @@ words:
   - know
   - knows
   - last
+  - least
+  - less
   - let
+  - lets
   - like
   - look
   - lot
@@ -101,19 +129,24 @@ words:
   - makes
   - many
   - may
+  - maybe
   - me
+  - might
   - more
   - most
   - much
+  - must
   - my
   - myself
   - need
   - needs
+  - never
   - new
   - next
   - "no"
   - nor
   - not
+  - nothing
   - now
   - of
   - "off"
@@ -131,9 +164,12 @@ words:
   - over
   - own
   - per
+  - perhaps
+  - pretty
   - put
   - puts
   - quite
+  - rather
   - really
   - right
   - run
@@ -150,10 +186,13 @@ words:
   - sets
   - she
   - should
+  - simply
   - since
   - so
   - some
+  - someone
   - something
+  - sometimes
   - still
   - such
   - t
@@ -168,6 +207,7 @@ words:
   - themselves
   - then
   - there
+  - therefore
   - these
   - they
   - think
@@ -180,10 +220,12 @@ words:
   - to
   - too
   - took
+  - toward
   - two
   - under
   - until
   - up
+  - us
   - use
   - used
   - using
@@ -197,6 +239,7 @@ words:
   - went
   - were
   - what
+  - whatever
   - when
   - where
   - whether
@@ -211,12 +254,27 @@ words:
   - without
   - work
   - works
+  - would
   - yet
   - you
   - your
   - yours
   - yourself
   - yourselves
+  # Parts of short forms. The index splits "doesn't" into "doesn" and "t".
+  - aren
+  - couldn
+  - didn
+  - doesn
+  - hasn
+  - haven
+  - isn
+  - ll
+  - re
+  - ve
+  - wasn
+  - weren
+  - wouldn
   # HTML entity artifacts from escape filter
   - quot
   - amp
