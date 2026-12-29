@@ -10,7 +10,7 @@ tags:
     - Web
 ---
 
-Setting up OAuth doesn't have to be a pain. There are tons of well-written and documented libraries for OAuth out there that are easy to use. If you want to authenticate against one of the larger sites on the web, like Facebook and Google, chances are that you don't have to do much more than installing the library and setting up some routs for the auth callback. In this post, I'm going to walk through a slightly more complex scenario, where we are gonna authenticate against [Basecamps](http://basecamp.com) API.
+Setting up OAuth doesn't have to be a pain. There are tons of well-written and documented libraries for OAuth out there that are easy to use. If you want to authenticate against one of the larger sites on the web, like Facebook and Google, chances are that you don't have to do much more than install the library and set up some routes for the auth callback. In this post, I'm going to walk through a slightly more complex scenario, where we are gonna authenticate against [Basecamp's](http://basecamp.com) API.
 
 ![A robot shows a glowing ticket to a strict guard robot with a key, in front of a vault door](/assets/robot-oauth.png){: .center-image width="1400" height="766" }
 
@@ -23,7 +23,7 @@ $ composer update
 
 {% endhighlight %}
 
-Next, we need to create a custom OAuth provider for Basecamp, since it is not one of the already implemented OAuth providers in the library. We create a class called BasecampOAuth that extends the Abstract provider from the league/oauth2-client library. All information needed to set this up comes from [Basecamps API documentation](https://github.com/basecamp/api/blob/master/sections/authentication.md).
+Next, we need to create a custom OAuth provider for Basecamp, since it is not one of the already implemented OAuth providers in the library. We create a class called BasecampOAuthProvider that extends the Abstract provider from the league/oauth2-client library. All information needed to set this up comes from [Basecamp's API documentation](https://github.com/basecamp/api/blob/master/sections/authentication.md).
 
 {% highlight php %}
 <?php
@@ -159,7 +159,7 @@ Route::get('/oauth/callback', 'AuthController@oauth_callback');
 
 {% endhighlight %}
 
-We initialize the BasecampOAuth class using the Laravel IoC container for dependency injection. Add this code with your other IoC initialization code, or in bootstrap/start.php.
+We initialize the BasecampOAuthProvider class using the Laravel IoC container for dependency injection. Add this code with your other IoC initialization code, or in bootstrap/start.php.
 
 {% highlight php %}
 <?php
@@ -180,6 +180,6 @@ App::bind('BasecampOAuthProvider', function($app) {
 
 Now we just need to get the access token from the current session with ``Session::get('accessToken')`` and append it to the API calls.
 
-To get the client Id and secret and start building your own app you need to register [here!](https://integrate.37signals.com/)
+To get the client ID and secret and start building your own app you need to register [here!](https://integrate.37signals.com/)
 
-If you want to do OAuth authentification using services from Google, Facebook, or some of the other providers already included in the league/oauth2-client library, you can just skip the first step and use the library provider when implementing the controller code.
+If you want to do OAuth authentication using services from Google, Facebook, or some of the other providers already included in the league/oauth2-client library, you can just skip the first step and use the library provider when implementing the controller code.

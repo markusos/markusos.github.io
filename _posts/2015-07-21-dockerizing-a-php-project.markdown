@@ -11,7 +11,7 @@ tags:
     - Web
 ---
 
-After using Vagrant and VirtualBox at Engage for several months I finally stumbled over a project at work where I got the opportunity to learn and use Docker. Inspired by my newly acquired knowledge I wanted to experiment more with Docker so I decided to "Dockerize" my latest side project.
+After using Vagrant and VirtualBox at Engage for several months I finally stumbled upon a project at work where I got the opportunity to learn and use Docker. Inspired by my newly acquired knowledge I wanted to experiment more with Docker so I decided to "Dockerize" my latest side project.
 
 ![A robot uses a crane to stack containers on a cargo boat](/assets/robot-docker.png){: .center-image width="1400" height="881" }
 
@@ -25,7 +25,7 @@ There are many great tutorials out there, so I'm not going to dive too deeply in
 
 ![boot2docker]({{site.url}}/assets/boot2docker.png){: .center-image width="1138" height="546" loading="lazy" }
 
-Since Docker does not run natively on Mac you need to run it inside a Virtual Machine. Boot2Docker is a lightweight VM custom-built for running Docker. If you have used Vagrant before, you'll feel right at home. Follow the installation guide in Dockers documentation for Mac and you should be ready in no time. If you already have [VirtualBox](https://www.virtualbox.org/) and my favorite package manager for Mac, [Brew](http://brew.sh/), installed; all you need to do is to run:
+Since Docker does not run natively on Mac you need to run it inside a Virtual Machine. Boot2Docker is a lightweight VM custom-built for running Docker. If you have used Vagrant before, you'll feel right at home. Follow the installation guide in Docker's documentation for Mac and you should be ready in no time. If you already have [VirtualBox](https://www.virtualbox.org/) and my favorite package manager for Mac, [Brew](http://brew.sh/), installed, all you need to do is to run:
 
 {% highlight bash %}
 
@@ -36,7 +36,7 @@ $ boot2docker up
 
 {% endhighlight %}
 
-The next step is to install Docker-Compose. It is another great tool, used to defines multi-container applications. It basically keeps track of how to initialize and run applications that need several docker containers that are linked together. You can read more here: [docs.docker.com/compose/](https://docs.docker.com/compose/)
+The next step is to install Docker-Compose. It is another great tool, used to define multi-container applications. It basically keeps track of how to initialize and run applications that need several docker containers that are linked together. You can read more here: [docs.docker.com/compose/](https://docs.docker.com/compose/)
 
 {% highlight bash %}
 
@@ -44,7 +44,7 @@ $ brew install docker-compose
 
 {% endhighlight %}
 
-## Define the Applications Dockerfile
+## Define the Application's Dockerfile
 
 Let's start by looking at a simple Dockerfile, the basic configuration that docker uses to build a container:
 
@@ -64,15 +64,15 @@ ADD . /code
 
 This basic file contains three commands `FROM`, `RUN` and `ADD`:
 
-`FROM ubuntu:latest` pulls the latest official Ubuntu container image and uses it as a base for the container. The FROM command is used to define the parent image of the
+`FROM ubuntu:latest` pulls the latest official Ubuntu container image and uses it as a base for the container. The FROM command is used to define the parent image of the container.
 
-`RUN apt-get update && apt-get install php5 php5-json php5-mysql -y` Updates the system and installs some common php5 dependencies, it is easy to install more dependencies if needed. The following lines with `RUN` commands install more dependencies and PHP libraries used through the pecl package manager.
+`RUN apt-get update && apt-get install php5 php5-json php5-mysql -y` updates the package lists and installs some common php5 dependencies. It is easy to install more dependencies if needed. The following lines with `RUN` commands install more dependencies and PHP libraries used through the pecl package manager.
 
-`ADD . /code` mounts the current directory (the directory where the docker command is run from) to the code directory inside the container.
+`ADD . /code` copies the current directory (the directory where the docker command is run from) to the code directory inside the container.
 
 ## Docker-Compose
 
-If you want you can run build and run the container by itself, but we are going to use this container in combination with some other containers hosting the caching provider Memchached and the databases MySQL and MongoDB. To set this up we are going to use Docker-Compose.
+If you want you can build and run the container by itself, but we are going to use this container in combination with some other containers hosting the caching provider Memcached and the databases MySQL and MongoDB. To set this up we are going to use Docker-Compose.
 
 To use Docker-Compose we first need to define a docker-compose.yml configuration file:
 
@@ -154,7 +154,7 @@ $ docker-compose up
 
 The containers should now be running in your docker container host and should be accessible at the host's IP on port 8000.
 
-Below follows some good to know commands when getting started with Docker.
+Below are some good-to-know commands when getting started with Docker.
 
 {% highlight bash %}
 
@@ -163,9 +163,6 @@ $ boot2docker ssh
 
 # List running containers
 $ docker ps
-
-# List built docker images
-$ docker images
 
 # List built docker images
 $ docker images

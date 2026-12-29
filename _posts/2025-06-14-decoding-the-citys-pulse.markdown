@@ -22,7 +22,7 @@ Before diving into LLM categorization, let's examine the spatial and temporal pa
 
 [![2024 311 Requests Heatmap]({{site.url}}/assets/2024_nyc_service_requests_heatmap_by_hour.gif){: .center-image width="864" height="576" loading="lazy" }]({{site.url}}/assets/2024_nyc_service_requests_heatmap_by_hour.gif)
 
-The heatmap shows expected patterns, high density correlates with population density. More interesting is the per-capita analysis:
+The heatmap shows expected patterns: high density correlates with population density. More interesting is the per-capita analysis:
 
 [![2024 311 Requests Choropleth]({{site.url}}/assets/2024_nyc_service_requests_choropleth_map_by_month.gif){: .center-image width="864" height="576" loading="lazy" }]({{site.url}}/assets/2024_nyc_service_requests_choropleth_map_by_month.gif)
 
@@ -125,7 +125,7 @@ This UDF handles the API communication, error handling, and JSON schema enforcem
 
 ### SQL-Powered Categorization
 
-The following python code snippet demonstrates how to use the UDF within a DuckDB query to categorize service requests based on agency, complaint type, and description. The LLM processes each unique combination, returning a JSON object with the assigned category and subcategory.
+The following Python code snippet demonstrates how to use the UDF within a DuckDB query to categorize service requests based on agency, complaint type, and description. The LLM processes each unique combination, returning a JSON object with the assigned category and subcategory.
 
 Load the UDF and other necessary libraries, then define the system prompt and JSON schema for the LLM:
 
@@ -261,11 +261,11 @@ result = con.execute(query).fetchall()
 print(result)
 ```
 
-The input dataset is a Parquet file containing NYC 311 service requests for 2024, which is read into DuckDB. The query deduplicates the dataset to focus on unique combinations of agency, complaint type, and descriptor, significantly reducing the number of LLM calls required.
+The input dataset is a Parquet file containing NYC 311 service requests for 2024, which is read into DuckDB. The query deduplicates the dataset to focus on unique combinations of agency, complaint type, and descriptor. This reduces it from 3.5 million records to just ~1,200 combinations, and with that the number of LLM calls required.
 
-The `categories.json` file contains the predefined categories and subcategories, which the LLM uses to classify requests. The query deduplicates the dataset, reducing it from 3.5 million records to just ~1,200 unique combinations.
+The `categories.json` file contains the predefined categories and subcategories, which the LLM uses to classify requests.
 
-The resulting categorized data is saved to a CSV file, which can be used for further analysis, by loading it back into DuckDB or any other data analysis tool.
+The resulting categorized data is saved to a CSV file, which can be used for further analysis by loading it back into DuckDB or any other data analysis tool.
 
 ### Processing Results
 
@@ -306,7 +306,7 @@ The key technical insight—deduplication before processing—reduced computatio
 - Accuracy: 98% on manual validation sample
 - Cost: $0
 
-The complete methodology could be applied to any large-scale text classification task where deduplication is possible, or sufficiently unique combinations exist. This opens up new possibilities for real-time categorization of citizen requests, customer feedback, and other large text datasets.
+The complete methodology could be applied to any large-scale text classification task where deduplication leaves a small set of unique combinations. This opens up new possibilities for real-time categorization of citizen requests, customer feedback, and other large text datasets.
 
 ## What's Next?
 

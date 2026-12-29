@@ -11,7 +11,7 @@ tags:
     - Work
 ---
 
-I've been itching to try MongoDB's vector search ever since I saw it demoed at MongoDB.local NYC back in September. But here's the thing: until recently, it was Atlas-only. If you wanted to build a RAG application or experiment with semantic search, you either paid for Atlas or jury-rigged something with Pinecone or Weaviate alongside your MongoDB instance. It works, but it always felt like a duct taped solution.
+I've been itching to try MongoDB's vector search ever since I saw it demoed at MongoDB.local NYC back in September. But here's the thing: until recently, it was Atlas-only. If you wanted to build a RAG application or experiment with semantic search, you either paid for Atlas or jury-rigged something with Pinecone or Weaviate alongside your MongoDB instance. It works, but it always felt like a duct-taped solution.
 
 ![A robot looks through a telescope at many stars, and a few stars near each other are connected by lines](/assets/robot-vector-search.png){: .center-image width="1400" height="905" }
 
@@ -153,7 +153,7 @@ The embeddings go right into MongoDB as arrays. No special format needed, just a
 
 ## Vector Search: Semantic Similarity in Action
 
-This is where things get interesting. Vector search is all about semantic similarity. Finding documents that *mean* the same thing, not just documents that contain the same words.
+This is where things get interesting. Vector search is all about semantic similarity: finding documents that *mean* the same thing, not just documents that contain the same words.
 
 The query is an aggregation pipeline with the new `$vectorSearch` stage:
 
@@ -259,7 +259,7 @@ The real win here is RAG (Retrieval-Augmented Generation). You can now build a c
 4. You feed those chunks as context to an LLM
 5. The LLM generates an answer grounded in your data
 
-This is the "memory" concept from the MongoDB.local keynote. Giving AI agents access to your data in a way that's fast, relevant, and doesn't require syncing between multiple databases.
+This is the "memory" concept from the MongoDB.local keynote: giving AI agents access to your data in a way that's fast, relevant, and doesn't require syncing between multiple databases.
 
 And because it's all in MongoDB, you get:
 - **Transactional consistency** - No sync lag between your main DB and your vector store
@@ -278,4 +278,4 @@ Vector search in MongoDB Community Edition changes the local development game. B
 
 The fact that this is in the free Community Edition matters. No monthly bills, no vendor lock-in. You can prototype locally, understand exactly how it works, and decide later whether you want to move to Atlas or keep running it yourself. That's the kind of flexibility that makes experimenting with new features actually happen instead of staying on the "maybe someday" list.
 
-I've put the complete demo project on GitHub at [markusos/mongo-search-demo](https://github.com/markusos/mongo-search-demo). It includes the Docker Compose setup, Wikipedia ingestion pipeline, LM Studio integration, and an interactive CLI for testing all three search modes. Clone it, run `docker compose up`, and a few additional setup steps, and you'll have a working vector search system running locally in minutes. No cloud accounts required.
+I've put the complete demo project on GitHub at [markusos/mongo-search-demo](https://github.com/markusos/mongo-search-demo). It includes the Docker Compose setup, Wikipedia ingestion pipeline, LM Studio integration, and an interactive CLI for testing all three search modes. Clone it, run `docker compose up` and a few additional setup steps, and you'll have a working vector search system running locally in minutes. No cloud accounts required.

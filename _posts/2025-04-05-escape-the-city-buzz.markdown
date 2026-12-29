@@ -22,7 +22,7 @@ With supplies gathered, our first evening unfolded exactly as hoped: simple, pea
 
 ## Day Two: Cabin Calm and Cascading Falls
 
-Day two was all about embracing the stillness we came for. We let the morning unfurl slowly within our cozy cabin, a space genuinely designed for recharging. Sunlight streamed through the large window, offering front-row seats to the local wildlife theatre. We watched birds flit between branches and squirrels scamper playfully, a simple, grounding connection to nature enjoyed over morning coffee, right from our bed.
+Day two was all about embracing the stillness we came for. We let the morning unfurl slowly within our cozy cabin, a space genuinely designed for recharging. Sunlight streamed through the large window, offering front-row seats to the local wildlife theater. We watched birds flit between branches and squirrels scamper playfully, a simple, grounding connection to nature enjoyed over morning coffee, right from our bed.
 
 Later, adventure beckoned. A scenic 28-minute drive brought us to the legendary [Kaaterskill Falls](https://www.alltrails.com/trail/us/new-york/katterskill-falls-from-laurel-house-road). Setting off from Laurel House Road, we tackled the 1.7-mile out-and-back trail. It's generally considered moderately challenging; while well-maintained steps have been added recently, expect some steep and rocky sections (good footwear is recommended!). The payoff? Absolutely breathtaking views of the 260-foot Kaaterskill Falls, New York's highest cascading waterfall. The sheer scale and the roar of the water were invigorating.
 

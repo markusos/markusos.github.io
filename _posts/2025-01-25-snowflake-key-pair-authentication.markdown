@@ -22,7 +22,7 @@ Key-Pair Authentication utilizes a public-key/private-key pair for authenticatio
 
 ## Implementing Key-Pair Authentication
 
-The migration to Key-Pair Authentication involves several key steps outined in the [Snowflake documentation](https://docs.snowflake.com/en/user-guide/key-pair-auth):
+The migration to Key-Pair Authentication involves several key steps outlined in the [Snowflake documentation](https://docs.snowflake.com/en/user-guide/key-pair-auth):
 
 **Generating a Key Pair:** Generate a unique pair of cryptographic keys – a private key and a corresponding public key.
 
@@ -61,7 +61,7 @@ ALTER USER example_user SET RSA_PUBLIC_KEY='MIIBIjANBgkqh...';
 
 **Updating Applications:** Modify your applications to utilize the private key for authentication.
 
-Depending on your Snowflake driver or library, the implementation may vary. For example, if you are using the JDBC driver with a Apache Tomcat server this sample Github repository might be of help: [https://github.com/markusos/tomcat-snowflake-sample/](https://github.com/markusos/tomcat-snowflake-sample/)
+Depending on your Snowflake driver or library, the implementation may vary. For example, if you are using the JDBC driver with an Apache Tomcat server, this sample GitHub repository might be of help: [https://github.com/markusos/tomcat-snowflake-sample/](https://github.com/markusos/tomcat-snowflake-sample/)
 
 The relevant part of the `tomcat/conf/context.xml` file would look like this:
 
@@ -84,10 +84,10 @@ The raw connection string would look something like this:
 jdbc:snowflake://myorganization-myaccount.snowflakecomputing.com/?user=demo_user&private_key_file=/tmp/rsa_key.p8&private_key_pwd=pwd&db=demo&schema=test&warehouse=demo_wh
 ```
 
-This type of setup also works for applications like [Pentaho Business Analytics](https://pentaho.com/products/pentaho-business-analytics/) since it is built on top of Apache Tomcat webserver.
+This type of setup also works for applications like [Pentaho Business Analytics](https://pentaho.com/products/pentaho-business-analytics/) since it is built on top of the Apache Tomcat web server.
 
 ## Conclusion
 
-To ensure a smooth and secure transition it is important to plan ahead. Begin the migration process well in advance of the November 2025 deadline to avoid any disruptions to your Snowflake operations. 
+To ensure a smooth and secure transition, it is important to plan ahead. Begin the migration process well in advance of the November 2025 deadline to avoid any disruptions to your Snowflake operations. 
 
 Migrating to Key-Pair Authentication is a crucial step in enhancing the security of your Snowflake environment. By implementing this more robust authentication method, you can significantly mitigate the risk of unauthorized access to your valuable data. 
