@@ -316,6 +316,41 @@ test.describe('search', () => {
     });
   }
 
+  test('finds other forms of a word in the text and in the title', async ({ page }) => {
+    const index = [
+      { title: 'A web scraper', keywords: { scrape: 1 } },
+      { title: 'Catskill', keywords: { travel: 1 } },
+    ];
+    expect(await searchIn(page, index, 'scraping')).toEqual(['A web scraper']);
+    expect(await searchIn(page, index, 'catskills')).toEqual(['Catskill']);
+  });
+
+  test('stems words like the official Snowball stemmer', async ({ page }) => {
+    // Almost every rule and exception in stemmer.js needs one of these words.
+    // The stems come from the word list in snowballstem/snowball-data.
+    const stems = {
+      usefulness: 'use', actively: 'activ', notification: 'notif', pasted: 'paste', illnesses: 'ill',
+      excellency: 'excel', animalized: 'anim', generative: 'generat', yes: 'yes', tied: 'tie', animated: 'anim',
+      playfully: 'play', delivered: 'deliv', incredibly: 'incred', specifically: 'specif', elegancy: 'eleg',
+      amorously: 'amor', temporizer: 'tempor', amicability: 'amic', opinionative: 'opinion', sky: 'sky', bed: 'bed',
+      news: 'news', feed: 'feed', early: 'earli', atlas: 'atlas', boxes: 'box', lying: 'lie', added: 'add',
+      newly: 'newli', fitted: 'fit', ability: 'abil', edition: 'edit', evening: 'evening', digging: 'dig',
+      running: 'run', dropped: 'drop', document: 'document', existent: 'exist', organize: 'organiz',
+      internal: 'internal', embedded: 'embed', stemming: 'stem', occurred: 'occur', endlessly: 'endless',
+      assistant: 'assist', mechanism: 'mechan', community: 'communiti', emergency: 'emergenc', skis: 'ski',
+      idly: 'idl', ugly: 'ugli', only: 'onli', howe: 'howe', bias: 'bias', dyed: 'dy', skies: 'sky', andes: 'andes',
+      gently: 'gentl', singly: 'singl', cosmos: 'cosmos', orator: 'orat', exceed: 'exceed', inning: 'inning',
+      outing: 'outing', bobbed: 'bob', daffed: 'daf', analogy: 'analog', arsenal: 'arsenal', lateral: 'lateral',
+      proceed: 'proceed', succeed: 'succeed', canning: 'canning', herring: 'herring', earring: 'earring',
+      fluently: 'fluentli', pedagogy: 'pedagogi', geologist: 'geolog', universal: 'universal', liberalism: 'liber',
+      comicality: 'comic', inactivity: 'inact', elasticity: 'elast', educational: 'educ', civilization: 'civil',
+      disagreement: 'disagr', gas: 'gas', gaps: 'gap', status: 'status', be: 'be',
+    };
+    await page.goto('/search/');
+    expect(await page.evaluate((words) => words.map((word) => [word, window.stem(word)]), Object.keys(stems)))
+      .toEqual(Object.entries(stems));
+  });
+
   test('announces the number of posts and not the cards', async ({ page }) => {
     await search(page, 'snowflake');
     await expect(page.getByRole('status')).toHaveText(/^(Showing 10 of )?\d+ posts?$/);
