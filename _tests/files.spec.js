@@ -56,9 +56,12 @@ test('posts with math load KaTeX, and other pages do not', () => {
   expect(wrong.map((page) => page.url), 'Check "math: true" in the front matter').toEqual([]);
 });
 
+// The content of a page, without the header, the menu and the footer.
+const main = (html) => html.match(/<main\b[\s\S]*<\/main>/)[0];
+
 test('post images have a size and a description', () => {
   const wrong = posts.flatMap(({ url, html }) =>
-    [...html.matchAll(/<img\b[^>]*>/g)]
+    [...main(html).matchAll(/<img\b[^>]*>/g)]
       .map(([tag]) => tag)
       .filter((tag) => !(/\swidth="\d+"/.test(tag) && /\sheight="\d+"/.test(tag) && /\salt="[^"]+"/.test(tag)))
       .map((tag) => `${url}: ${tag}`));
@@ -85,7 +88,7 @@ test('large post images have smaller copies', () => {
 const photoPages = pages.filter(({ url }) => url.startsWith('/photos/'));
 
 test('photos have smaller copies and a description', () => {
-  const images = photoPages.flatMap(({ html }) => [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag));
+  const images = photoPages.flatMap(({ html }) => [...main(html).matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag));
   expect(images.length).toBeGreaterThan(0);
   for (const image of images) {
     expect(image).toMatch(/\salt="[^"]+"/);
@@ -178,6 +181,21 @@ test('each topic page shows its number of posts', () => {
     const { html } = pages.find(({ url }) => url === `/${topic}/`);
     const count = (html.match(/class="post-link"/g) || []).length;
     expect(html, topic).toContain(`<p class="post-note">${count} post${count === 1 ? '' : 's'}</p>`);
+  }
+});
+
+test('each link in the menu has an icon, and the topics show their number of posts', () => {
+  const { html } = pages.find(({ url }) => url === '/');
+  const [menu] = html.match(/<nav aria-label="Site">[\s\S]*?<\/nav>/);
+  const links = menu.match(/<a [\s\S]*?<\/a>/g);
+  expect(links.length).toBeGreaterThan(0);
+  for (const link of links) {
+    expect(link, 'Add the icon to _data/icons.yml').toMatch(/<svg [^>]*viewBox="[\d ]+"><path d="M[^"]+"/);
+  }
+  for (const topic of ['projects', 'work', 'travel']) {
+    const count = posts.filter(({ url }) => url.startsWith(`/${topic}/`)).length;
+    const link = links.find((text) => text.includes(`href="/${topic}/"`));
+    expect(link.replace(/<[^>]+>/g, ''), topic).toMatch(new RegExp(`\\s${count} posts?$`));
   }
 });
 

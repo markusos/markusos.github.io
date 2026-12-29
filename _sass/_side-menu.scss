@@ -29,7 +29,7 @@
   bottom: 0;
   left: 0;
   right: auto;
-  width: 300px;
+  width: 320px;
   max-width: 85vw;
   height: 100%;
   max-height: none;
@@ -61,18 +61,39 @@
 
   .side-menu-panel {
     min-height: 100%;
-    padding: 12px 12px $spacing-unit;
+    padding: 20px 16px $spacing-unit;
   }
 
   .side-menu-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding-left: 12px;
+    gap: 12px;
+    padding-left: 8px;
+
+    img {
+      flex: none;
+      border-radius: 50%;
+    }
+
+    p {
+      flex: 1;
+      margin: 0;
+      line-height: 1.35;
+    }
   }
 
-  .side-menu-title {
-    font-size: 20px;
+  .side-menu-name,
+  .side-menu-role {
+    display: block;
+  }
+
+  .side-menu-name {
+    font-weight: 600;
+  }
+
+  .side-menu-role {
+    font-size: $small-font-size;
+    color: var(--muted-color);
   }
 
   .icon-line {
@@ -85,8 +106,8 @@
   }
 
   .side-menu-group {
-    margin: 20px 0 4px;
-    padding-left: 12px;
+    margin: 24px 0 8px;
+    padding-left: 8px;
     font-size: $small-font-size;
     font-weight: 400;
     color: var(--muted-color);
@@ -100,19 +121,73 @@
   nav a {
     display: flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0 12px;
-    border-radius: 6px;
+    border-radius: 8px;
+    color: var(--text-color);
+    text-decoration: none;
+  }
+
+  .side-menu-rows a {
+    gap: 14px;
+    min-height: 48px;
+    padding: 0 12px 0 8px;
 
     &:hover {
-      color: var(--link-hover-color);
-      background-color: var(--grey-color-light);
-      text-decoration: none;
+      background-color: var(--bg-color-dark);
     }
 
     &[aria-current="page"] {
-      font-weight: bold;
+      font-weight: 600;
       background-color: var(--blue-color-light);
+    }
+  }
+
+  // The icon is on a tile. The tile gets the strong color for the current page and below the pointer.
+  .side-menu-icon {
+    flex: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: var(--blue-color-light);
+    transition: background-color 0.15s;
+    // High contrast mode removes the color of the tile, and the light icon would disappear.
+    forced-color-adjust: none;
+  }
+
+  .side-menu-rows a:hover .side-menu-icon,
+  .side-menu-rows a[aria-current="page"] .side-menu-icon {
+    background-color: var(--blue-color-dark);
+
+    .icon {
+      fill: var(--background-color);
+    }
+  }
+
+  .side-menu-count {
+    margin-left: auto;
+    font-size: $small-font-size;
+    font-weight: 400;
+    color: var(--muted-color);
+  }
+
+  .side-menu-icons {
+    display: flex;
+    gap: 8px;
+    padding: 4px 8px 0;
+
+    a {
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--grey-color-light);
+      font-size: 18px;
+
+      &:hover {
+        border-color: var(--blue-color-dark);
+        background-color: var(--blue-color-light);
+      }
     }
   }
 }
@@ -121,5 +196,9 @@
   .side-menu,
   .side-menu::backdrop {
     animation: none !important;
+  }
+
+  .side-menu .side-menu-icon {
+    transition: none;
   }
 }

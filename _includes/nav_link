@@ -1,7 +1,25 @@
+{%- comment -%}
+  A link from _data/navigation.yml. The side menu sets "style":
+  - "row" shows the icon, the title and the number of posts
+  - "icon" shows only the icon, and the title is the label
+{%- endcomment -%}
 {%- assign first_char = include.link.url | slice: 0 -%}
 {%- assign link_url = include.link.url -%}
 {%- if first_char == "/" -%}{%- assign link_url = include.link.url | prepend: site.baseurl -%}{%- endif -%}
 {%- assign is_current = false -%}
 {%- if include.link.url == page.url -%}{%- assign is_current = true -%}{%- endif -%}
 {%- if include.link.url == "/" and paginator -%}{%- assign is_current = true -%}{%- endif -%}
-<a href="{{ link_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ include.link.title }}</a>
+<a href="{{ link_url }}"{% if is_current %} aria-current="page"{% endif %}{% if include.style == "icon" %} aria-label="{{ include.link.title }}" title="{{ include.link.title }}"{% endif %}>
+{%- if include.style == "icon" -%}
+  {%- include icon.html name=include.link.icon -%}
+{%- elsif include.style == "row" -%}
+  <span class="side-menu-icon">{%- include icon.html name=include.link.icon -%}</span>
+  <span>{{ include.link.title }}</span>
+  {%- if include.link.category -%}
+    {%- assign count = site.categories[include.link.category].size %}
+    <span class="side-menu-count">{{ count }}<span class="visually-hidden"> post{% unless count == 1 %}s{% endunless %}</span></span>
+  {%- endif -%}
+{%- else -%}
+  {{ include.link.title }}
+{%- endif -%}
+</a>
