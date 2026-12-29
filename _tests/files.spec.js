@@ -6,7 +6,7 @@ const { ORIGIN, exists, pages, posts, redirects, size } = require('./site');
 test('the build has the expected kinds of pages', () => {
   expect(posts.length).toBeGreaterThan(0);
   expect(redirects.length).toBeGreaterThan(0);
-  for (const url of ['/', '/about/', '/projects/', '/work/', '/travel/', '/tags/', '/search/', '/404.html']) {
+  for (const url of ['/', '/about/', '/projects/', '/work/', '/travel/', '/photos/', '/tags/', '/search/', '/404.html']) {
     expect(pages.map((page) => page.url)).toContain(url);
   }
 });
@@ -79,6 +79,65 @@ test('large post images have smaller copies', () => {
       expect(size(file), `${file} is not smaller than ${src}`).toBeLessThan(size(src));
     }
   }
+});
+
+const photoPages = pages.filter(({ url }) => url.startsWith('/photos/'));
+
+test('photos have smaller copies and a description', () => {
+  const images = photoPages.flatMap(({ html }) => [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag));
+  expect(images.length).toBeGreaterThan(0);
+  for (const image of images) {
+    expect(image).toMatch(/\salt="[^"]+"/);
+    expect(image).not.toContain('Describe the photo');
+    const [, src] = image.match(/\ssrc="([^"]+)"/);
+    if (size(src) > 80 * 1024) expect(image, 'Run _images/run').toContain(' srcset="');
+  }
+  // _images/photo writes these words in a new entry.
+  for (const { url, html } of photoPages) {
+    expect(html, url).not.toContain('<h2>Title</h2>');
+    expect(html, url).not.toContain('City, State');
+  }
+});
+
+test('the Photos pages show each marked photo of the posts', () => {
+  const marked = posts.flatMap((post) => [...post.html.matchAll(/<img\b[^>]*\sclass="[^"]*\bphoto\b[^"]*"[^>]*>/g)]
+    .map(([tag]) => new URL(tag.match(/\ssrc="([^"]+)"/)[1], ORIGIN).pathname));
+  expect(marked.length).toBeGreaterThan(0);
+  for (const src of marked) {
+    expect(photoPages.filter(({ html }) => html.includes(`<a href="${src}">`)), src).toHaveLength(1);
+  }
+});
+
+test('each Photos page shows one year', () => {
+  const years = photoPages.map(({ url, html }) => {
+    const shown = new Set([...html.matchAll(/<p class="post-meta">\s*\w+ \d+, (\d{4})/g)].map(([, year]) => year));
+    expect([...shown], url).toHaveLength(1);
+    const [year] = shown;
+    expect(html).toContain(`<span aria-current="page">${year}</span>`);
+    if (url !== '/photos/') expect(url).toBe(`/photos/${year}/`);
+    return { url, year };
+  });
+  // The main page has the newest year, and no other page repeats a year.
+  const newest = years.map(({ year }) => year).sort().at(-1);
+  expect(years.find(({ url }) => url === '/photos/').year).toBe(newest);
+  expect(new Set(years.map(({ year }) => year)).size).toBe(years.length);
+});
+
+test('photos have no location data', () => {
+  const files = fs.readdirSync('/build/assets', { recursive: true }).filter((file) => /\.jpe?g$/i.test(file));
+  expect(files.length).toBeGreaterThan(0);
+  // This is the tag of the GPS block in the Exif data, in both byte orders.
+  const hasLocation = (file) => {
+    const data = fs.readFileSync(`/build/assets/${file}`);
+    const start = data.indexOf('Exif\0\0');
+    if (start < 0) return false;
+    const exif = data.subarray(start + 6);
+    const little = exif.toString('latin1', 0, 2) === 'II';
+    const read16 = (offset) => (little ? exif.readUInt16LE(offset) : exif.readUInt16BE(offset));
+    const first = little ? exif.readUInt32LE(4) : exif.readUInt32BE(4);
+    return Array.from({ length: read16(first) }, (_, index) => read16(first + 2 + index * 12)).includes(0x8825);
+  };
+  expect(files.filter(hasLocation)).toEqual([]);
 });
 
 test('large animations are videos', () => {

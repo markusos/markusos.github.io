@@ -1,0 +1,116 @@
+---
+layout: default
+---
+{%- comment -%}
+  Entries come from two places:
+  - posts, with each image that has the class "photo"
+  - the _photos folder, for photos without a post
+  A page shows the photos of its "year". Without a "year", it shows the newest year that has photos.
+{%- endcomment -%}
+{% assign entries = site.posts | concat: site.photos | sort: "date" | reverse %}
+{% assign shown_year = page.year | append: "" %}
+{% assign years = "" | split: "" %}
+{% assign is_first = true %}
+{% capture sections %}
+  {% for entry in entries %}
+  {%- comment -%}
+    Make one list for both kinds: "address::description", with "||" between the photos.
+    A description can contain these separators, so write them as HTML codes there.
+  {%- endcomment -%}
+  {%- capture list -%}
+    {%- if entry.collection == "photos" -%}
+      {%- for image in entry.images -%}{{ image.src }}::{{ image.alt | escape | replace: "::", ":&#58;" | replace: "|", "&#124;" }}||{%- endfor -%}
+    {%- elsif entry.content contains "photo" -%}
+      {%- assign parts = entry.content | split: "<img " -%}
+      {%- for part in parts offset: 1 -%}
+        {%- assign tag = part | split: ">" | first -%}
+        {%- assign classes = tag | split: 'class="' | last | split: '"' | first | split: " " -%}
+        {%- if classes contains "photo" -%}
+          {%- assign src = tag | split: 'src="' | last | split: '"' | first | remove_first: site.url -%}
+          {%- assign alt = tag | split: 'alt="' | last | split: '"' | first -%}
+          {{ src }}::{{ alt | replace: "::", ":&#58;" | replace: "|", "&#124;" }}||
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- assign images = list | split: "||" -%}
+  {%- assign count = images.size -%}
+  {%- if count > 0 -%}
+  {%- assign year = entry.date | date: "%Y" -%}
+  {%- unless years contains year -%}{%- assign years = years | push: year -%}{%- endunless -%}
+  {%- if shown_year == "" -%}{%- assign shown_year = year -%}{%- endif -%}
+  {%- if year == shown_year -%}
+  {%- assign columns = 3 -%}
+  {%- assign sizes = "(max-width: 740px) 33vw, 225px" -%}
+  {%- if count == 1 -%}
+    {%- assign columns = 1 -%}
+    {%- assign sizes = "(max-width: 740px) calc(100vw - 30px), 680px" -%}
+  {%- elsif count == 2 or count == 4 -%}
+    {%- assign columns = 2 -%}
+    {%- assign sizes = "(max-width: 740px) 50vw, 340px" -%}
+  {%- endif %}
+  <section class="photo-entry">
+    <h2>{{ entry.title }}</h2>
+    <p class="post-meta">
+      {{ entry.date | date: "%b %-d, %Y" }}{% if entry.place %} • {{ entry.place }}{% endif %}{% if entry.collection == "posts" %} • <a href="{{ entry.url | prepend: site.baseurl }}" aria-label="Read the post: {{ entry.title | escape }}">Read the post</a>{% endif %}
+    </p>
+    {% if entry.collection == "photos" %}{{ entry.content }}{% endif %}
+    <div class="photo-grid photo-grid-{{ columns }}">
+      {% for image in images %}
+      {% assign fields = image | split: "::" %}
+      {% assign src = fields[0] | strip %}
+      <a href="{{ src | prepend: site.baseurl }}">
+        <img src="{{ src | prepend: site.baseurl }}" alt="{{ fields[1] }}"{% if site.data.images[src] %} srcset="{{ site.data.images[src] }}" sizes="{{ sizes }}"{% endif %}{% unless is_first %} loading="lazy"{% endunless %}>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% assign is_first = false %}
+  {% endif %}
+  {% endif %}
+  {% endfor %}
+{% endcapture %}
+<div class="post">
+
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+  </header>
+
+  {% if years.size > 1 %}
+  <nav class="photo-years" aria-label="Years">
+    <ul class="pagination">
+      {% for year in years %}
+      {% if year == shown_year %}
+      <li class="active"><span aria-current="page">{{ year }}</span></li>
+      {% else %}
+      <li><a href="{{ site.baseurl }}/photos/{% unless forloop.first %}{{ year }}/{% endunless %}">{{ year }}</a></li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+
+  {{ sections }}
+
+  {% for year in years %}
+  {% if year < shown_year %}
+  <p><a href="{{ site.baseurl }}/photos/{{ year }}/">Photos from {{ year }}</a></p>
+  {% break %}
+  {% endif %}
+  {% endfor %}
+
+</div>
+
+<dialog id="photo-viewer" class="photo-viewer" aria-label="Photo viewer">
+  <div class="photo-slides" tabindex="-1"></div>
+  <button type="button" class="photo-close" aria-label="Close">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg>
+  </button>
+  <button type="button" class="photo-previous" aria-label="Previous photo">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <button type="button" class="photo-next" aria-label="Next photo">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+</dialog>
+<script defer src="{{ site.baseurl }}/assets/js/photos.js?v={{ site.time | date: "%s" }}"></script>

@@ -5,6 +5,7 @@ image: /assets/previews/new-paltz-way.jpg
 preview_photo: /assets/new-paltz-record.jpg
 date:   2026-12-24 19:00:00
 categories: travel
+place: New Paltz, NY
 tags:
     - Life
     - Travel
@@ -16,11 +17,11 @@ We wanted to slow down before Christmas, so we spent three nights in New Paltz t
 
 New Paltz Way feels less like a hotel and more like staying with a friend who has very good taste. Our room was all warm oak and soft light, the kind of place where you put down your bags and immediately lose the urge to go anywhere.
 
-[![Hotel room with an oak bed, a paper lantern and a red rug](/assets/new-paltz-room.jpg){: .center-image width="1400" height="1400" }](/assets/new-paltz-room.jpg)
+[![Hotel room with an oak bed, a paper lantern and a red rug](/assets/new-paltz-room.jpg){: .center-image .photo width="1400" height="1400" }](/assets/new-paltz-room.jpg)
 
 Then there is the view. Winter has its own charm here. With the leaves gone, the forest opens up and you can see the river and the ridge right from the balcony.
 
-[![Bare trees, the Wallkill River and the ridge from the balcony](/assets/new-paltz-view.jpg){: .center-image width="1400" height="1400" loading="lazy" }](/assets/new-paltz-view.jpg)
+[![Bare trees, the Wallkill River and the ridge from the balcony](/assets/new-paltz-view.jpg){: .center-image .photo width="1400" height="1400" loading="lazy" }](/assets/new-paltz-view.jpg)
 
 ## Records, Chess and Endless Tea
 
@@ -28,7 +29,7 @@ The heart of the hotel is the lounge. It has a coffee and tea bar, with drinks a
 
 The lounge also holds a large collection of records that you are free to borrow for the record player in your room. Picking the soundtrack for the evening became part of the fun. Frank Sinatra, a crackling fire on the TV and nothing on the schedule: it doesn't get much more like the holidays than that.
 
-[![Turntable and a Frank Sinatra record in front of a fireplace video on the TV](/assets/new-paltz-record.jpg){: .center-image width="1400" height="1400" loading="lazy" }](/assets/new-paltz-record.jpg)
+[![Turntable and a Frank Sinatra record in front of a fireplace video on the TV](/assets/new-paltz-record.jpg){: .center-image .photo width="1400" height="1400" loading="lazy" }](/assets/new-paltz-record.jpg)
 
 ## A Spa to Ourselves
 

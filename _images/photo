@@ -1,0 +1,61 @@
+#!/bin/bash
+# Add photos without a post to the Photos page.
+#   _images/photo <name> <photo>...
+#   _images/photo hudson-sunset ~/Downloads/IMG_1234.jpeg
+# It makes copies for the web without location data, and an entry in _photos to complete.
+set -euo pipefail
+
+if [ $# -lt 2 ]; then
+  echo "Usage: _images/photo <name> <photo>..." >&2
+  exit 1
+fi
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+playwright_version="$(sed -n 's/.*"@playwright\/test": "\(.*\)".*/\1/p' "$root/_tests/package.json")"
+name="$1"
+shift
+if ! [[ "$name" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+  echo "The name \"$name\" is not valid. Use only lowercase letters, numbers and hyphens." >&2
+  exit 1
+fi
+entry="$root/_photos/$(date +%Y-%m-%d)-$name.md"
+if [ -e "$entry" ]; then
+  echo "The entry $entry exists. Use another name." >&2
+  exit 1
+fi
+
+work="$(mktemp -d)"
+trap 'find "$work" -type f -delete; rmdir "$work"' EXIT
+images=""
+number=0
+for photo in "$@"; do
+  number=$((number + 1))
+  # An entry with a different date can have the same name.
+  if [ -e "$root/assets/photos/$name-$number.jpg" ]; then
+    echo "The photo assets/photos/$name-$number.jpg exists. Use another name." >&2
+    exit 1
+  fi
+  # The browser cannot read HEIC, so make a JPEG first.
+  sips -s format jpeg -s formatOptions 100 "$photo" --out "$work/$name-$number.jpg" > /dev/null
+  # For a file that it cannot read, sips shows a warning but reports success.
+  if [ ! -e "$work/$name-$number.jpg" ]; then
+    echo "Cannot read the photo $photo." >&2
+    exit 1
+  fi
+  images+="  - src: /assets/photos/$name-$number.jpg"$'\n'"    alt: Describe the photo"$'\n'
+done
+
+mkdir -p "$root/assets/photos" "$root/_photos"
+docker run --rm --init --ipc=host \
+  -v "$root:/site:ro" -v "$work:/photos:ro" -v "$root/assets/photos:/out" \
+  -v markusos-site-tests-npm:/root/.npm \
+  -w /work "mcr.microsoft.com/playwright:v${playwright_version}-noble" bash -euc '
+    cp /site/_tests/package.json /site/_tests/package-lock.json /site/_images/photo.js .
+    npm ci --silent --prefer-offline
+    node photo.js
+  '
+
+printf -- '---\ntitle: Title\nplace: City, State\ndate: %s\nimages:\n%s---\n' "$(date +%Y-%m-%d)" "$images" > "$entry"
+"$root/_images/run" > /dev/null
+"$root/_images/years"
+echo "Now write the title, the place and the descriptions in ${entry#"$root"/}"

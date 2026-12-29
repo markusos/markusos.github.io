@@ -821,3 +821,145 @@ ul.cloud {
     }
   }
 }
+
+/**
+* Photos page
+*/
+
+.photo-years {
+  margin-bottom: 30px;
+}
+
+.photo-entry {
+  margin-bottom: 40px;
+
+  h2 {
+    margin-bottom: 2px;
+    font-size: 22px;
+  }
+
+  .post-meta {
+    margin-bottom: 12px;
+  }
+}
+
+.photo-grid {
+  display: grid;
+  gap: 6px;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+}
+
+.photo-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.photo-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+// The viewer is dark in both themes.
+.photo-viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background-color: #111;
+
+  .photo-slides {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    outline: none;
+  }
+
+  figure {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 100%;
+    margin: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  img {
+    min-height: 0;
+    max-width: 100%;
+    max-height: calc(100% - 120px);
+    object-fit: contain;
+  }
+
+  figcaption {
+    font-size: $small-font-size;
+  }
+
+  button {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $button-size;
+    height: $button-size;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+
+    &:disabled {
+      visibility: hidden;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+    }
+  }
+
+  .photo-close {
+    top: 10px;
+    right: 10px;
+  }
+
+  .photo-previous,
+  .photo-next {
+    top: calc(50% - #{$button-size / 2});
+
+    // On a phone, a swipe is enough.
+    @media (pointer: coarse) {
+      display: none;
+    }
+  }
+
+  .photo-previous {
+    left: 10px;
+  }
+
+  .photo-next {
+    right: 10px;
+  }
+}

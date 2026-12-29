@@ -1,0 +1,27 @@
+#!/bin/bash
+# Make a page for each older year that has photos. The newest year is on /photos/ and needs no page.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# The posts with a marked photo, and all entries without a post.
+files="$(grep -lE '\{:[^}]*\.photo\b' _posts/* || true)
+$(find _photos -name '*.md')"
+years="$(echo "$files" | while read -r file; do
+  if [ -n "$file" ]; then sed -n 's/^date: *\([0-9]\{4\}\).*/\1/p' "$file" | head -1; fi
+done | sort -ru)"
+newest="$(echo "$years" | head -1)"
+
+for page in photos/[0-9]*.html; do
+  year="$(basename "$page" .html)"
+  if [ -e "$page" ] && { [ "$year" = "$newest" ] || ! echo "$years" | grep -qx "$year"; }; then
+    echo "Delete $page. It is the newest year, or it has no photos."
+  fi
+done
+
+for year in $(echo "$years" | tail -n +2); do
+  page="photos/$year.html"
+  if [ ! -e "$page" ]; then
+    printf -- '---\nlayout: photos\ntitle: Photos from %s\ndescription: Photos from trips and everyday life in %s.\npermalink: /photos/%s/\nyear: %s\n---\n' "$year" "$year" "$year" "$year" > "$page"
+    echo "Made $page"
+  fi
+done

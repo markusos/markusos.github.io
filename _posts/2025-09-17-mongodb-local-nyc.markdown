@@ -4,6 +4,7 @@ title:  "MongoDB.local NYC: Embracing the AI Era with New Tools"
 image: /assets/previews/mongodb-local-nyc.jpg
 date:   2025-09-17 23:00:00
 categories: work
+place: New York, NY
 tags:
     - AI
     - Data
@@ -13,7 +14,7 @@ Just got back from [MongoDB.local NYC](https://www.mongodb.com/company/blog/even
 
 For me, the biggest announcement was the public preview of Vector Search for the Community and Enterprise editions. This is a huge deal, honestly. It means I can actually build and test RAG applications locally without being tied to a cloud service just to get vector search working. It really lowers the barrier to just trying things out. Along with that, they announced their new Voyage AI models to improve retrieval accuracy and an Application Modernization Platform, which seems geared more toward large enterprise projects.
 
-[![MongoDB.local main stage]({{site.url}}/assets/mongodb_local_nyc.jpeg){: .center-image width="1200" height="1200" }]({{site.url}}/assets/mongodb_local_nyc.jpeg)
+[![MongoDB.local main stage]({{site.url}}/assets/mongodb_local_nyc.jpeg){: .center-image .photo width="1200" height="1200" }]({{site.url}}/assets/mongodb_local_nyc.jpeg)
 
 But the highlight for me was a hands-on session on giving AI agents persistent memory. They walked us through the new [MongoDB Store for LangGraph](https://www.mongodb.com/company/blog/product-release-announcements/powering-long-term-memory-for-agents-langgraph), and it finally clicked how this "memory" concept works in practice. We saw how an agent could use MongoDB to store different types of memory (like episodic or semantic) across multiple conversations, using its JSON structure and vector search to pull relevant context. It's a really practical solution to a tricky problem. 
 
