@@ -24,6 +24,7 @@ Large images in posts
 After you add or replace a JPEG or PNG image over 80 KB in a post, run `_images/run`. It needs Docker and a network connection.
 It makes smaller WebP copies in `assets/responsive` and a list of them in `_data/images.json`.
 The post layout then offers the copies to the browser. The post itself needs no change.
+Run it again after you remove an image. It deletes the copies that the site no longer uses.
 
 Photos page
 -----------
@@ -53,9 +54,10 @@ Keep the GIF. The feed uses it, and so does a browser that cannot play the video
 Link preview images and thumbnails
 ----------------------------------
 
-After you add a post, or change its title or first image, run `_previews/run`. It needs Docker and a network connection.
+After you add or delete a post, or change its title or first image, run `_previews/run`. It needs Docker and a network connection.
 It makes `assets/previews/<name>.jpg` for each post, where `<name>` is the file name without the date.
 It also makes `assets/thumbnails/<name>.webp` for the lists of posts. A post without an image gets no thumbnail, and the lists show only its text.
+The script deletes the images of posts that no longer exist.
 Then add the preview image to the front matter of the post. The lists find the thumbnail by the same name:
 
     image: /assets/previews/<name>.jpg
