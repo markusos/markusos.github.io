@@ -89,10 +89,6 @@ a {
     color: var(--link-hover-color);
     text-decoration: underline;
   }
-
-  &.btn-primary {
-    color: #FFF;
-  }
 }
 
 // Underline links in running text, so that color is not the only sign
@@ -206,23 +202,6 @@ pre {
 .code-block-wrapper:hover .copy-code-btn,
 .code-block-wrapper .copy-code-btn:focus {
   opacity: 1;
-}
-
-/**
- * Icons
- */
-.icon {
-
-  > svg {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    vertical-align: middle;
-
-    path {
-      fill: var(--grey-color);
-    }
-  }
 }
 
 /**

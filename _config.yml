@@ -7,12 +7,14 @@ baseurl: ""
 url: "https://www.ostberg.dev"
 github_username:  markusos
 linkedin_username: markusos
-twitter:
-  card: summary # A small card, because the default image is square
 paginate: 10
 paginate_path: "/page/:num/"
 
 # Build settings
+exclude: # This list replaces the default list of Jekyll, so the Gemfiles are here too.
+  - Gemfile
+  - Gemfile.lock
+  - README.md
 markdown: kramdown
 kramdown:
   syntax_highlighter: rouge
@@ -35,6 +37,8 @@ defaults:
       path: ''
     values:
       image: /assets/me.jpeg
+      twitter:
+        card: summary # A small card, because the default image is square
   - scope:
       path: ''
       type: posts
@@ -45,5 +49,4 @@ defaults:
       path: ''
       type: post_tags
     values:
-      permalink: "/tags/:name/"
       layout: tag

@@ -1,0 +1,174 @@
+/**
+ * Posts
+ */
+
+.post-header {
+  margin-bottom: $spacing-unit;
+}
+
+.post-title {
+  @include page-title;
+}
+
+// This is a small line below the title.
+.post-note {
+  margin: -10px 0 0;
+  font-size: $small-font-size;
+  color: var(--muted-color);
+}
+
+// This is the box on old technical posts.
+.post-warning {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--warning-border);
+  border-radius: 6px;
+  background-color: var(--warning-background);
+  font-size: 15px;
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
+
+  svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    fill: var(--warning-icon);
+  }
+}
+
+.post-content {
+  margin-bottom: $spacing-unit;
+
+  // Scroll a wide formula in its own area, not the whole page.
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+  }
+
+  // A heading has more space above than below, so it belongs to the text that follows.
+  > h2 {
+    margin: 40px 0 12px;
+    font-size: 26px;
+
+    @include media-query($on-laptop) {
+      font-size: 24px;
+    }
+  }
+
+  > h3 {
+    margin: 32px 0 10px;
+    font-size: 21px;
+
+    @include media-query($on-laptop) {
+      font-size: 20px;
+    }
+  }
+
+  > h4 {
+    margin: 28px 0 8px;
+    font-size: 18px;
+  }
+
+  // A heading directly after another heading needs no extra space.
+  > h2 + h3,
+  > h3 + h4 {
+    margin-top: 0;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+}
+
+.center-image {
+    margin: 0 auto;
+    display: block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+}
+
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+
+    @include media-query($on-palm) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .app-grid-item {
+        text-align: center;
+
+        img,
+        video {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        p {
+            margin: 4px 0 0;
+            font-size: $small-font-size;
+            color: var(--grey-color-dark);
+        }
+    }
+}
+
+/**
+* Post navigation
+*/
+
+.post-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: $spacing-unit;
+
+  a {
+    flex: 1 1 260px;
+    padding: 10px 12px;
+    border: 1px solid var(--grey-color-light);
+    border-radius: 6px;
+
+    &:hover {
+      background-color: var(--grey-color-light);
+      text-decoration: none;
+    }
+  }
+
+  .post-nav-label {
+    display: block;
+    font-size: $small-font-size;
+    color: var(--muted-color);
+  }
+
+  .post-nav-older {
+    text-align: right;
+  }
+}
+
+/**
+* Related posts
+*/
+
+.related-posts {
+  margin-top: $spacing-unit;
+  padding-top: $spacing-unit;
+  border-top: 1px solid var(--grey-color-light);
+
+  .related-posts-title {
+    font-size: 18px;
+    color: var(--grey-color-dark);
+    margin-bottom: $spacing-unit / 2;
+  }
+}

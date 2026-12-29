@@ -1,8 +1,8 @@
-{% if page.url %}
 <section class="related-posts" id="related-posts" style="display:none"
   data-url="{{ page.url | relative_url }}"
   data-baseurl="{{ site.baseurl }}">
   <h2 class="related-posts-title">Related Posts</h2>
-  <ul class="related-posts-list"></ul>
+  <ul class="post-cards"></ul>
 </section>
-{% endif %}
+<script defer src="{{ site.baseurl }}/assets/js/post-cards.js?v={{ site.time | date: "%s" }}"></script>
+<script defer src="{{ site.baseurl }}/assets/js/related-posts.js?v={{ site.time | date: "%s" }}"></script>

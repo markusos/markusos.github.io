@@ -1,10 +1,14 @@
 // Checks on what visitors can do, in each browser.
 const { test, expect } = require('@playwright/test');
-const { posts } = require('./site');
+const { pages, posts } = require('./site');
 
 const LIGHT = 'rgb(253, 253, 253)';
 const DARK = 'rgb(30, 30, 30)';
 const mathPost = posts.find((post) => post.html.includes('/dist/katex.min.js'));
+const codePost = posts.find((post) => post.html.includes('<pre'));
+// The newest year can have few photos, so use the page with the most photos.
+const countPhotos = ({ html }) => html.split('<a href="/assets/').length - 1;
+const [photoPage] = pages.filter(({ url }) => url.startsWith('/photos/')).sort((a, b) => countPhotos(b) - countPhotos(a));
 
 for (const [size, viewport] of Object.entries({
   phone: { width: 390, height: 844 },
@@ -102,6 +106,7 @@ test('tag links are large enough for touch on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const heights = await page.locator('.tags a').evaluateAll((links) => links.map((link) => link.offsetHeight));
+  expect(heights.length).toBeGreaterThan(0);
   expect(Math.min(...heights)).toBeGreaterThanOrEqual(32);
 });
 
@@ -126,7 +131,7 @@ test.describe('photo viewer', () => {
   const position = (page) => page.locator('.photo-slides').evaluate((slides) => slides.scrollLeft / slides.clientWidth);
 
   test('opens the selected photo, moves with the keys, and closes', async ({ page }) => {
-    await page.goto('/photos/');
+    await page.goto(photoPage.url);
     const second = page.locator('.photo-grid a').nth(1);
     await second.click();
     const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
@@ -145,7 +150,7 @@ test.describe('photo viewer', () => {
   });
 
   test('moves one photo for each key press, also after a button becomes disabled', async ({ page }) => {
-    await page.goto('/photos/');
+    await page.goto(photoPage.url);
     await page.locator('.photo-grid a').nth(1).click();
     await page.locator('.photo-previous').click();
     await expect(page.locator('.photo-previous')).toBeDisabled();
@@ -226,6 +231,39 @@ test('search shows suggestions, results and an empty state', async ({ page }) =>
   await expect(results).toBeEmpty();
 });
 
+test.describe('search', () => {
+  // The titles of the results for a query.
+  const search = async (page, query) => {
+    await page.goto('/search/', { waitUntil: 'networkidle' });
+    await page.locator('#search-input').fill(query);
+    const titles = page.locator('#search-results .post-link');
+    await expect(titles.first(), query).toBeVisible();
+    return titles.allTextContents();
+  };
+
+  for (const [name, query, simple] of [
+    ['a word that no post has', 'snowflake zzzzzz', 'snowflake'],
+    ['spaces around a word', ' snowflake  ', 'snowflake'],
+    ['the characters that split words in the index', 'tf-idf', 'tf idf'],
+    ['a single letter next to a longer word', "kublet's", 'kublet'],
+  ]) {
+    test(`ignores ${name}`, async ({ page }) => {
+      expect(await search(page, query)).toEqual(await search(page, simple));
+    });
+  }
+
+  test('shows posts for a term that each post has', async ({ page }) => {
+    // Each post has a word that starts with "e".
+    expect(await search(page, 'e')).toHaveLength(10);
+  });
+});
+
+test('search tells the visitor when the index does not load', async ({ page }) => {
+  await page.route('**/search_index.json', (route) => route.fulfill({ status: 404, body: 'Not found' }));
+  await page.goto('/search/');
+  await expect(page.locator('#search-results')).toHaveText('Search is not available.');
+});
+
 test('a post links to its neighbors and to related posts', async ({ page }) => {
   await page.goto('/');
   const urls = await page.locator('.post-link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
@@ -234,7 +272,36 @@ test('a post links to its neighbors and to related posts', async ({ page }) => {
   await expect(page.locator('.post-nav-older')).toHaveAttribute('href', urls[2]);
 
   await page.goto(mathPost.url);
-  await expect(page.locator('.related-posts-list li').first()).toBeVisible();
+  await expect(page.locator('#related-posts li').first()).toBeVisible();
+});
+
+test('related posts work with a word that is also a property of each object', async ({ page }) => {
+  await page.route('**/search_index.json', async (route) => {
+    const response = await route.fetch();
+    const index = await response.json();
+    index.find((post) => post.url === mathPost.url).keywords.constructor = 1;
+    await route.fulfill({ response, json: index });
+  });
+  await page.goto(mathPost.url);
+  await expect(page.locator('#related-posts li').first()).toBeVisible();
+});
+
+test('the copy button works when the browser blocks the clipboard', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: () => Promise.reject(new DOMException('', 'NotAllowedError')) },
+    });
+    document.execCommand = () => {
+      window.copied = document.activeElement.value;
+      return true;
+    };
+  });
+  await page.goto(codePost.url);
+  const button = page.locator('.copy-code-btn').first();
+  await button.click();
+  await expect(button).toHaveClass(/copied/);
+  await expect(button).toBeFocused();
+  expect((await page.evaluate(() => window.copied)).trim()).toBe((await page.locator('pre').first().innerText()).trim());
 });
 
 test('formulas render', async ({ page }) => {
