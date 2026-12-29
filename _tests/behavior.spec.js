@@ -246,15 +246,80 @@ test.describe('search', () => {
     ['spaces around a word', ' snowflake  ', 'snowflake'],
     ['the characters that split words in the index', 'tf-idf', 'tf idf'],
     ['a single letter next to a longer word', "kublet's", 'kublet'],
+    ['stop words next to another word', 'it’s a snowflake', 'snowflake'],
+    ['characters that are not in the list of split characters', '<snowflake>', 'snowflake'],
   ]) {
     test(`ignores ${name}`, async ({ page }) => {
       expect(await search(page, query)).toEqual(await search(page, simple));
     });
   }
 
+  test('shows posts for a stop word that is the start of another word', async ({ page }) => {
+    // The visitor can type "do" on the way to "docker".
+    expect(await search(page, 'do')).not.toHaveLength(0);
+  });
+
   test('shows posts for a term that each post has', async ({ page }) => {
     // Each post has a word that starts with "e".
     expect(await search(page, 'e')).toHaveLength(10);
+    await expect(page.getByRole('status')).toHaveText(`Showing 10 of ${posts.length} posts`);
+  });
+
+  // These tests use their own small index, so that new posts do not change the results.
+  const searchIn = async (page, index, query) => {
+    const json = index.map((post) => ({ date: 'Jan 1, 2026', tags: [], url: '/', excerpt: '', ...post }));
+    await page.route('**/search_index.json', (route) => route.fulfill({ json }));
+    return search(page, query);
+  };
+
+  test('shows posts that match more terms first', async ({ page }) => {
+    const index = [
+      { title: 'One term', keywords: { search: 90 } },
+      { title: 'Both terms', keywords: { vector: 1, search: 1 } },
+      { title: 'No term', keywords: { travel: 1 } },
+    ];
+    expect(await searchIn(page, index, 'vector search')).toEqual(['Both terms', 'One term']);
+  });
+
+  test('gives more weight to the title and the tags', async ({ page }) => {
+    const index = [
+      { title: 'Text', keywords: { python: 5 } },
+      { title: 'Tag', tags: ['Python'], keywords: { python: 1 } },
+      { title: 'Python title', keywords: { python: 2 } },
+      { title: 'Other', keywords: { travel: 1 } },
+    ];
+    expect(await searchIn(page, index, 'python')).toEqual(['Python title', 'Tag', 'Text']);
+  });
+
+  test('finds a tag that is a stop word', async ({ page }) => {
+    const index = [
+      { title: 'Tagged', tags: ['Work'], keywords: { php: 1 } },
+      { title: 'Other', keywords: { travel: 1 } },
+    ];
+    expect(await searchIn(page, index, 'work')).toEqual(['Tagged']);
+    await expect(page.getByRole('status')).toHaveText('1 post');
+  });
+
+  test('counts a repeated term one time', async ({ page }) => {
+    const index = [
+      { title: 'Docker', keywords: { docker: 3 } },
+      { title: 'PHP', keywords: { php: 2 } },
+      { title: 'Other', keywords: { travel: 1 } },
+    ];
+    expect(await searchIn(page, index, 'php php docker')).toEqual(['Docker', 'PHP']);
+  });
+
+  for (const query of ['cafe', 'café', 'café']) {
+    test(`finds a word with an accent for ${JSON.stringify(query)} with ${query.length} characters`, async ({ page }) => {
+      const index = [{ title: 'Match', keywords: { 'café': 1 } }, { title: 'Other', keywords: { travel: 1 } }];
+      expect(await searchIn(page, index, query)).toEqual(['Match']);
+    });
+  }
+
+  test('announces the number of posts and not the cards', async ({ page }) => {
+    await search(page, 'snowflake');
+    await expect(page.getByRole('status')).toHaveText(/^(Showing 10 of )?\d+ posts?$/);
+    await expect(page.locator('[aria-live] .post-link, [role="status"] .post-link')).toHaveCount(0);
   });
 });
 
