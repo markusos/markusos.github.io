@@ -28,7 +28,7 @@
 
   // animations.js can remove a link or change a video to a GIF later, so find the links again for each click.
   const findLinks = () => [...document.querySelectorAll('.photo-grid a, .post-content a')]
-    .filter((link) => link.querySelector('img, video') && /\.(png|jpe?g|gif|mp4)$/i.test(link.pathname));
+    .filter((link) => link.querySelector('img, video') && /\.(png|jpe?g|gif|svg|mp4)$/i.test(link.pathname));
   let links = [];
 
   // The browser scrolls from photo to photo, so a swipe works without extra code.
@@ -90,7 +90,11 @@
     }
     image.src = link.href;
 
-    if (width && width < SMALL_WIDTH) image.width = width * 2;
+    // An SVG is sharp at each size.
+    const canGrow = width < SMALL_WIDTH || link.pathname.endsWith('.svg');
+    // Set only the height. The browser finds the width from it, also when _sass/_photos.scss makes the image lower.
+    // The box then fits the picture, so a click beside it closes the viewer.
+    if (width && canGrow) image.style.height = `min(${(width * 2) / ratio}px, ${100 / ratio}vw)`;
     // With "sizes", the browser stretches the image to the screen. Text in a screenshot is not sharp then.
     else if (width) image.style.setProperty('--image-width', `${width}px`);
     return image;

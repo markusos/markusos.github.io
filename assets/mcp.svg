@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="232" viewBox="0 0 720 232" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#fff">
+  <!-- The background is transparent. All text is on a filled shape, and the lines have a middle tone,
+       so the diagram works on a light and on a dark page. -->
+  <title>MCP setup with LM Studio and DuckDB</title>
+  <defs>
+    <linearGradient id="logo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6f83f8"/>
+      <stop offset="1" stop-color="#4a07b3"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f94c0"/>
+    </marker>
+  </defs>
+
+  <rect x="1.5" y="1.5" width="327" height="229" rx="18" fill="#1f3b57" stroke="#5f94c0" stroke-width="2"/>
+  <text x="165" y="35">MCP host</text>
+
+  <rect x="26" y="58" width="116" height="116" rx="14" fill="url(#logo)"/>
+  <g stroke="#fff" stroke-width="9" stroke-linecap="round">
+    <path stroke-opacity="0.4" d="M46 83H109M66 97H126M54 111H119M41 125H104M54 139H117M87 153H129"/>
+    <path d="M46 83H92M66 97H112M54 111H99M41 125H86M54 139H100M87 153H116"/>
+  </g>
+  <text x="84" y="204">LM Studio</text>
+
+  <g stroke="#5f94c0" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <path d="M144 116H196"/>
+    <path d="M310 116H502"/>
+    <path d="M602 116H630"/>
+  </g>
+
+  <rect x="198" y="78" width="110" height="76" rx="10" fill="#1976ad"/>
+  <text x="253" y="111">MCP</text>
+  <text x="253" y="134">client</text>
+
+  <rect x="340" y="68" width="152" height="32" rx="16" fill="#1f3b57"/>
+  <text x="416" y="90" font-size="17">Transport layer</text>
+
+  <rect x="504" y="78" width="96" height="76" rx="10" fill="#1976ad"/>
+  <text x="552" y="111">MCP</text>
+  <text x="552" y="134">server</text>
+
+  <path d="M632 62V170A43 14 0 0 0 718 170V62" fill="#1f3b57" stroke="#5f94c0" stroke-width="2"/>
+  <ellipse cx="675" cy="62" rx="43" ry="14" fill="#1976ad" stroke="#5f94c0" stroke-width="2"/>
+  <text x="675" y="125" font-size="17">DuckDB</text>
+</svg>

@@ -64,6 +64,7 @@ Run it again after you remove an image. It deletes the copies that the site no l
 
 A click on an image in a post opens it in the viewer of the photos page. The image needs no link, because the script adds one.
 Add the class `diagram` to a transparent image with black text. The dark theme then shows the text in white.
+A new diagram does not need this class if its colors work on a light and on a dark page. See `assets/mcp.svg` for an example.
 
 Photos page
 -----------

@@ -407,9 +407,9 @@ test.describe('photo viewer', () => {
   });
 
   test('shows a diagram at its real size, with space around it', async ({ page }) => {
-    for (const [width, shown] of [[1280, 722], [390, 366]]) {
-      await page.setViewportSize({ width, height: 844 });
-      await page.goto('/projects/2025/06/29/mcp-server-for-data-access.html');
+    for (const [width, shown] of [[1280, 565], [390, 366]]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(posts.find(({ html }) => html.includes('/assets/AWS_setup.png')).url);
       await page.locator('.post-content .diagram').evaluate((image) => image.parentElement.click());
       const diagram = page.locator('.photo-viewer .diagram');
       await expect(diagram).toHaveCSS('padding', '12px');
@@ -423,6 +423,37 @@ test.describe('photo viewer', () => {
     await page.locator('.app-grid a').first().click();
     const image = page.locator('.photo-viewer img[src$="stock.gif"]');
     await expect.poll(async () => (await image.boundingBox()).width).toBe(480);
+  });
+
+  test('shows an SVG larger than in the post', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(posts.find(({ html }) => html.includes('/assets/mcp.svg')).url);
+    await page.locator('.post-content a[href$="mcp.svg"]').evaluate((link) => link.click());
+    const image = page.locator('.photo-viewer img[src$="mcp.svg"]');
+    await expect.poll(async () => Math.round((await image.boundingBox()).width)).toBe(1280);
+  });
+
+  test('closes after a click just beside a high SVG in a low window', async ({ page }) => {
+    for (const viewport of [{ width: 1280, height: 500 }, { width: 844, height: 390 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto(posts.find(({ html }) => html.includes('/assets/sitemap.svg')).url);
+      const link = page.locator('.post-content a[href$="sitemap.svg"]');
+      const ratio = await link.locator('img').evaluate((image) => image.getAttribute('width') / image.getAttribute('height'));
+      await link.evaluate((element) => element.click());
+      const viewer = page.locator('#photo-viewer');
+      const image = viewer.locator('img[src$="sitemap.svg"]');
+      // The box around the picture has no empty space at its sides.
+      await expect.poll(async () => {
+        const { width, height } = await image.boundingBox();
+        return Math.abs(width - height * ratio);
+      }).toBeLessThan(1);
+
+      const { x, y, width, height } = await image.boundingBox();
+      await page.mouse.click(x + 3, y + height / 2);
+      await expect(viewer).toBeVisible();
+      await page.mouse.click(x + width + 3, y + height / 2);
+      await expect(viewer).toBeHidden();
+    }
   });
 
   test('shows a video of a post, but only if it plays by itself', async ({ page }) => {
@@ -527,7 +558,7 @@ test.describe('photo viewer', () => {
   test('shows a diagram in dark colors in the dark theme', async ({ page }) => {
     for (const [colorScheme, filter] of [['light', 'none'], ['dark', 'invert(1) hue-rotate(180deg)']]) {
       await page.emulateMedia({ colorScheme });
-      await page.goto('/projects/2025/06/29/mcp-server-for-data-access.html');
+      await page.goto(posts.find(({ html }) => html.includes('/assets/AWS_setup.png')).url);
       const diagram = page.locator('.post-content .diagram');
       await expect(diagram).toHaveCSS('filter', filter);
       await diagram.evaluate((image) => image.parentElement.click());
