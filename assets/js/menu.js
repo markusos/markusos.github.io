@@ -17,7 +17,8 @@
     if (menu.open) return;
     menu.classList.remove('closing');
     menu.showModal();
-    // The browser selects the close button, and Safari shows a focus ring on it, also after a tap.
+    // The menu has "autofocus", so the browser does not show a focus ring on the close button.
+    // Chromium ignores "autofocus" on a dialog and selects the button, so move the focus here too.
     menu.focus();
     root.classList.add('menu-open');
     toggle.setAttribute('aria-expanded', 'true');

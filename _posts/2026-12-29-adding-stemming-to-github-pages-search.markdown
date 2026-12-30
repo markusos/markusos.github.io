@@ -15,7 +15,7 @@ When I [added search to this blog]({% post_url 2025-02-16-adding-search-to-githu
 
 This was a quick addition, and I did not write the code by hand. I built it with Claude Code. It wrote the stemmer, the tests and the benchmarks, and I asked the questions and reviewed the results.
 
-![A robot uses large scissors to cut the ending ING off the word SEARCHING, and the endings ED and ES are already on the ground](/assets/robot-word-stemming.png){: .center-image width="1400" height="854" }
+![A robot uses large scissors to cut the ending ING off the word SEARCHING, and the endings ED and ES are already on the ground](/assets/robot-cuts-word-ending.png){: .center-image width="1400" height="853" }
 
 ## The Problem
 
