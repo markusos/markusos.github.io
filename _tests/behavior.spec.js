@@ -197,13 +197,32 @@ test('on a wide screen, the list marks the section at the top of the screen', as
     await expect(marked).toBeInViewport({ ratio: 0.95 });
   }
 
+  // The marked link is also in view after the list was closed.
+  await list.locator('summary').evaluate((summary) => summary.click());
+  await expect(marked).toBeHidden();
+  await list.locator('summary').evaluate((summary) => summary.click());
+  await expect(marked).toBeInViewport({ ratio: 0.95 });
+
+  // At the top of the page, the list goes back to its start.
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(marked).toHaveCount(0);
+  await expect.poll(() => list.locator('details').evaluate((details) => details.scrollTop)).toBe(0);
 
   // At the end of the page, the mark is on the last section, also if it is not at the top.
-  await page.setViewportSize({ width: 1240, height: 1800 });
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expect(marked).toHaveAttribute('href', await links.last().getAttribute('href'));
+  await page.setViewportSize({ width: 1240, height: 2400 });
+  const last = await links.last().getAttribute('href');
+  const toEnd = () => page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await toEnd();
+  await expect(marked).toHaveAttribute('href', last);
+
+  // A click there marks the clicked section, until the reader scrolls away.
+  const beforeLast = links.nth(-2);
+  await beforeLast.click();
+  await expect(marked).toHaveAttribute('href', await beforeLast.getAttribute('href'));
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(marked).toHaveCount(0);
+  await toEnd();
+  await expect(marked).toHaveAttribute('href', last);
   await page.setViewportSize({ width: 1240, height: 300 });
 
   // The closed list above the text has no mark.
@@ -770,8 +789,8 @@ test.describe('page transitions', () => {
     await page.goto(posts.find(({ html }) => html.includes('class="post-contents"')).url);
     const link = page.locator('.post-contents a').nth(3);
     const href = await link.getAttribute('href');
-    // The number of different positions on the way to the section
-    const jump = () => link.evaluate(async (element) => {
+    // This returns the number of different positions on the way to the section.
+    const jump =() => link.evaluate(async (element) => {
       const heading = document.getElementById(element.hash.slice(1));
       window.scrollTo(0, 0);
       const positions = new Set();
@@ -789,6 +808,17 @@ test.describe('page transitions', () => {
     await expect(page.locator('.post-contents [aria-current]')).toHaveAttribute('href', href);
     // Other scrolls stay as usual.
     await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+
+    // The timer of a first click does not stop the smooth scroll of a second one.
+    const behavior = await link.evaluate(async (element) => {
+      const wait = (time) => new Promise((resolve) => { setTimeout(resolve, time); });
+      element.click();
+      await wait(60);
+      element.click();
+      await wait(60);
+      return document.documentElement.style.scrollBehavior;
+    });
+    expect(behavior).toBe('smooth');
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.reload();

@@ -34,15 +34,22 @@
     // On other screens, the list scrolls away, so the browser jumps and the text fades in there.
     // A view transition does not work here: Safari can show an empty page after a scroll.
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var root = document.documentElement;
+    var smoothTimer = null;
     details.addEventListener('click', function (e) {
-      if (!e.target.closest('a') || reducedMotion.matches) return;
-      // These clicks open a new tab or window.
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var link = e.target.closest('a');
+      // A click with one of these keys opens a new tab or window.
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      clicked = link;
+      clickedAtEnd = false;
+      markSoon();
+      if (reducedMotion.matches) return;
       if (wide.matches) {
-        // Only for this click, so that Back and a link with a section address still open at once.
-        document.documentElement.style.scrollBehavior = 'smooth';
+        // The smooth scroll applies only to this click. Back and a link with a section address still open at once.
+        root.style.scrollBehavior = 'smooth';
         // Some browsers start the scroll a moment after the click.
-        setTimeout(function () { document.documentElement.style.scrollBehavior = ''; }, 100);
+        clearTimeout(smoothTimer);
+        smoothTimer = setTimeout(function () { root.style.scrollBehavior = ''; }, 100);
         return;
       }
       document.querySelector('.post-content').animate({ opacity: [0, 1] }, { duration: 150, easing: 'ease-out' });
@@ -52,29 +59,50 @@
     var links = Array.prototype.slice.call(details.querySelectorAll('a'));
     var current = null;
     var waiting = false;
+    var clicked = null;
+    var clickedAtEnd = false;
+    function headingTop(link) {
+      var heading = document.getElementById(link.getAttribute('href').slice(1));
+      return heading ? heading.getBoundingClientRect().top : Infinity;
+    }
     function markSection() {
       waiting = false;
       var next = null;
       if (wide.matches) {
         links.forEach(function (link) {
-          var heading = document.getElementById(link.getAttribute('href').slice(1));
-          if (heading && heading.getBoundingClientRect().top < 100) next = link;
+          if (headingTop(link) < 100) next = link;
         });
-        // On a high screen, the last section can be too short to reach the top.
-        var root = document.documentElement;
-        if (window.scrollY > 0 && window.scrollY + root.clientHeight >= root.scrollHeight - 2) next = links[links.length - 1];
+        // On a high screen, the last sections can be too short to reach the top.
+        // At the end of the page, mark the section that the reader clicked, or else the last one.
+        var atEnd = window.scrollY > 0 && window.scrollY + root.clientHeight >= root.scrollHeight - 2;
+        if (atEnd) {
+          var top = clicked ? headingTop(clicked) : Infinity;
+          next = top > -2 && top < root.clientHeight ? clicked : links[links.length - 1];
+          clickedAtEnd = true;
+        } else if (clicked && (clickedAtEnd || Math.abs(headingTop(clicked)) < 2)) {
+          // The page left the end, or the section reached the top. The click has no more effect.
+          clicked = null;
+        }
       }
       if (next === current) return;
       if (current) current.removeAttribute('aria-current');
       current = next;
-      if (!current) return;
-      current.setAttribute('aria-current', 'location');
-      // A long list has its own scroll area on a low screen. Keep the marked link in view there.
+      if (current) current.setAttribute('aria-current', 'location');
+      showMark();
+    }
+    // A long list has its own scroll area on a low screen. Keep the marked link in view there.
+    function showMark() {
+      if (!details.open) return;
+      if (!current) {
+        details.scrollTop = 0;
+        return;
+      }
       var area = details.getBoundingClientRect();
       var box = current.getBoundingClientRect();
       if (box.top < area.top) details.scrollTop -= area.top - box.top;
       if (box.bottom > area.bottom) details.scrollTop += box.bottom - area.bottom;
     }
+    details.addEventListener('toggle', showMark);
     function markSoon() {
       if (waiting) return;
       waiting = true;
