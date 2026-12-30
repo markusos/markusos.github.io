@@ -19,12 +19,15 @@ I recently challenged myself to start learning CasperJS, a scripting tool that u
 The site mapper tool is available on [GitHub](https://github.com/markusos/site-mapper).
 
 <div class="callout">
-    <strong>Update: Jan 19, 2025</strong>
+    <strong>Update: Dec 30, 2026</strong>
     <p>
-        The original CasperJS project has been archived, and it is no longer actively maintained. For new projects, consider using alternatives like <a href="https://pptr.dev/">Puppeteer</a>.
+        The original CasperJS project has been archived, and it is no longer actively maintained. The <a href="https://github.com/markusos/site-mapper">site-mapper</a> project now uses <a href="https://pptr.dev/">Puppeteer</a> instead.
     </p>
     <p>
-        The site-mapper project has been updated to use Puppeteer instead of CasperJS. The new version is available in the old GitHub repository: <a href="https://github.com/markusos/site-mapper">markusos/site-mapper</a>.
+        The site map is now a tree with one line to each page, because a map with every link is hard to read for a larger site. The image at the end of this post is from the new version.
+    </p>
+    <p>
+        The commands below are for the original CasperJS version. To create a map with the current version, run <code>npm install</code>, then <code>node sitemap.js https://www.ostberg.dev/ &gt; map.dot</code>, and then <code>dot -Tsvg map.dot -o sitemap.svg</code>.
     </p>
 </div>
 
@@ -58,4 +61,4 @@ $ sfdp -Tsvg map.dot -o sitemap.svg
 
 This creates an SVG image of the site map. It could look something like this:
 
-[![A site map of this blog, with the front page and the About page in the center, the posts around them, and arrows for the links between the pages]({{site.url}}/assets/sitemap.png){: .center-image .diagram width="2000" height="1651" loading="lazy" }]({{site.url}}/assets/sitemap.png)
+[![A site map of this blog as a tree, where the front page leads to the sections, such as Projects, Work and Travel, and each section leads to its posts]({{site.url}}/assets/sitemap.svg){: .center-image width="1022" height="1144" loading="lazy" }]({{site.url}}/assets/sitemap.svg)
