@@ -17,6 +17,8 @@
     if (menu.open) return;
     menu.classList.remove('closing');
     menu.showModal();
+    // The browser selects the close button, and Safari shows a focus ring on it, also after a tap.
+    menu.focus();
     root.classList.add('menu-open');
     toggle.setAttribute('aria-expanded', 'true');
   }
