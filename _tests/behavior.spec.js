@@ -263,6 +263,130 @@ test.describe('photo viewer', () => {
     for (let i = 0; i < 4; i += 1) await page.keyboard.press('ArrowRight');
     await expect.poll(() => position(page)).toBe(4);
   });
+
+  test('opens each image of a post, with and without a link in the text', async ({ page }) => {
+    await page.goto('/projects/2025/05/24/five-days-with-jules.html');
+    const images = page.locator('.post-content a > img');
+    await expect(images).toHaveCount(3);
+    const viewer = page.getByRole('dialog', { name: 'Image viewer' });
+    const fullSize = viewer.getByRole('link', { name: 'Open full size' });
+
+    // The robot has no link in the text, so the script adds it. Open it with the keyboard.
+    await images.first().locator('..').focus();
+    await page.keyboard.press('Enter');
+    await expect(viewer).toBeVisible();
+    // There is no focus ring around the whole screen.
+    await expect(viewer).toBeFocused();
+    await expect(viewer).toHaveCSS('outline-style', 'none');
+    await expect(viewer.locator('.photo-slides')).toHaveCSS('outline-style', 'none');
+    await expect(fullSize).toHaveAttribute('href', /\/assets\/robot-jules\.png$/);
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => position(page)).toBe(1);
+    await expect(fullSize).toHaveAttribute('href', /\/assets\/jules_timeout\.png$/);
+
+    // A click beside the image closes the viewer, and a click on it does not.
+    await viewer.locator('img').nth(1).click();
+    await expect(viewer).toBeVisible();
+    await page.mouse.click(5, 300);
+    await expect(viewer).toBeHidden();
+    await expect(images.first().locator('..')).toBeFocused();
+  });
+
+  test('loads the largest file that the screen can use', async ({ browser, baseURL }) => {
+    for (const [width, deviceScaleFactor, file] of [[1280, 2, 'jules.png'], [390, 3, 'jules-1400.webp'], [390, 1, 'jules-480.webp']]) {
+      const context = await browser.newContext({ baseURL, viewport: { width, height: 844 }, deviceScaleFactor });
+      const page = await context.newPage();
+      await page.goto('/projects/2025/05/24/five-days-with-jules.html');
+      await page.locator('.post-content a > img').nth(2).evaluate((image) => image.parentElement.click());
+      await expect.poll(() => page.locator('.photo-viewer img').nth(2).evaluate((image) => image.currentSrc.split('/').pop())).toBe(file);
+      await context.close();
+    }
+  });
+
+  test('shows the description below each image, and the title above it on the photos page', async ({ page }) => {
+    for (const { url } of [photoPage, ...posts.filter(({ html }) => html.includes('id="photo-viewer"'))]) {
+      await page.goto(url);
+      await page.locator('.photo-grid a, .post-content a:has(> img)').first().click();
+      const slides = await page.locator('.photo-viewer figure').evaluateAll((figures) => figures.map((figure) => ({
+        alt: figure.firstChild.alt || figure.firstChild.getAttribute('aria-label'),
+        text: figure.querySelector('figcaption span').textContent,
+        title: figure.querySelector('figcaption strong')?.textContent,
+      })));
+      for (const { alt, text, title } of slides) {
+        expect(alt, url).toBeTruthy();
+        expect(text).toBe(alt);
+        expect(Boolean(title)).toBe(url === photoPage.url);
+      }
+    }
+  });
+
+  test('keeps a long description away from the link to the file', async ({ page }) => {
+    for (const viewport of [{ width: 320, height: 640 }, { width: 1280, height: 720 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto(posts.find(({ html }) => html.includes('/assets/AWS_setup.png')).url);
+      await page.locator('.post-content a:has(> .diagram)').evaluate((link) => link.click());
+      const box = (selector) => page.locator(selector).last().boundingBox();
+      await expect.poll(async () => (await box('.photo-viewer .diagram')).height).toBeGreaterThan(200);
+      const caption = await box('.photo-viewer figcaption');
+      const link = await box('.photo-full-size');
+      expect(caption.y + caption.height).toBeLessThanOrEqual(link.y);
+    }
+  });
+
+  test('shows a small image at two times its size', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(posts.find((post) => post.html.includes('class="app-grid"')).url);
+    await page.locator('.app-grid a').first().click();
+    const image = page.locator('.photo-viewer img[src$="stock.gif"]');
+    await expect.poll(async () => (await image.boundingBox()).width).toBe(480);
+  });
+
+  test('shows a video of a post, but only if it plays by itself', async ({ page }) => {
+    const url = '/projects/2025/06/14/decoding-the-citys-pulse.html';
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(url);
+    await page.locator('.post-content a > img').first().click();
+    await expect(page.locator('.photo-viewer figure')).toHaveCount(1);
+
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    // This browser may not have the video format, so do not let the page change the video.
+    await page.addInitScript(() => { HTMLMediaElement.prototype.play = () => Promise.resolve(); });
+    await page.goto(url);
+    await page.locator('.post-content a > video').first().click();
+    await expect(page.locator('.photo-viewer figure')).toHaveCount(3);
+    await expect(page.locator('.photo-viewer video').first()).toBeInViewport();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.photo-viewer video')).toHaveCount(0);
+  });
+
+  test('blurs the page behind it, in the color of the theme', async ({ page }) => {
+    for (const [colorScheme, color] of [['light', 'rgba(253, 253, 253, 0.5)'], ['dark', 'rgba(30, 30, 30, 0.5)']]) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto(photoPage.url);
+      await page.locator('.photo-grid a').first().click();
+      await expect(page.locator('#photo-viewer')).toHaveCSS('background-color', color);
+      await expect(page.locator('.wrapper')).toHaveCSS('filter', 'blur(12px)');
+      await page.keyboard.press('Escape');
+      await expect(page.locator('.wrapper')).toHaveCSS('filter', 'none');
+    }
+  });
+
+  test('shows a diagram in dark colors in the dark theme', async ({ page }) => {
+    for (const [colorScheme, filter] of [['light', 'none'], ['dark', 'invert(1) hue-rotate(180deg)']]) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto('/projects/2025/06/29/mcp-server-for-data-access.html');
+      const diagram = page.locator('.post-content .diagram');
+      await expect(diagram).toHaveCSS('filter', filter);
+      await diagram.evaluate((image) => image.parentElement.click());
+      await expect(page.locator('.photo-viewer .diagram')).toHaveCSS('filter', filter);
+    }
+  });
+
+  test('is not in a post without images', async () => {
+    for (const { html } of posts) {
+      expect(html.includes('id="photo-viewer"')).toBe(/<article[^]*<(img|video) [^]*<\/article>/.test(html));
+    }
+  });
 });
 
 test.describe('animations', () => {

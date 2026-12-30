@@ -187,6 +187,20 @@
     border-radius: 6px;
 }
 
+// A transparent image with black text.
+.diagram {
+    background-color: var(--background-color);
+}
+
+// In the dark theme, black becomes white, and the other colors keep their hue.
+// The filter also changes the background: #e1e1e1 becomes the background color of the page.
+@include on-dark {
+    .diagram {
+        background-color: #e1e1e1;
+        filter: invert(1) hue-rotate(180deg);
+    }
+}
+
 .app-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

@@ -1,0 +1,19 @@
+{%- comment -%}
+  The full-screen viewer of the photos page and of the images in posts. assets/js/photos.js adds the images.
+  kind: the word in the labels, "photo" or "image".
+  full_size: true shows a link to the file. On a phone, the reader can zoom in there.
+{%- endcomment -%}
+<dialog id="photo-viewer" class="photo-viewer" tabindex="-1" aria-label="{{ include.kind | capitalize }} viewer">
+  <div class="photo-slides" role="group" aria-label="{{ include.kind | capitalize }}s" tabindex="0"></div>
+  {% if include.full_size %}<a class="photo-full-size">Open full size</a>{% endif %}
+  <button type="button" class="photo-close" aria-label="Close">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg>
+  </button>
+  <button type="button" class="photo-previous" aria-label="Previous {{ include.kind }}">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>
+  </button>
+  <button type="button" class="photo-next" aria-label="Next {{ include.kind }}">
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+  </button>
+</dialog>
+<script defer src="{{ site.baseurl }}/assets/js/photos.js?v={{ site.time | date: "%s" }}"></script>
