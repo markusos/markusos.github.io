@@ -62,6 +62,9 @@ It makes smaller WebP copies in `assets/responsive` and a list of them in `_data
 The post layout then offers the copies to the browser. The post itself needs no change.
 Run it again after you remove an image. It deletes the copies that the site no longer uses.
 
+A click on an image in a post opens it in the viewer of the photos page. The image needs no link, because the script adds one.
+Add the class `diagram` to a transparent image with black text. The dark theme then shows the text in white.
+
 Photos page
 -----------
 

@@ -28,7 +28,7 @@ The good news is that servers are isolated from each other, ensuring they cannot
 
 To test this concept, I built an MCP server using the FastMCP framework with a DuckDB backend optimized for analytics requests. The server provides access to the full 2024 NYC 311 service requests dataset, comprising 3.5 million records with detailed location data (borough, ZIP, latitude/longitude), request specifics, and temporal information. 
 
-[![Diagram of the MCP setup: LM Studio is the host with an MCP client, which connects through a transport layer to the MCP server and its DuckDB database]({{site.url}}/assets/mcp.png){: .center-image width="722" height="232" loading="lazy" }]({{site.url}}/assets/mcp.png)
+[![Diagram of the MCP setup: LM Studio is the host with an MCP client, which connects through a transport layer to the MCP server and its DuckDB database]({{site.url}}/assets/mcp.png){: .center-image .diagram width="722" height="232" loading="lazy" }]({{site.url}}/assets/mcp.png)
 
 The core functionality centers around a `query_data` tool that executes read-only SELECT queries, plus a `schema` resource that provides table structure information. Security guardrails block SQL operations altering data (DROP, DELETE, UPDATE, INSERT, ALTER, CREATE, TRUNCATE, EXEC) and enforce LIMIT clauses for SELECT * queries. This allows the LLM to safely explore the dataset without risking accidental data corruption or excessive resource usage.
 

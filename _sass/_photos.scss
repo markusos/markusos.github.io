@@ -40,7 +40,20 @@
   grid-template-columns: repeat(3, 1fr);
 }
 
-// The viewer is dark in both themes.
+// The viewer shows the page behind it out of focus, in the colors of the theme.
+// The filter does not change the open viewer, because the browser draws a modal dialog above the page.
+// With backdrop-filter, Chromium shows sharp text at the edges of the screen.
+.viewer-open body > * {
+  filter: blur(12px);
+}
+
+// The viewer fades in and out in the same time, in assets/js/photos.js.
+@media (prefers-reduced-motion: no-preference) {
+  body > .wrapper {
+    transition: filter 0.15s ease-out;
+  }
+}
+
 .photo-viewer {
   width: 100%;
   max-width: none;
@@ -48,8 +61,14 @@
   max-height: none;
   padding: 0;
   border: 0;
-  color: #fff;
-  background-color: #111;
+  outline: none;
+  color: var(--text-color);
+  background-color: var(--viewer-background);
+
+  // The background of the viewer is enough.
+  &::backdrop {
+    background: none;
+  }
 
   .photo-slides {
     display: flex;
@@ -62,7 +81,7 @@
 
     // The slides fill the screen, so the line must be inside.
     &:focus-visible {
-      outline: 2px solid #fff;
+      outline: 2px solid var(--text-color);
       outline-offset: -2px;
     }
   }
@@ -72,23 +91,82 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 12px;
     height: 100%;
     margin: 0;
+    padding: 12px 0;
     scroll-snap-align: center;
     scroll-snap-stop: always;
+
+    // A low screen does not have space for a large image and a long description, so the slide scrolls.
+    @media (max-height: 479px) {
+      overflow-y: auto;
+    }
   }
 
-  img {
+  // The link to the file is below the slide.
+  &.has-full-size figure {
+    height: calc(100% - 52px);
+    padding-bottom: 0;
+  }
+
+  // The automatic margins of the image and the text center the slide. With "justify-content",
+  // the reader cannot scroll to the top of a slide that is higher than the screen.
+  img,
+  video {
     min-height: 0;
-    max-width: 100%;
-    max-height: calc(100% - 120px);
+    max-width: min(100%, var(--image-width, 100%));
+    // This leaves space for three lines of text on a wide screen and six lines on a phone.
+    max-height: calc(100% - 90px);
+    margin: auto 0 0;
     object-fit: contain;
+
+    @media (max-width: $on-palm) and (min-height: 480px) {
+      max-height: calc(100% - 150px);
+    }
+
+    @media (max-height: 479px) {
+      flex: none;
+      max-height: max(136px, 100% - 90px);
+    }
   }
 
   figcaption {
+    flex: none;
+    max-width: min(680px, 100% - 24px);
+    margin-bottom: auto;
+    text-align: center;
+    line-height: 1.5;
+
+    strong {
+      display: block;
+    }
+  }
+
+  // The page can have any color behind this text.
+  figcaption,
+  .photo-full-size {
+    padding: 4px 12px;
     font-size: $small-font-size;
+    border-radius: 6px;
+    background-color: var(--background-color);
+  }
+
+  // A diagram needs some space between its lines and its edge. The space does not make the diagram smaller.
+  .diagram {
+    max-width: min(100%, calc(var(--image-width, 100%) + 24px));
+    padding: 12px;
+  }
+
+  .photo-full-size {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    color: var(--text-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+    transform: translateX(-50%);
   }
 
   button {
@@ -101,7 +179,7 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.6);
     cursor: pointer;
 
     &:disabled {
@@ -109,7 +187,8 @@
     }
 
     &:focus-visible {
-      outline: 2px solid #fff;
+      outline: 2px solid var(--text-color);
+      outline-offset: 2px;
     }
 
     svg {

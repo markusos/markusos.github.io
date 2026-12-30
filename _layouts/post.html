@@ -37,3 +37,6 @@ layout: default
   {% include related-posts.html %}
 
 </div>
+{% if content contains "<img " %}
+{% include photo-viewer.html kind="image" full_size=true %}
+{% endif %}

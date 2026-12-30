@@ -53,7 +53,7 @@ for (const [device, options] of Object.entries(devices)) {
           expect(await scan(page, '.post-contents'), 'list of sections').toEqual([]);
         }
         if (html.includes('id="photo-viewer"')) {
-          expect(await scanDialog(page, '.photo-grid a', '#photo-viewer'), 'photo viewer').toEqual([]);
+          expect(await scanDialog(page, '.photo-grid a, .post-content a:has(> img)', '#photo-viewer'), 'photo viewer').toEqual([]);
         }
         if (url === '/search/') {
           for (const [query, text] of [['snowflake', /\d+ posts?/], ['zzzzzz', 'No results found']]) {
