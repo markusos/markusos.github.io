@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="640" viewBox="0 0 600 640" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#fff">
+  <!-- The background is transparent. All text is on a filled shape, and the lines have a middle tone,
+       so the diagram works on a light and on a dark page. -->
+  <title>The website on AWS</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f94c0"/>
+    </marker>
+  </defs>
+
+  <path d="M12 32V120A62 16 0 0 0 136 120V32" fill="#1f3b57" stroke="#5f94c0" stroke-width="2"/>
+  <ellipse cx="74" cy="32" rx="62" ry="16" fill="#1976ad" stroke="#5f94c0" stroke-width="2"/>
+  <text x="74" y="83">AWS S3</text>
+  <text x="74" y="106">Bucket</text>
+
+  <path d="M242 128A32 32 0 0 1 238 65A40 40 0 0 1 290 32A46 46 0 0 1 366 42A36 36 0 0 1 392 128Z" fill="#1f3b57" stroke="#5f94c0" stroke-width="2" stroke-linejoin="round"/>
+  <text x="316" y="93">Website</text>
+
+  <rect x="36" y="192" width="528" height="268" rx="18" fill="#1f3b57" stroke="#5f94c0" stroke-width="2"/>
+  <text x="60" y="226" text-anchor="start">AWS Elastic</text>
+  <text x="60" y="249" text-anchor="start">Beanstalk</text>
+
+  <rect x="231" y="216" width="170" height="76" rx="10" fill="#1976ad"/>
+  <text x="316" y="249">AWS Elastic</text>
+  <text x="316" y="272">Load Balancer</text>
+
+  <rect x="136" y="360" width="140" height="76" rx="10" fill="#1976ad"/>
+  <text x="206" y="393">App Server</text>
+  <text x="206" y="416">AWS EC2</text>
+
+  <rect x="356" y="360" width="140" height="76" rx="10" fill="#1976ad"/>
+  <text x="426" y="393">App Server</text>
+  <text x="426" y="416">AWS EC2</text>
+
+  <path d="M250 532V612A66 16 0 0 0 382 612V532" fill="#1f3b57" stroke="#5f94c0" stroke-width="2"/>
+  <ellipse cx="316" cy="532" rx="66" ry="16" fill="#1976ad" stroke="#5f94c0" stroke-width="2"/>
+  <text x="316" y="580">AWS RDS</text>
+  <text x="316" y="603">Multi AZ</text>
+
+  <rect x="446" y="540" width="140" height="88" rx="10" fill="#1976ad"/>
+  <text x="516" y="567">Worker</text>
+  <text x="516" y="590">Server</text>
+  <text x="516" y="613">AWS EC2</text>
+
+  <g fill="none" stroke="#5f94c0" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <path d="M139 84H206"/>
+    <path d="M316 131V214"/>
+    <path d="M286 294L222 358"/>
+    <path d="M346 294L410 358"/>
+    <path d="M220 438L282 514"/>
+    <path d="M412 438L350 514"/>
+    <path d="M385 584H444"/>
+  </g>
+</svg>
