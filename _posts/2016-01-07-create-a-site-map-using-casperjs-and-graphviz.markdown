@@ -27,7 +27,7 @@ The site mapper tool is available on [GitHub](https://github.com/markusos/site-m
         The site map is now a tree with one line to each page, because a map with every link is hard to read for a larger site. The image at the end of this post is from the new version.
     </p>
     <p>
-        The commands below are for the original CasperJS version. To create a map with the current version, run <code>npm install</code>, then <code>node sitemap.js https://www.ostberg.dev/ &gt; map.dot</code>, and then <code>dot -Tsvg map.dot -o sitemap.svg</code>.
+        The commands below are for the original CasperJS version. To create a map with the current version, run <code>npm install</code>, then <code>node sitemap.js https://www.ostberg.dev/ --exclude '^/(tags/.|page/)' &gt; map.dot</code>, and then <code>dot -Tsvg map.dot -o sitemap.svg</code>.
     </p>
 </div>
 

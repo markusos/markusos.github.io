@@ -430,7 +430,30 @@ test.describe('photo viewer', () => {
     await page.goto(posts.find(({ html }) => html.includes('/assets/mcp.svg')).url);
     await page.locator('.post-content a[href$="mcp.svg"]').evaluate((link) => link.click());
     const image = page.locator('.photo-viewer img[src$="mcp.svg"]');
-    await expect.poll(async () => (await image.boundingBox()).width).toBe(1280);
+    await expect.poll(async () => Math.round((await image.boundingBox()).width)).toBe(1280);
+  });
+
+  test('closes after a click just beside a high SVG in a low window', async ({ page }) => {
+    for (const viewport of [{ width: 1280, height: 500 }, { width: 844, height: 390 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto(posts.find(({ html }) => html.includes('/assets/sitemap.svg')).url);
+      const link = page.locator('.post-content a[href$="sitemap.svg"]');
+      const ratio = await link.locator('img').evaluate((image) => image.getAttribute('width') / image.getAttribute('height'));
+      await link.evaluate((element) => element.click());
+      const viewer = page.locator('#photo-viewer');
+      const image = viewer.locator('img[src$="sitemap.svg"]');
+      // The box around the picture has no empty space at its sides.
+      await expect.poll(async () => {
+        const { width, height } = await image.boundingBox();
+        return Math.abs(width - height * ratio);
+      }).toBeLessThan(1);
+
+      const { x, y, width, height } = await image.boundingBox();
+      await page.mouse.click(x + 3, y + height / 2);
+      await expect(viewer).toBeVisible();
+      await page.mouse.click(x + width + 3, y + height / 2);
+      await expect(viewer).toBeHidden();
+    }
   });
 
   test('shows a video of a post, but only if it plays by itself', async ({ page }) => {

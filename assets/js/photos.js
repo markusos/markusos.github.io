@@ -92,8 +92,9 @@
 
     // An SVG is sharp at each size.
     const canGrow = width < SMALL_WIDTH || link.pathname.endsWith('.svg');
-    // The limit in "vh" keeps the shape of a high image, so a click beside it closes the viewer.
-    if (width && canGrow) image.style.width = `min(${width * 2}px, ${ratio * 80}vh)`;
+    // Set only the height. The browser finds the width from it, also when _sass/_photos.scss makes the image lower.
+    // The box then fits the picture, so a click beside it closes the viewer.
+    if (width && canGrow) image.style.height = `min(${(width * 2) / ratio}px, ${100 / ratio}vw)`;
     // With "sizes", the browser stretches the image to the screen. Text in a screenshot is not sharp then.
     else if (width) image.style.setProperty('--image-width', `${width}px`);
     return image;
