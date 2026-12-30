@@ -62,7 +62,7 @@ services:
 
 That's it. No Atlas credentials, no external services. Everything runs locally.
 
-For more details, check out the official MongoDB quick start guide: [MongoDB Vector Search Quick Start](https://www.mongodb.com/docs/atlas/atlas-vector-search/tutorials/vector-search-quick-start/?deployment-type=self).
+For more details, check out the official MongoDB quick start guide: [MongoDB Vector Search Quick Start](https://www.mongodb.com/docs/vector-search/tutorials/quick-start/).
 
 ## Setting Up the Indexes
 

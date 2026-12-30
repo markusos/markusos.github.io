@@ -121,7 +121,7 @@ def prompt(
         raise RuntimeError(f"An error occurred: {str(e)}") from e
 ```
 
-This UDF handles the API communication, error handling, and JSON schema enforcement. The [`open_prompt`](https://duckdb.org/community_extensions/extensions/open_prompt.html) DuckDB extension provides similar functionality, but I opted for a custom UDF to ensure I had full control over the model usage and response formatting.
+This UDF handles the API communication, error handling, and JSON schema enforcement. The [`open_prompt`](https://duckdb.org/community_extensions/extensions/open_prompt) DuckDB extension provides similar functionality, but I opted for a custom UDF to ensure I had full control over the model usage and response formatting.
 
 ### SQL-Powered Categorization
 

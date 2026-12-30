@@ -124,4 +124,4 @@ Documents with a higher cosine similarity are then seen as better matches to the
 
 This post is just touching on some basic concepts that are used in search engines. There are tons more concepts and techniques used in search engines like Google, but hopefully this got you interested to learn more.
 
-A sample implementation of the concepts discussed in this post can be found on [GitHub](https://github.com/markusos/simple-search-php).
+A sample implementation of the concepts discussed in this post can be found on [GitHub](https://github.com/markusos/simple-search).

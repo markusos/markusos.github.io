@@ -1,0 +1,9 @@
+# Links that block automated tests but open in a browser. _tests/links skips a link that starts with one of these.
+# It still fails if the site says that the page does not exist, or if the site does not answer.
+- https://softwareengineering.stackexchange.com/
+- https://urn.kb.se/
+- https://www.alltrails.com/
+- https://www.kickstarter.com/
+- https://www.marriott.com/
+- https://www.newpaltzway.com/
+- https://www.snowflake.com/

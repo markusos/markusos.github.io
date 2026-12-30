@@ -10,7 +10,7 @@ tags:
     - Travel
 ---
 
-Feeling the relentless pace of city life? That craving for fresh air, quiet woods, and a sky full of stars, perhaps without sacrificing a comfy bed and modern conveniences, is something we know well. We recently chased that feeling with a weekend escape to [Postcard Cabins Eastern Catskills](https://postcardcabins.com/eastern-catskills/), and it turned out to be the perfect antidote to the urban grind.
+Feeling the relentless pace of city life? That craving for fresh air, quiet woods, and a sky full of stars, perhaps without sacrificing a comfy bed and modern conveniences, is something we know well. We recently chased that feeling with a weekend escape to [Postcard Cabins Eastern Catskills](https://www.marriott.com/en-us/hotels/albec-postcard-cabins-eastern-catskills-outdoor-collection-bonvoy/overview/), and it turned out to be the perfect antidote to the urban grind.
 
 ## Day One: Trading Concrete Jungles for Woodland Whispers
 

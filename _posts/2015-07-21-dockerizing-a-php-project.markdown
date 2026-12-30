@@ -25,7 +25,7 @@ There are many great tutorials out there, so I'm not going to dive too deeply in
 
 ![boot2docker]({{site.url}}/assets/boot2docker.png){: .center-image width="1138" height="546" loading="lazy" }
 
-Since Docker does not run natively on Mac you need to run it inside a Virtual Machine. Boot2Docker is a lightweight VM custom-built for running Docker. If you have used Vagrant before, you'll feel right at home. Follow the installation guide in Docker's documentation for Mac and you should be ready in no time. If you already have [VirtualBox](https://www.virtualbox.org/) and my favorite package manager for Mac, [Brew](http://brew.sh/), installed, all you need to do is to run:
+Since Docker does not run natively on Mac you need to run it inside a Virtual Machine. Boot2Docker is a lightweight VM custom-built for running Docker. If you have used Vagrant before, you'll feel right at home. Follow the installation guide in Docker's documentation for Mac and you should be ready in no time. If you already have [VirtualBox](https://www.virtualbox.org/) and my favorite package manager for Mac, [Brew](https://brew.sh/), installed, all you need to do is to run:
 
 {% highlight bash %}
 

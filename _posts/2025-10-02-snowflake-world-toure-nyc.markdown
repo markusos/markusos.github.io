@@ -13,7 +13,7 @@ tags:
 
 Is it just me, or is every data conference at the Javits Center this year the exact same conference? A couple of weeks ago it was MongoDB's turn, and today I just got back from the [Snowflake World Tour](https://www.snowflake.com/en/world-tour/nyc/). It felt like deja vu. The lights are different, the logos are different, but the theme being blasted from the keynote stage is identical: AI is here, and we’re the platform you need for it.
 
-Snowflake's version of this story is called [Cortex Agents](https://www.snowflake.com/en/engineering-blog/cortex-agents-unified-data-intelligence/). This was the star of the show, where they pitched a future of building and deploying AI that lives and runs right on top of your data. The vision is compelling, for sure. They even tried a live demo, which promptly ran into some real-world chaos in the form of bright red "Internal server error" messages. It was a good reminder that this stuff is still on the bleeding edge, even for the folks building it.
+Snowflake's version of this story is called [Cortex Agents](https://www.snowflake.com/en/blog/engineering/cortex-agents-unified-data-intelligence/). This was the star of the show, where they pitched a future of building and deploying AI that lives and runs right on top of your data. The vision is compelling, for sure. They even tried a live demo, which promptly ran into some real-world chaos in the form of bright red "Internal server error" messages. It was a good reminder that this stuff is still on the bleeding edge, even for the folks building it.
 
 [![Snowflake World Tour Keynote]({{site.url}}/assets/snowflake_world_tour_nyc.jpeg){: .center-image .photo width="1200" height="1200" }]({{site.url}}/assets/snowflake_world_tour_nyc.jpeg)
 

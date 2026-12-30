@@ -16,11 +16,11 @@ APIs are a developer's best friends when accessing remote data, but great APIs d
 
 > Web scraping is the art of fetching and parsing a Web document to extract information.
 
-When scraping a Web site we first need to request the page and receive the page HTML DOM tree. There are a bunch of tools that could be used for this. One of the more well-known tools is [cURL](http://php.net/manual/en/book.curl.php), a library and command-line tool that can be used to transfer data using a wide range of protocols, including HTTP.
+When scraping a Web site we first need to request the page and receive the page HTML DOM tree. There are a bunch of tools that could be used for this. One of the more well-known tools is [cURL](https://www.php.net/manual/en/book.curl.php), a library and command-line tool that can be used to transfer data using a wide range of protocols, including HTTP.
 
-After we have received the HTML DOM from the Web server it is time to parse the DOM tree to extract the information we want. The most naive way is to do this with string operations and regular expressions. This is usually very time-consuming for more complex HTML documents and it usually doesn't work too well if the HTML DOM changes slightly. A more robust solution is to use a DOM parser library with either CSS selectors or XPaths to query the DOM for the DOM elements that contain the information we want to extract. PHP has a decent built-in DOM parser in one of the language's [default extensions](http://php.net/manual/en/book.dom.php).
+After we have received the HTML DOM from the Web server it is time to parse the DOM tree to extract the information we want. The most naive way is to do this with string operations and regular expressions. This is usually very time-consuming for more complex HTML documents and it usually doesn't work too well if the HTML DOM changes slightly. A more robust solution is to use a DOM parser library with either CSS selectors or XPaths to query the DOM for the DOM elements that contain the information we want to extract. PHP has a decent built-in DOM parser in one of the language's [default extensions](https://www.php.net/manual/en/book.dom.php).
 
-In the basic scrape class below I use the [Guzzle](http://guzzle.readthedocs.org/) PHP library to request and receive the site HTML DOM. Then I use PHP's DOM parser library to parse the DOM tree for the nodes containing information. 
+In the basic scrape class below I use the [Guzzle](https://docs.guzzlephp.org/en/stable/) PHP library to request and receive the site HTML DOM. Then I use PHP's DOM parser library to parse the DOM tree for the nodes containing information. 
 
 {% highlight php %}
 

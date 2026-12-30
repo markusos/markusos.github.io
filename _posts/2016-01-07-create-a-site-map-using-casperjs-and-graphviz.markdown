@@ -44,7 +44,7 @@ $ casperjs sitemap.js http://markusos.github.io/ > map.dot
 
 This scrapes the provided site by following all publicly accessible internal links the crawler can find on the site. The script outputs the site structure in [DOT format](https://en.wikipedia.org/wiki/DOT_(graph_description_language)) to the terminal's standard output and can easily be piped to a file for further processing.
 
-If you want to generate a visual site map graph from the DOT file output, you need to have Graphviz installed. Use Brew to install it, or if you don't have a Mac with Brew get it from here: [www.graphviz.org](http://www.graphviz.org/Download.php)
+If you want to generate a visual site map graph from the DOT file output, you need to have Graphviz installed. Use Brew to install it, or if you don't have a Mac with Brew get it from here: [www.graphviz.org](https://graphviz.org/download/)
 
 {% highlight bash %}
 $ brew install graphviz --with-gts

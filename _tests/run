@@ -28,11 +28,11 @@ docker run --rm \
 
 echo "Testing with $playwright_image"
 mkdir -p "$root/_tests/results"
-docker run --rm --init --ipc=host \
+docker run --rm --init --ipc=host -e CHECK_LINKS \
   -v "$root/_tests:/src:ro" -v "$build:/build:ro" -v "$root/_tests/results:/results" \
   -v markusos-site-tests-npm:/root/.npm \
   -w /tests "$playwright_image" bash -euc '
-    cp /src/package.json /src/package-lock.json /src/*.js .
+    cp /src/*.json /src/*.js /src/*.yml .
     npm ci --silent --prefer-offline
     npx playwright test "$@"
   ' -- "$@"
