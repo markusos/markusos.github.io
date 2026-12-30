@@ -48,6 +48,12 @@ Menu
 The links of the menu and the footer are in `_data/navigation.yml`. Each link in the menu needs an icon from `_data/icons.yml`.
 To add an icon, copy its `viewBox` and path from [Font Awesome Free](https://fontawesome.com/search?ic=free) to that file.
 
+Sections in posts
+-----------------
+
+A post with at least four `##` headings and 750 words shows the list "On this page".
+The list comes from the headings, so the post itself needs no change. The limits are in `_includes/post-contents.html`.
+
 Large images in posts
 ---------------------
 

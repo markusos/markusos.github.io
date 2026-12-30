@@ -46,6 +46,12 @@ for (const [device, options] of Object.entries(devices)) {
 
         expect(await scan(page), 'page').toEqual([]);
         expect(await scanDialog(page, '#menu-toggle', '#side-menu'), 'menu').toEqual([]);
+        if (html.includes('class="post-contents"')) {
+          // On the desktop, the list is already open.
+          if (device === 'phone') await page.locator('.post-contents summary').click();
+          await expect(page.locator('.post-contents a').first()).toBeVisible();
+          expect(await scan(page, '.post-contents'), 'list of sections').toEqual([]);
+        }
         if (html.includes('id="photo-viewer"')) {
           expect(await scanDialog(page, '.photo-grid a', '#photo-viewer'), 'photo viewer').toEqual([]);
         }

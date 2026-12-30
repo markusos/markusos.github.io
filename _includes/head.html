@@ -16,7 +16,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}{% if paginator.page > 1 %}, page {{ paginator.page }}{% endif %}</title>
+  <!-- A tag can have the same name as another page, so its title starts with "Posts tagged". -->
+  <title>{% if page.title %}{% if page.collection == "post_tags" %}Posts tagged {% endif %}{{ page.title }} | {% endif %}{{ site.title }}{% if paginator.page > 1 %}, page {{ paginator.page }}{% endif %}</title>
   <!-- Each build gives the styles and scripts a new address, so a browser never uses old ones with a new page. -->
   {% assign version = site.time | date: "%s" %}
   <link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl }}?v={{ version }}">

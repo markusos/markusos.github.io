@@ -307,6 +307,32 @@ test('the site uses each image that a script makes', () => {
   }
 });
 
+test('each page has its own title with the name of the site', () => {
+  const titles = pages.map(({ html }) => html.match(/<title>([^<]*)<\/title>/)[1]);
+  expect(titles.filter((title) => title.split('Markus Östberg').length !== 2)).toEqual([]);
+  expect(titles.filter((title, index) => titles.indexOf(title) !== index)).toEqual([]);
+});
+
+test('long posts have a list with a link to each section', () => {
+  const text = (html) => html.replace(/<[^>]*>/g, '').trim();
+  let lists = 0;
+  for (const { url, html } of posts) {
+    const [content] = html.match(/<article class="post-content">[\s\S]*?<\/article>/);
+    // A heading can have other attributes, for example a class. The list must have a link to it too.
+    const sections = [...content.matchAll(/<h2\b[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)]
+      .map(([, id, heading]) => [id, text(heading)]);
+    const list = html.match(/<nav class="post-contents"[\s\S]*?<\/nav>/);
+    // _includes/post-contents.html uses the same limits.
+    const expected = sections.length >= 4 && text(content).split(/\s+/).length >= 750;
+    expect(Boolean(list), `${url} has a list of sections`).toBe(expected);
+    if (!list) continue;
+    lists += 1;
+    const links = [...list[0].matchAll(/<a href="#([^"]+)">([\s\S]*?)<\/a>/g)].map(([, id, label]) => [id, text(label)]);
+    expect(links, url).toEqual(sections);
+  }
+  expect(lists).toBeGreaterThan(0);
+});
+
 test('pages have link preview tags', () => {
   for (const { url, html } of pages) {
     // The site has no Twitter account.
