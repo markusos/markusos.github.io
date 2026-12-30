@@ -724,7 +724,9 @@ test.describe('page transitions', () => {
     await expect.poll(() => text.evaluate((element) => element.getAnimations().length)).toBe(0);
     await expect(text).toHaveCSS('opacity', '1');
 
+    // Load the page again, because WebKit can apply the setting late on an open page.
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
     expect(await click()).toBe(0);
   });
 
