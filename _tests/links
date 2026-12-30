@@ -1,0 +1,26 @@
+#!/bin/bash
+# Open each link to another site and list the broken ones. _tests/run does not include this check.
+#   _tests/links                     all links
+#   _tests/links -g "github.com"     links with a matching address
+#   _tests/links --update            also save the address and title of each page in links.json
+# A site that blocks automated tests can be added to _tests/links.yml.
+set -euo pipefail
+
+tests="$(dirname "$0")"
+update=""
+if [ "${1:-}" = "--update" ]; then
+  update=1
+  shift
+fi
+
+# Without a filter, the update also removes the links that the site no longer has.
+export CHECK_LINKS="all"
+[ $# -eq 0 ] || CHECK_LINKS="some"
+
+status=0
+"$tests/run" --project=links "$@" || status=$?
+if [ -n "$update" ]; then
+  cp "$tests/results/links.json" "$tests/links.json"
+  echo "Saved the pages in _tests/links.json"
+fi
+exit $status

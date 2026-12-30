@@ -1,0 +1,396 @@
+{
+  "http://pecl.php.net/package/stem": {
+    "address": "http://pecl.php.net/package/stem",
+    "title": "PECL :: Package :: stem"
+  },
+  "http://snowball.tartarus.org/texts/introduction.html": {
+    "address": "http://snowball.tartarus.org/texts/introduction.html",
+    "title": "Snowball: A language for stemming algorithms"
+  },
+  "https://app.travis-ci.com/account/repositories": {
+    "address": "https://app.travis-ci.com/account/repositories",
+    "title": "Travis CI"
+  },
+  "https://apps.apple.com/us/app/kublet/id6476105211": {
+    "address": "https://apps.apple.com/us/app/kublet/id6476105211",
+    "title": "‎Kublet App - App Store"
+  },
+  "https://apps.twitter.com/": {
+    "address": "https://developer.twitter.com/apps",
+    "title": ""
+  },
+  "https://auberge.com/wildflower-farms/dine/clay/": {
+    "address": "https://auberge.com/wildflower-farms/dine/clay/",
+    "title": "Clay Restaurant | Wildflower Farms"
+  },
+  "https://aws.amazon.com/": {
+    "address": "https://aws.amazon.com/",
+    "title": "Cloud Computing & AI Services - Amazon Web Services (AWS)"
+  },
+  "https://basecamp.com/": {
+    "address": "https://basecamp.com/",
+    "title": "Basecamp"
+  },
+  "https://beanstalkd.github.io/": {
+    "address": "https://beanstalkd.github.io/",
+    "title": "About – beanstalkd"
+  },
+  "https://brew.sh/": {
+    "address": "https://brew.sh/",
+    "title": "Homebrew: The Package Manager for Everywhere"
+  },
+  "https://camptowncatskills.com/casa-susanna": {
+    "address": "https://camptowncatskills.com/casa-susanna",
+    "title": "Casa Susanna - Modern Mexican Restaurant in Hudson Valley — Camptown"
+  },
+  "https://cipherhealth.com/": {
+    "address": "https://www.cipherhealth.com/",
+    "title": "CipherHealth | AI-Powered Care Coordination Infrastructure for Health Systems"
+  },
+  "https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes": {
+    "address": "https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes",
+    "title": "Safari 27.3 Release Notes | Apple Developer Documentation"
+  },
+  "https://developer.hashicorp.com/vagrant": {
+    "address": "https://developer.hashicorp.com/vagrant",
+    "title": "Vagrant | HashiCorp Developer"
+  },
+  "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html#ec2-launch-instance": {
+    "address": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html#ec2-launch-instance",
+    "title": "Get started with Amazon EC2 - Amazon Elastic Compute Cloud"
+  },
+  "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_GettingStarted.CreatingConnecting.MySQL.html": {
+    "address": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_GettingStarted.CreatingConnecting.MySQL.html",
+    "title": "Creating and connecting to a MySQL DB instance - Amazon Relational Database Service"
+  },
+  "https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html#creating-bucket": {
+    "address": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html#creating-bucket",
+    "title": "Getting started with Amazon S3 - Amazon Simple Storage Service",
+    "closed": "no longer available"
+  },
+  "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/GettingStarted.html": {
+    "address": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/GettingStarted.html",
+    "title": "Learn how to get started with Elastic Beanstalk - AWS Elastic Beanstalk"
+  },
+  "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3.html": {
+    "address": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3.html",
+    "title": "Setting up the EB command line interface (EB CLI) to manage Elastic Beanstalk - AWS Elastic Beanstalk"
+  },
+  "https://docs.docker.com/compose/": {
+    "address": "https://docs.docker.com/compose/",
+    "title": "Docker Compose | Docker Docs"
+  },
+  "https://docs.guzzlephp.org/en/stable/": {
+    "address": "https://docs.guzzlephp.org/en/stable/",
+    "title": "Guzzle, PHP HTTP client — Guzzle Documentation"
+  },
+  "https://docs.snowflake.com/en/user-guide/key-pair-auth": {
+    "address": "https://docs.snowflake.com/en/user-guide/key-pair-auth",
+    "title": "Key-pair authentication and key-pair rotation | Snowflake Documentation"
+  },
+  "https://docs.travis-ci.com/user/customizing-the-build/": {
+    "address": "https://docs.travis-ci.com/user/customizing-the-build/",
+    "title": "Customize the Build - Travis CI"
+  },
+  "https://duckdb.org/community_extensions/extensions/open_prompt": {
+    "address": "https://duckdb.org/community_extensions/extensions/open_prompt",
+    "title": "open_prompt – DuckDB Community Extensions"
+  },
+  "https://en.wikipedia.org/wiki/DOT_(graph_description_language)": {
+    "address": "https://en.wikipedia.org/wiki/DOT_(graph_description_language)",
+    "title": "DOT (graph description language) - Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Knight%27s_tour": {
+    "address": "https://en.wikipedia.org/wiki/Knight%27s_tour",
+    "title": "Knight's tour - Wikipedia"
+  },
+  "https://fideloper.com/laravel-4-trusted-proxies": {
+    "address": "https://fideloper.com/laravel-4-trusted-proxies",
+    "title": "Handling Proxies in Laravel 4"
+  },
+  "https://getcomposer.org/": {
+    "address": "https://getcomposer.org/",
+    "title": "Composer"
+  },
+  "https://gist.github.com/markusos/bd58f2ee6abc2e4010cb": {
+    "address": "https://gist.github.com/markusos/bd58f2ee6abc2e4010cb",
+    "title": "Solves the color tests on www.kuku-kube.com automatically · GitHub"
+  },
+  "https://github.com/J7mbo/twitter-api-php": {
+    "address": "https://github.com/J7mbo/twitter-api-php",
+    "title": "GitHub - J7mbo/twitter-api-php: The simplest PHP Wrapper for Twitter API v1.1 calls · GitHub"
+  },
+  "https://github.com/aws/aws-sdk-php": {
+    "address": "https://github.com/aws/aws-sdk-php",
+    "title": "GitHub - aws/aws-sdk-php: Official repository of the AWS SDK for PHP (@awsforphp) · GitHub"
+  },
+  "https://github.com/basecamp/api/blob/master/sections/authentication.md": {
+    "address": "https://github.com/basecamp/api/blob/master/sections/authentication.md",
+    "title": "api/sections/authentication.md at master · basecamp/api · GitHub"
+  },
+  "https://github.com/beanstalkd/beanstalkd/blob/master/doc/protocol.txt": {
+    "address": "https://github.com/beanstalkd/beanstalkd/blob/master/doc/protocol.txt",
+    "title": "beanstalkd/doc/protocol.txt at master · beanstalkd/beanstalkd · GitHub"
+  },
+  "https://github.com/briannesbitt/Carbon": {
+    "address": "https://github.com/briannesbitt/Carbon",
+    "title": "GitHub - briannesbitt/Carbon: A simple PHP API extension for DateTime. · GitHub"
+  },
+  "https://github.com/casperjs/casperjs": {
+    "address": "https://github.com/casperjs/casperjs",
+    "title": "GitHub - casperjs/casperjs: CasperJS is no longer actively maintained. Navigation scripting and testing utility for PhantomJS and SlimerJS · GitHub"
+  },
+  "https://github.com/markusos": {
+    "address": "https://github.com/markusos",
+    "title": "markusos (Markus Östberg) · GitHub"
+  },
+  "https://github.com/markusos/Twitter-Queue": {
+    "address": "https://github.com/markusos/Twitter-Queue",
+    "title": "GitHub - markusos/Twitter-Queue: Queue API for Twitter · GitHub"
+  },
+  "https://github.com/markusos/kublet-apps": {
+    "address": "https://github.com/markusos/kublet-apps",
+    "title": "GitHub - markusos/kublet-apps: Build for Kublet! · GitHub"
+  },
+  "https://github.com/markusos/llm_duck": {
+    "address": "https://github.com/markusos/llm_duck",
+    "title": "GitHub - markusos/llm_duck: LLM with DuckDB Samples · GitHub"
+  },
+  "https://github.com/markusos/markusos.github.io/blob/master/assets/js/related-posts.js": {
+    "address": "https://github.com/markusos/markusos.github.io/blob/master/assets/js/related-posts.js",
+    "title": "markusos.github.io/assets/js/related-posts.js at master · markusos/markusos.github.io · GitHub"
+  },
+  "https://github.com/markusos/markusos.github.io/blob/master/assets/js/search.js": {
+    "address": "https://github.com/markusos/markusos.github.io/blob/master/assets/js/search.js",
+    "title": "markusos.github.io/assets/js/search.js at master · markusos/markusos.github.io · GitHub"
+  },
+  "https://github.com/markusos/markusos.github.io/blob/master/assets/js/stemmer.js": {
+    "address": "https://github.com/markusos/markusos.github.io/blob/master/assets/js/stemmer.js",
+    "title": "markusos.github.io/assets/js/stemmer.js at master · markusos/markusos.github.io · GitHub"
+  },
+  "https://github.com/markusos/mongo-search-demo": {
+    "address": "https://github.com/markusos/mongo-search-demo",
+    "title": "GitHub - markusos/mongo-search-demo: A demonstration of MongoDB 8.2 Community Edition's new search and vector search capabilities · GitHub"
+  },
+  "https://github.com/markusos/scrape/": {
+    "address": "https://github.com/markusos/scrape/",
+    "title": "GitHub - markusos/scrape: A minimal web scraper using Guzzle and PHP's DOM parser · GitHub"
+  },
+  "https://github.com/markusos/simple-search": {
+    "address": "https://github.com/markusos/simple-search",
+    "title": "GitHub - markusos/simple-search: A Simple Search Engine in PHP · GitHub"
+  },
+  "https://github.com/markusos/site-mapper": {
+    "address": "https://github.com/markusos/site-mapper",
+    "title": "GitHub - markusos/site-mapper: A minimal web crawler to generate visual site maps · GitHub"
+  },
+  "https://github.com/markusos/tomcat-snowflake-sample/": {
+    "address": "https://github.com/markusos/tomcat-snowflake-sample/",
+    "title": "GitHub - markusos/tomcat-snowflake-sample: Test Snowflake connection with key-pair authentication · GitHub"
+  },
+  "https://github.com/thephpleague/oauth2-client": {
+    "address": "https://github.com/thephpleague/oauth2-client",
+    "title": "GitHub - thephpleague/oauth2-client: Easy integration with OAuth 2.0 service providers. · GitHub"
+  },
+  "https://graphviz.org/download/": {
+    "address": "https://graphviz.org/download/",
+    "title": "Download | Graphviz"
+  },
+  "https://hub.docker.com": {
+    "address": "https://hub.docker.com/",
+    "title": "Docker Hub Container Image Library | App Containerization"
+  },
+  "https://integrate.37signals.com/": {
+    "address": "https://launchpad.37signals.com/signin",
+    "title": "Basecamp Log In"
+  },
+  "https://jekyllrb.com/docs/liquid/filters/": {
+    "address": "https://jekyllrb.com/docs/liquid/filters/",
+    "title": "Liquid Filters | Jekyll • Simple, blog-aware, static sites"
+  },
+  "https://jules.google": {
+    "address": "https://jules.google/",
+    "title": "Jules - An Autonomous Coding Agent"
+  },
+  "https://klasresearch.com/best-in-klas-ranking/digital-rounding/2019/340": {
+    "address": "https://klasresearch.com/best-in-klas-ranking/digital-rounding/2019/340",
+    "title": "2019 Category Leader Digital Rounding"
+  },
+  "https://laravel.com/": {
+    "address": "https://laravel.com/",
+    "title": "Laravel: Build and scale ambitious applications"
+  },
+  "https://laravel.com/php/docs/4.2/queues#basic-usage": {
+    "address": "https://laravel.com/php/docs/4.2/queues#basic-usage",
+    "title": "Queues | Laravel PHP 4.2"
+  },
+  "https://lmstudio.ai/": {
+    "address": "https://lmstudio.ai/",
+    "title": "LM Studio Bionic - Agent for Work and Code"
+  },
+  "https://lmstudio.ai/blog/lmstudio-v0.3.17": {
+    "address": "https://lmstudio.ai/blog/lmstudio-v0.3.17",
+    "title": "MCP in LM Studio | LM Studio Blog | LM Studio"
+  },
+  "https://modelcontextprotocol.io": {
+    "address": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+    "title": "What is the Model Context Protocol (MCP)? - Model Context Protocol"
+  },
+  "https://pentaho.com/products/pentaho-business-analytics/": {
+    "address": "https://www.pentaho.com/products/pentaho-data-integration",
+    "title": "Pentaho Data Integration & Analytics | ETL Software — Pentaho"
+  },
+  "https://pptr.dev/": {
+    "address": "https://pptr.dev/",
+    "title": "Puppeteer"
+  },
+  "https://snowballstem.org/algorithms/english/stemmer.html": {
+    "address": "https://snowballstem.org/algorithms/english/stemmer.html",
+    "title": "The English (Porter2) stemming algorithm - Snowball"
+  },
+  "https://softwareengineering.stackexchange.com/questions/231410/why-database-as-queue-so-bad": {
+    "address": "https://softwareengineering.stackexchange.com/questions/231410/why-database-as-queue-so-bad"
+  },
+  "https://theparishrestaurant.com/": {
+    "address": "https://theparishrestaurant.com/",
+    "title": "The Parish Restaurant - The Parish - New Paltz NY"
+  },
+  "https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-130859": {
+    "address": "https://kth.diva-portal.org/smash/record.jsf?pid=diva2:654304"
+  },
+  "https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-355112": {
+    "address": "https://kth.diva-portal.org/smash/record.jsf?pid=diva2:1907505"
+  },
+  "https://wallkillvalleylt.org/nyquist-harcourt-wildlife-sanctuary/": {
+    "address": "https://wallkillvalleylt.org/nyquist-harcourt-wildlife-sanctuary/",
+    "title": "Nyquist-Harcourt Wildlife Sanctuary - Wallkill Valley Land Trust"
+  },
+  "https://webkit.org/blog/18541/introducing-adaptive-dark-mode/": {
+    "address": "https://webkit.org/blog/18541/introducing-adaptive-dark-mode/",
+    "title": "Introducing Adaptive Dark Mode | WebKit"
+  },
+  "https://world.phparch.com/": {
+    "address": "https://world.phparch.com/",
+    "title": "php[world] - Professional PHP Developer Conference - Oct 22-25, 2019"
+  },
+  "https://www.alltrails.com/trail/us/new-york/katterskill-falls-from-laurel-house-road": {
+    "address": "https://www.alltrails.com/trail/us/new-york/katterskill-falls-from-laurel-house-road"
+  },
+  "https://www.businessinsider.com/what-is-kukukube-2015-4": {
+    "address": "https://www.businessinsider.com/what-is-kukukube-2015-4",
+    "title": "What Is KukuKube - Business Insider"
+  },
+  "https://www.cipherhealth.com/products/ai-infrastructure": {
+    "address": "https://www.cipherhealth.com/products/ai-infrastructure",
+    "title": "AI Infrastructure for Health Systems | CipherHealth"
+  },
+  "https://www.docker.com/": {
+    "address": "https://www.docker.com/",
+    "title": "Docker | Secure Sandboxes for AI Agents"
+  },
+  "https://www.kickstarter.com/projects/kublet/kublet": {
+    "address": "https://www.kickstarter.com/projects/kublet/kublet"
+  },
+  "https://www.kuku-kube.com/": {
+    "address": "https://www.kuku-kube.com/",
+    "title": "Kuku Kube Game |Kuku-Kube|"
+  },
+  "https://www.leperchehudson.com/": {
+    "address": "https://www.leperchehudson.com/",
+    "title": "Le Perche Bakery & Bar"
+  },
+  "https://www.lildebsoasis.com/": {
+    "address": "https://www.lildebsoasis.com/",
+    "title": "Lil' Deb's Oasis | tropical comfort food | 747 Columbia Street, Hudson, NY, USA",
+    "closed": "final service"
+  },
+  "https://www.linkedin.com/in/markusos": {
+    "address": "https://www.linkedin.com/in/markusos",
+    "title": "Markus Östberg - CipherHealth | LinkedIn"
+  },
+  "https://www.littleloafbakeshop.com/": {
+    "address": "https://www.littleloafbakeshop.com/",
+    "title": "Vegan Bakery in New Paltz - Little Loaf Bakeshop"
+  },
+  "https://www.marriott.com/en-us/hotels/albec-postcard-cabins-eastern-catskills-outdoor-collection-bonvoy/overview/": {
+    "address": "https://www.marriott.com/en-us/hotels/albec-postcard-cabins-eastern-catskills-outdoor-collection-bonvoy/overview/"
+  },
+  "https://www.mongodb.com/company/blog/events/local-nyc-2025-defining-ideal-database-for-ai-era": {
+    "address": "https://www.mongodb.com/company/blog/events/local-nyc-2025-defining-ideal-database-for-ai-era",
+    "title": "MongoDB.local NYC 2025: Defining The Ideal Database For The AI Era | MongoDB"
+  },
+  "https://www.mongodb.com/company/blog/product-release-announcements/powering-long-term-memory-for-agents-langgraph": {
+    "address": "https://www.mongodb.com/company/blog/product-release-announcements/powering-long-term-memory-for-agents-langgraph",
+    "title": "Powering Long-Term Memory For Agents With LangGraph And MongoDB | MongoDB"
+  },
+  "https://www.mongodb.com/company/blog/product-release-announcements/supercharge-self-managed-apps-search-vector-search-capabilities": {
+    "address": "https://www.mongodb.com/company/blog/product-release-announcements/supercharge-self-managed-apps-search-vector-search-capabilities",
+    "title": "Supercharge Self-Managed Apps With Search And Vector Search Capabilities | MongoDB"
+  },
+  "https://www.mongodb.com/docs/vector-search/tutorials/quick-start/": {
+    "address": "https://www.mongodb.com/docs/vector-search/tutorials/quick-start/",
+    "title": "MongoDB Vector Search Quick Start Tutorial - MongoDB Vector Search - MongoDB Docs"
+  },
+  "https://www.newpaltzway.com/": {
+    "address": "https://www.newpaltzway.com/"
+  },
+  "https://www.newpaltzway.com/new-paltz-hotel-spa": {
+    "address": "https://www.newpaltzway.com/new-paltz-hotel-spa"
+  },
+  "https://www.php.net/manual/en/book.curl.php": {
+    "address": "https://www.php.net/manual/en/book.curl.php",
+    "title": "PHP: cURL - Manual"
+  },
+  "https://www.php.net/manual/en/book.dom.php": {
+    "address": "https://www.php.net/manual/en/book.dom.php",
+    "title": "PHP: DOM - Manual"
+  },
+  "https://www.piaule.com/": {
+    "address": "https://www.piaule.com/",
+    "title": "Piaule Catskill"
+  },
+  "https://www.piaule.com/restaurant": {
+    "address": "https://www.piaule.com/restaurant/",
+    "title": "Piaule Catskill"
+  },
+  "https://www.piaule.com/spa": {
+    "address": "https://www.piaule.com/spa/",
+    "title": "Piaule Catskill"
+  },
+  "https://www.reddit.com/r/InternetIsBeautiful/comments/31xz0w/test_your_color_perception/": {
+    "address": "https://www.reddit.com/r/InternetIsBeautiful/comments/31xz0w/test_your_color_perception/",
+    "title": "Reddit"
+  },
+  "https://www.rockandsnow.com/": {
+    "address": "https://www.rockandsnow.com/store/",
+    "title": "Home - Rock and Snow"
+  },
+  "https://www.snowflake.com/en/blog/blocking-single-factor-password-authentification/": {
+    "address": "https://www.snowflake.com/en/blog/blocking-single-factor-password-authentification/"
+  },
+  "https://www.snowflake.com/en/blog/engineering/cortex-agents-unified-data-intelligence/": {
+    "address": "https://www.snowflake.com/en/blog/engineering/cortex-agents-unified-data-intelligence/"
+  },
+  "https://www.snowflake.com/en/news/press-releases/snowflake-acquires-crunchy-data-to-bring-enterprise-ready-postgres-offering-to-the-ai-data-cloud/": {
+    "address": "https://www.snowflake.com/en/news/press-releases/snowflake-acquires-crunchy-data-to-bring-enterprise-ready-postgres-offering-to-the-ai-data-cloud/"
+  },
+  "https://www.snowflake.com/en/world-tour/nyc/": {
+    "address": "https://www.snowflake.com/en/world-tour/nyc/"
+  },
+  "https://www.theridgeteaandspice.com/": {
+    "address": "https://www.theridgeteaandspice.com/",
+    "title": "THE RIDGE TEA + SPICE SHOP"
+  },
+  "https://www.travis-ci.com/": {
+    "address": "https://www.travis-ci.com/",
+    "title": "Simple, Flexible, Trustworthy CI/CD Tools - Travis CI"
+  },
+  "https://www.trustly.com/": {
+    "address": "https://www.trustly.com/",
+    "title": "Trustly | Pay by Bank, Built to Convert"
+  },
+  "https://www.virtualbox.org/": {
+    "address": "https://www.virtualbox.org/",
+    "title": "Oracle VirtualBox"
+  }
+}

@@ -24,6 +24,24 @@ They use three scanners: axe, IBM Equal Access and HTML CodeSniffer. To run only
 
     _tests/run --project=pages
 
+Links to other sites
+--------------------
+
+Run `_tests/links` from time to time to find broken links to other sites. `_tests/run` does not include this check.
+
+    _tests/links
+    _tests/links -g "github.com"
+
+Some sites block automated tests. If such a link opens in your browser, add the start of its address to `_tests/links.yml`.
+The check then skips the link, but it still fails if the page does not exist.
+
+`_tests/links.json` keeps the final address and the title of each linked page, and phrases such as "permanently closed".
+The check lists each page that changed, but it does not fail. Look at the page, then save the new values:
+
+    _tests/links --update
+
+Do this also after you add a link.
+
 Menu
 ----
 
