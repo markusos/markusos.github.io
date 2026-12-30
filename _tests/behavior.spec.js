@@ -264,6 +264,20 @@ test.describe('photo viewer', () => {
     await expect.poll(() => position(page)).toBe(4);
   });
 
+  test('moves on from the photo that a swipe shows', async ({ page }) => {
+    await page.goto(photoPage.url);
+    await page.locator('.photo-grid a').first().click();
+    // Scroll without the buttons and the keys, like a swipe. The viewer needs 10 frames to find the end of the scroll.
+    await page.locator('.photo-slides').evaluate(async (slides) => {
+      const scrolled = new Promise((resolve) => { slides.addEventListener('scroll', resolve, { once: true }); });
+      slides.scrollTo({ left: 2 * slides.clientWidth, behavior: 'instant' });
+      await scrolled;
+      for (let i = 0; i < 20; i += 1) await new Promise(requestAnimationFrame);
+    });
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => position(page)).toBe(3);
+  });
+
   test('opens each image of a post, with and without a link in the text', async ({ page }) => {
     await page.goto('/projects/2025/05/24/five-days-with-jules.html');
     const images = page.locator('.post-content a > img');
@@ -377,11 +391,18 @@ test.describe('photo viewer', () => {
       const slide = page.locator('.photo-viewer figure').nth(url === photoPage.url ? 0 : 1);
       await expect.poll(async () => (await slide.locator('img').boundingBox()).height).toBeGreaterThanOrEqual(136);
       expect((await slide.locator('img').boundingBox()).y).toBeGreaterThanOrEqual(0);
-      await slide.evaluate((figure) => figure.scrollTo({ top: figure.scrollHeight, behavior: 'instant' }));
-      const caption = await slide.locator('figcaption').boundingBox();
       const link = page.locator('.photo-full-size');
       const end = await link.count() ? (await link.boundingBox()).y : 256;
-      expect(caption.y + caption.height).toBeLessThanOrEqual(end);
+      const captionEnd = async () => {
+        const { y, height } = await slide.locator('figcaption').boundingBox();
+        return y + height;
+      };
+      // The keyboard scrolls the slide to its end and back to its start.
+      expect(await captionEnd()).toBeGreaterThan(end);
+      for (let i = 0; i < 20; i += 1) await page.keyboard.press('ArrowDown');
+      await expect.poll(captionEnd).toBeLessThanOrEqual(end);
+      for (let i = 0; i < 20; i += 1) await page.keyboard.press('ArrowUp');
+      await expect.poll(() => slide.evaluate((figure) => figure.scrollTop)).toBe(0);
     }
   });
 
@@ -457,7 +478,50 @@ test.describe('photo viewer', () => {
       }
       const fades = [['0 to 1', duration], ['1 to 0', duration]];
       expect(await page.evaluate(() => window.fades)).toEqual([...fades, ...fades]);
+      // The blur of the page has the same duration.
+      await expect(page.locator('.wrapper')).toHaveCSS('transition-duration', `${duration / 1000}s`);
     }
+  });
+
+  test('fades out from its current opacity', async ({ page }) => {
+    await page.goto(photoPage.url);
+    await page.locator('.photo-grid a').first().click();
+    const [before, start] = await page.locator('#photo-viewer').evaluate((viewer) => {
+      // Stop in the middle of the fade-in, and close the viewer there.
+      const [fadeIn] = viewer.getAnimations();
+      fadeIn.pause();
+      fadeIn.currentTime = 50;
+      const { opacity } = getComputedStyle(viewer);
+      viewer.querySelector('.photo-close').click();
+      return [opacity, viewer.getAnimations().at(-1).effect.getKeyframes()[0].opacity].map(Number);
+    });
+    expect(before).toBeGreaterThan(0);
+    expect(before).toBeLessThan(1);
+    expect(start).toBeCloseTo(before, 3);
+    await expect(page.locator('#photo-viewer')).toBeHidden();
+  });
+
+  test('stays open if the reader opens it again during the fade-out', async ({ page }) => {
+    await page.goto(photoPage.url);
+    await page.locator('.photo-grid a').first().click();
+    const viewer = page.locator('#photo-viewer');
+    await expect(viewer).toHaveCSS('opacity', '1');
+    const open = await viewer.evaluate(async (dialog) => {
+      const closed = new Promise((resolve) => { dialog.addEventListener('close', resolve, { once: true }); });
+      dialog.querySelector('.photo-close').click();
+      // In Chromium, a second Escape closes the dialog like this.
+      dialog.close();
+      await closed;
+      document.querySelector('.photo-grid a').click();
+      // Wait until the first fade-out would end.
+      await new Promise((resolve) => { setTimeout(resolve, 300); });
+      return dialog.open;
+    });
+    expect(open).toBe(true);
+    await expect(viewer).toHaveCSS('opacity', '1');
+    await expect(page.locator('.wrapper')).toHaveCSS('filter', 'blur(12px)');
+    await page.keyboard.press('Escape');
+    await expect(viewer).toBeHidden();
   });
 
   test('shows a diagram in dark colors in the dark theme', async ({ page }) => {

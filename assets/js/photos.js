@@ -39,9 +39,18 @@
   let scrollEnd;
 
   function show(index, behavior) {
-    clearTimeout(scrollEnd);
+    cancelAnimationFrame(scrollEnd);
     target = index;
     slides.scrollTo({ left: index * slides.clientWidth, behavior });
+  }
+
+  // The scroll is at its end after some frames without a scroll event. Count frames, not milliseconds,
+  // because a busy browser can pause in the middle of a scroll.
+  function waitForScrollEnd(frames) {
+    scrollEnd = requestAnimationFrame(() => {
+      if (frames > 1) waitForScrollEnd(frames - 1);
+      else target = currentIndex();
+    });
   }
 
   function step(change) {
@@ -117,13 +126,15 @@
     return viewer.animate({ opacity }, { duration, easing: 'ease-out', fill: 'forwards' });
   }
 
-  let closing = false;
+  // The animation that closes the viewer when it ends.
+  let fadeOut = null;
 
   function closeViewer() {
-    if (closing) return;
-    closing = true;
+    if (fadeOut) return;
     document.documentElement.classList.remove('viewer-open');
-    fade([1, 0]).onfinish = () => viewer.close();
+    // The reader can close the viewer before it is fully visible, so start from its current opacity.
+    fadeOut = fade([getComputedStyle(viewer).opacity, 0]);
+    fadeOut.onfinish = () => viewer.close();
   }
 
   document.addEventListener('click', (event) => {
@@ -149,8 +160,8 @@
   slides.addEventListener('scroll', () => {
     updateControls();
     // A swipe also changes the photo, so read the position when the scroll stops.
-    clearTimeout(scrollEnd);
-    scrollEnd = setTimeout(() => { target = currentIndex(); }, 150);
+    cancelAnimationFrame(scrollEnd);
+    waitForScrollEnd(10);
   });
   previous.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
@@ -161,7 +172,10 @@
     closeViewer();
   });
   viewer.addEventListener('close', () => {
-    closing = false;
+    // A second Escape closes the viewer during the fade in Chromium. The old fade must not close the viewer
+    // after the reader opens it again.
+    fadeOut?.cancel();
+    fadeOut = null;
     document.documentElement.classList.remove('menu-open', 'viewer-open');
     // A video must not play in the closed viewer.
     slides.replaceChildren();
@@ -180,10 +194,13 @@
 
   // Listen on the document, because the focus leaves the viewer when a button with the focus becomes disabled.
   document.addEventListener('keydown', (event) => {
-    if (!viewer.open || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+    if (!viewer.open || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
     // Keep browser shortcuts, for example Alt and the left arrow to go back.
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    step(event.key === 'ArrowLeft' ? -1 : 1);
+    if (event.key === 'ArrowLeft') step(-1);
+    else if (event.key === 'ArrowRight') step(1);
+    // On a low screen, a slide with a long description is higher than the screen.
+    else slides.children[currentIndex()].scrollBy(0, event.key === 'ArrowUp' ? -40 : 40);
   });
 })();
