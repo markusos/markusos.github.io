@@ -42,10 +42,10 @@ Each app is a self-contained PlatformIO project that compiles to a firmware imag
 <div class="app-grid" markdown="0">
   <div class="app-grid-item"><img src="/assets/kublet-apps/stock.gif" alt="The price of the VOO fund, up 1.09%, above a green chart of the day" width="240" height="240" loading="lazy"><p>Stock Ticker</p></div>
   <div class="app-grid-item"><img src="/assets/kublet-apps/weather.gif" alt="34°F and mostly clear in New York, above a forecast for three days" width="240" height="240" loading="lazy"><p>Weather</p></div>
-  <div class="app-grid-item"><img src="/assets/kublet-apps/hn.gif" alt="The title of a Hacker News story, with its points and number of comments" width="240" height="240" loading="lazy"><p>Hacker News</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/hn.gif" alt="Two Hacker News stories, one after the other, each with its title, points and number of comments" width="240" height="240" loading="lazy"><p>Hacker News</p></div>
   <div class="app-grid-item"><img src="/assets/kublet-apps/clock.gif" alt="A black clock face with white hands and a red second hand" width="240" height="240" loading="lazy"><p>Clock</p></div>
   <div class="app-grid-item"><img src="/assets/kublet-apps/music.gif" alt="Bohemian Rhapsody by Queen below a purple cover, with a progress bar" width="240" height="240" loading="lazy"><p>Music</p></div>
-  <div class="app-grid-item"><img src="/assets/kublet-apps/notice.gif" alt="Messages from iMessage, Slack, Discord and Mail appear one after the other" width="240" height="240" loading="lazy"><p>Notifications</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/notice.gif" alt="Notifications from nine apps, such as iMessage, Slack and Calendar, appear one after the other" width="240" height="240" loading="lazy"><p>Notifications</p></div>
   <div class="app-grid-item"><img src="/assets/kublet-apps/aquarium.gif" alt="Pixel art of fish, a seahorse, a jellyfish and a crab between green sea plants" width="240" height="240" loading="lazy"><p>Aquarium</p></div>
   <div class="app-grid-item"><img src="/assets/kublet-apps/matrix.gif" alt="Columns of green characters fall down a black screen" width="240" height="240" loading="lazy"><p>Matrix</p></div>
   <div class="app-grid-item"><img src="/assets/kublet-apps/dvd.gif" alt="A DVD Video logo moves across a black screen and changes color" width="240" height="240" loading="lazy"><p>DVD Screensaver</p></div>
