@@ -154,7 +154,8 @@
     addSlides();
     viewer.showModal();
     fade([0, 1]);
-    // The browser selects the slides, and their focus ring is a line around the whole screen.
+    // The viewer has "autofocus", because the focus ring of the slides is a line around the whole screen.
+    // Chromium ignores "autofocus" on a dialog and selects the slides, so move the focus here too.
     viewer.focus();
     document.documentElement.classList.add('menu-open', 'viewer-open');
     show(index, 'instant');

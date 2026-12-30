@@ -624,6 +624,26 @@ test('header buttons are large enough for touch', async ({ page }) => {
   expect(Math.min(...sizes)).toBeGreaterThanOrEqual(44);
 });
 
+test('the menu and the photo viewer get the focus at once when they open', async ({ page, browserName }) => {
+  await page.goto('/projects/2025/05/24/five-days-with-jules.html');
+  for (const [name, opener] of [['side-menu', '#menu-toggle'], ['photo-viewer', '.post-content a:has(> img)']]) {
+    const dialog = page.locator(`#${name}`);
+    // The HTML standard does not allow "tabindex" on a dialog.
+    await expect(dialog).not.toHaveAttribute('tabindex');
+    await page.locator(opener).first().focus();
+    await dialog.evaluate((element) => {
+      window.focused = [];
+      element.addEventListener('focusin', (event) => window.focused.push(event.target.id));
+    });
+    await page.keyboard.press('Enter');
+    await expect(dialog).toBeFocused();
+    // This Chromium version ignores "autofocus" on a dialog, so the script moves the focus a second time.
+    if (browserName !== 'chromium') expect(await page.evaluate(() => window.focused)).toEqual([name]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  }
+});
+
 test('without JavaScript, the menu button leads to the footer links', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await context.newPage();
