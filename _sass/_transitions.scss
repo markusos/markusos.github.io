@@ -1,0 +1,45 @@
+/**
+ * Page transitions: the old page fades into the new page.
+ * A browser without support opens the page as usual.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  // These two parts stay still, because they look the same on each page.
+  // Below an open menu they must fade with the page, or they show on top of the menu.
+  // When the theme changes, they get new colors, so they must fade too. See assets/js/theme.js.
+  html:not(.menu-open):not(.theme-fade) {
+    body::before { view-transition-name: top-line; }
+    .site-header { view-transition-name: site-header; }
+  }
+
+  @keyframes page-in {
+    from { opacity: 0; }
+  }
+
+  ::view-transition {
+    background-color: var(--background-color);
+    pointer-events: none;
+  }
+
+  // The two snapshots in a group use its duration.
+  ::view-transition-group(*) {
+    animation-name: none;
+    animation-duration: 0.15s;
+  }
+
+  ::view-transition-new(*) {
+    animation-name: page-in;
+    animation-timing-function: ease-out;
+  }
+
+  // The old header stays visible below the new one, so the header does not become pale halfway.
+  // Do not remove the fade of the new one: Safari shows no new snapshot without an animation.
+  ::view-transition-old(site-header),
+  ::view-transition-old(top-line) {
+    animation: none;
+  }
+}

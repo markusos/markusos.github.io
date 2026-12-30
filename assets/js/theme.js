@@ -42,12 +42,32 @@
 
   applyTheme();
 
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fade = null;
+
+  // Fade the page to the new theme. A browser without support changes it at once.
+  // A scrolled page also changes at once, because Safari can show the fade at the wrong position.
+  function fadeTheme() {
+    if (!document.startViewTransition || reducedMotion.matches || window.scrollY >= 1) {
+      applyTheme();
+      return;
+    }
+    // With this class, the header fades with the page.
+    root.classList.add('theme-fade');
+    var current = fade = document.startViewTransition(applyTheme);
+    // A quick second click skips the first fade, and the browser reports that here.
+    current.ready.catch(function () {});
+    current.finished.then(function () {
+      if (fade === current) root.classList.remove('theme-fade');
+    });
+  }
+
   // Listen on the document, so the switch does not wait for other scripts.
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('#theme-toggle')) return;
     choice = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
     saveChoice(choice);
-    applyTheme();
+    fadeTheme();
   });
 
   // Set the button label when the button exists.
@@ -67,6 +87,8 @@
   });
 
   // Back and Forward can restore an old copy of the page with the old theme.
+  // pagereveal comes before the first frame. pageshow is for browsers without pagereveal.
+  window.addEventListener('pagereveal', reloadChoice);
   window.addEventListener('pageshow', function (e) {
     if (e.persisted) reloadChoice();
   });

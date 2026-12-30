@@ -16,7 +16,12 @@ Adding search to a blog hosted on GitHub Pages can present some unique challenge
 
 ![A robot walks with a small card catalog on its back, and one glowing card comes out of a drawer](/assets/robot-client-search.png){: .center-image width="1400" height="953" }
 
-**Update, December 2026:** The search now supports stemming, and the code has changed since I wrote this post. Read more in [Adding Stemming to GitHub Pages Search]({% post_url 2026-12-29-adding-stemming-to-github-pages-search %}).
+<div class="callout">
+    <strong>Update: Dec 29, 2026</strong>
+    <p>
+        The search now supports stemming, and the code has changed since I wrote this post. Read more in <a href="{% post_url 2026-12-29-adding-stemming-to-github-pages-search %}">Adding Stemming to GitHub Pages Search</a>.
+    </p>
+</div>
 
 ## Why Client-Side Search?
 
