@@ -16,7 +16,7 @@ Feeling the relentless pace of city life? That craving for fresh air, quiet wood
 
 Leaving the familiar chaos of New York City behind, we pointed our car north towards the Catskills. The roughly 2.5-hour drive to Catskill felt like shedding layers of city stress with every mile. Its proximity makes it an incredibly accessible retreat for a quick nature fix. Before fully settling into our woodland haven, a quick 7-minute zip to the nearby Hannaford had our groceries sorted for the weekend.
 
-[![Postcard Cabins]({{site.url}}/assets/cabin.jpeg){: .center-image .photo width="1200" height="1200" }]({{site.url}}/assets/cabin.jpeg)
+[![A small wooden cabin from the inside, with a bed below a large window that looks out on the forest]({{site.url}}/assets/cabin.jpeg){: .center-image .photo width="1200" height="1200" }]({{site.url}}/assets/cabin.jpeg)
 
 With supplies gathered, our first evening unfolded exactly as hoped: simple, peaceful, and outdoors. We fired up the grill over the cabin's fire pit, the scent of woodsmoke replacing traffic fumes, enjoying dinner under the vast, darkening sky. It was an instant decompression.
 
@@ -27,7 +27,7 @@ Day two was all about embracing the stillness we came for. We let the morning un
 Later, adventure beckoned. A scenic 28-minute drive brought us to the legendary [Kaaterskill Falls](https://www.alltrails.com/trail/us/new-york/katterskill-falls-from-laurel-house-road). Setting off from Laurel House Road, we tackled the 1.7-mile out-and-back trail. It's generally considered moderately challenging; while well-maintained steps have been added recently, expect some steep and rocky sections (good footwear is recommended!). The payoff? Absolutely breathtaking views of the 260-foot Kaaterskill Falls, New York's highest cascading waterfall. The sheer scale and the roar of the water were invigorating.
 
 
-[![Kaaterskill Falls]({{site.url}}/assets/kaaterskill_falls.jpeg){: .center-image .photo width="1200" height="1200" loading="lazy" }]({{site.url}}/assets/kaaterskill_falls.jpeg)
+[![Kaaterskill Falls drops in two steps over layers of red and gray rock, with large boulders in front]({{site.url}}/assets/kaaterskill_falls.jpeg){: .center-image .photo width="1200" height="1200" loading="lazy" }]({{site.url}}/assets/kaaterskill_falls.jpeg)
 
 
 For dinner, we ventured to [Casa Susanna](https://camptowncatskills.com/casa-susanna) in nearby Leeds (part of Camptown lodging), drawn by its reputation for modern Mexican cuisine inspired by family history and the incredible bounty of the Hudson Valley. Their commitment to local farmers, ranchers, and fishermen felt perfectly aligned with the region's natural spirit, and the meal was fantastic. Back at the cabin, the day wound down with a quintessential campfire activity: melting marshmallows for gooey, delicious s'mores by the fire pit.

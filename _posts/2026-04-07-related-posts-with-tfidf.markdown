@@ -177,7 +177,7 @@ The script fetches the search index, computes IDF across all posts, builds TF-ID
 
 The full file including the DOM rendering code that builds each card is on [GitHub](https://github.com/markusos/markusos.github.io/blob/master/assets/js/related-posts.js). The rendering just creates list items with the same structure as the search results page so they share the same card styling.
 
-[![Related Pages]({{site.url}}/assets/related-pages.png){: .center-image width="1800" height="1229" loading="lazy" }]({{site.url}}/assets/related-pages.png)
+[![The end of a post on this blog, with a list of three related posts that are also about search]({{site.url}}/assets/related-pages.png){: .center-image width="1800" height="1229" loading="lazy" }]({{site.url}}/assets/related-pages.png)
 
 The script is loaded with `defer` in the site `<head>` so it does not block page rendering.
 

@@ -58,4 +58,4 @@ $ sfdp -Tsvg map.dot -o sitemap.svg
 
 This creates an SVG image of the site map. It could look something like this:
 
-[![Site map]({{site.url}}/assets/sitemap.png){: .center-image width="2000" height="1651" loading="lazy" }]({{site.url}}/assets/sitemap.png)
+[![A site map of this blog, with the front page and the About page in the center, the posts around them, and arrows for the links between the pages]({{site.url}}/assets/sitemap.png){: .center-image width="2000" height="1651" loading="lazy" }]({{site.url}}/assets/sitemap.png)

@@ -12,4 +12,4 @@ tags:
 
 My second week at Engage I was invited to join the rest of Engage's developers at the [PHP[World]](https://world.phparch.com/) conference here in DC. The conference was great, with many interesting and inspiring talks. One of my most memorable experiences from the conference was the dinner with the creator of the Laravel framework, Taylor Otwell, and the Capital Laravel Meetup group.
 
-![A discussion panel on the stage at PHP World]({{site.url}}/assets/phpworld.jpg){: .center-image width="500" height="400" }
+![A person stands beside seven seated panelists on the stage at PHP World, in front of a screen with the title The Greatest Panel on Earth]({{site.url}}/assets/phpworld.jpg){: .center-image width="500" height="400" }

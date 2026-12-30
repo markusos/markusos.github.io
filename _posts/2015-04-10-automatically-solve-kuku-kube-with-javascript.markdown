@@ -17,11 +17,11 @@ Yesterday during my lunch break one of my co-workers introduced me, and the othe
 
 It starts off easy, with just a few squares and a significant difference between the colors. But as you play it quickly gets harder. The number of squares increases and the difference in color decreases. After just a few successful clicks there is only a small difference in hue between one square and all the other squares in the grid.
 
-![Kuku-Kube Easy]({{site.url}}/assets/KukuKubeEasy.png){: .center-image width="1202" height="1162" loading="lazy" }
+![A Kuku-Kube grid of 25 gray squares, where one square is clearly lighter]({{site.url}}/assets/KukuKubeEasy.png){: .center-image width="1202" height="1162" loading="lazy" }
 
 After giving it a few tries I came up with the idea of writing a script that automatically plays the game. The plan was to see what kind of score a perfect player would get compared to the scores we got when we played ourselves.
 
-![Kuku-Kube Hard]({{site.url}}/assets/KukuKubeHard.png){: .center-image width="1152" height="1118" loading="lazy" }
+![A Kuku-Kube grid of 64 blue squares, where one square is only slightly lighter]({{site.url}}/assets/KukuKubeHard.png){: .center-image width="1152" height="1118" loading="lazy" }
 
 I wanted the script to play the perfect game, so just clicking on every square was out of the question. That is too easy and can be done with just a few lines of JavaScript.
 
@@ -120,4 +120,4 @@ So there we have it; a somewhat worthless piece of code that automatically plays
 
 And one last thing. Try beating it yourself, if you can:
 
-![Kuku-Kube HighScore]({{site.url}}/assets/KukuKubeHighScore.png){: .center-image width="1040" height="558" loading="lazy" }
+![The end screen of Kuku-Kube with a new high score of 3518]({{site.url}}/assets/KukuKubeHighScore.png){: .center-image width="1040" height="558" loading="lazy" }

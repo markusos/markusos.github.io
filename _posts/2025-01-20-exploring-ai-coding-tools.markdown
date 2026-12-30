@@ -27,7 +27,7 @@ The first phase of my experiment was to test whether these AI tools could help m
 
 This initial comparison made it clear that while both tools could help get started, GitHub Copilot was far better at generating a comprehensive, working solution on the first try. However, there was still room for improvement in terms of code quality, as I’ll explain below.
 
-[![LM Studio]({{site.url}}/assets/lm_studio.png){: .center-image width="1800" height="1339" loading="lazy" }]({{site.url}}/assets/lm_studio.png)
+[![A chat in LM Studio, where a Llama 3.2 model wrote Python code for a Knight's Tour solver]({{site.url}}/assets/lm_studio.png){: .center-image width="1800" height="1339" loading="lazy" }]({{site.url}}/assets/lm_studio.png)
 
 ## Code Optimization and Performance
 Once the basic solution was in place, I moved on to testing how well the tools could help improve the performance and structure of the code. Specifically, I wanted to see if they could suggest optimizations, such as using Warnsdorf's Rule, which is a heuristic for solving the Knight's Tour problem more efficiently by reducing the number of moves at each step.
@@ -36,7 +36,7 @@ Once the basic solution was in place, I moved on to testing how well the tools c
 
 **Llama (via LM Studio):** The Llama model also suggested using Warnsdorf's Rule, but it wasn’t able to provide working code for this implementation. The suggestions were useful in theory, but they didn’t translate well into a functioning solution. This gap highlights the limitations of running a smaller model, like Llama 3.2, especially for more complex tasks.
 
-[![VS Code]({{site.url}}/assets/vs_code.png){: .center-image width="1800" height="1342" loading="lazy" }]({{site.url}}/assets/vs_code.png)
+[![The Knight's Tour solver in VS Code, next to a GitHub Copilot chat with steps to replace the recursion with a loop]({{site.url}}/assets/vs_code.png){: .center-image width="1800" height="1342" loading="lazy" }]({{site.url}}/assets/vs_code.png)
 
 ## Takeaways: Code Quality and AI Limitations
 Although tools like GitHub Copilot can generate full working solutions, there are still several challenges when it comes to code quality. Here are some important takeaways from my testing:
