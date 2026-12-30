@@ -434,6 +434,32 @@ test.describe('photo viewer', () => {
     }
   });
 
+  test('fades in and out, but not with reduced motion', async ({ page }) => {
+    // Record the duration of each fade of the viewer.
+    await page.addInitScript(() => {
+      window.fades = [];
+      const animate = Element.prototype.animate;
+      Element.prototype.animate = function (frames, options) {
+        if (this.id === 'photo-viewer') window.fades.push([frames.opacity.join(' to '), options.duration]);
+        return animate.call(this, frames, options);
+      };
+    });
+    for (const [reducedMotion, duration] of [['no-preference', 150], ['reduce', 0]]) {
+      await page.emulateMedia({ reducedMotion });
+      await page.goto(photoPage.url);
+      const viewer = page.locator('#photo-viewer');
+      // The viewer must open again after it closes.
+      for (let i = 0; i < 2; i += 1) {
+        await page.locator('.photo-grid a').first().click();
+        await expect(viewer).toHaveCSS('opacity', '1');
+        await page.keyboard.press('Escape');
+        await expect(viewer).toBeHidden();
+      }
+      const fades = [['0 to 1', duration], ['1 to 0', duration]];
+      expect(await page.evaluate(() => window.fades)).toEqual([...fades, ...fades]);
+    }
+  });
+
   test('shows a diagram in dark colors in the dark theme', async ({ page }) => {
     for (const [colorScheme, filter] of [['light', 'none'], ['dark', 'invert(1) hue-rotate(180deg)']]) {
       await page.emulateMedia({ colorScheme });

@@ -111,6 +111,21 @@
     }));
   }
 
+  // The blur of the page has the same duration in _sass/_photos.scss.
+  function fade(opacity) {
+    const duration = reducedMotion.matches ? 0 : 150;
+    return viewer.animate({ opacity }, { duration, easing: 'ease-out', fill: 'forwards' });
+  }
+
+  let closing = false;
+
+  function closeViewer() {
+    if (closing) return;
+    closing = true;
+    document.documentElement.classList.remove('viewer-open');
+    fade([1, 0]).onfinish = () => viewer.close();
+  }
+
   document.addEventListener('click', (event) => {
     // Keep the normal ways to open a link in a new tab and to download it.
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -123,6 +138,7 @@
     links = found;
     addSlides();
     viewer.showModal();
+    fade([0, 1]);
     // The browser selects the slides, and their focus ring is a line around the whole screen.
     viewer.focus();
     document.documentElement.classList.add('menu-open', 'viewer-open');
@@ -138,8 +154,14 @@
   });
   previous.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
-  viewer.querySelector('.photo-close').addEventListener('click', () => viewer.close());
+  viewer.querySelector('.photo-close').addEventListener('click', closeViewer);
+  // Escape
+  viewer.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeViewer();
+  });
   viewer.addEventListener('close', () => {
+    closing = false;
     document.documentElement.classList.remove('menu-open', 'viewer-open');
     // A video must not play in the closed viewer.
     slides.replaceChildren();
@@ -153,7 +175,7 @@
   });
   slides.addEventListener('click', (event) => {
     // The reader can start or end a selection of the description beside it. That is not a click to close.
-    if (isBeside(event) && window.getSelection().isCollapsed) viewer.close();
+    if (isBeside(event) && window.getSelection().isCollapsed) closeViewer();
   });
 
   // Listen on the document, because the focus leaves the viewer when a button with the focus becomes disabled.

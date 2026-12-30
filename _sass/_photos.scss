@@ -47,6 +47,13 @@
   filter: blur(12px);
 }
 
+// The viewer fades in and out in the same time, in assets/js/photos.js.
+@media (prefers-reduced-motion: no-preference) {
+  body > .wrapper {
+    transition: filter 0.15s ease-out;
+  }
+}
+
 .photo-viewer {
   width: 100%;
   max-width: none;
