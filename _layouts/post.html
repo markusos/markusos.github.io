@@ -12,6 +12,8 @@ layout: default
     {% include dated-note.html post=page %}
   </header>
 
+  {% include post-contents.html html=content %}
+
   <article class="post-content">
     {% capture html %}{% include responsive-images.html html=content %}{% endcapture %}
     {% include animations.html html=html %}

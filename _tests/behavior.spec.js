@@ -146,6 +146,38 @@ test('the photo grid loads small copies on a phone, and the viewer loads a large
   await context.close();
 });
 
+test('the list of sections in a long post opens and moves to a section', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(posts.find(({ html }) => html.includes('class="post-contents"')).url);
+  const list = page.getByRole('navigation', { name: 'On this page' });
+  const link = list.getByRole('link').nth(1);
+  await expect(link).toBeHidden();
+  await list.locator('summary').click();
+  await expect(link).toBeVisible();
+  expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(32);
+  const section = page.locator(await link.getAttribute('href'));
+  await link.click();
+  await expect.poll(async () => Math.abs((await section.boundingBox()).y)).toBeLessThan(5);
+});
+
+test('on a wide screen, the list of sections is open in the margin and stays there', async ({ page }) => {
+  await page.setViewportSize({ width: 1240, height: 844 });
+  await page.goto(posts.find(({ html }) => html.includes('class="post-contents"')).url);
+  const link = page.getByRole('navigation', { name: 'On this page' }).getByRole('link').first();
+  await expect(link).toBeVisible();
+  const text = await page.locator('.post-content').boundingBox();
+  const { x, width } = await link.boundingBox();
+  expect(x).toBeGreaterThan(text.x + text.width);
+  expect(x + width).toBeLessThan(1240);
+
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await expect(link).toBeInViewport();
+
+  // The list closes when the window becomes narrow, for example after a rotation.
+  await page.setViewportSize({ width: 1000, height: 844 });
+  await expect(link).toBeHidden();
+});
+
 test.describe('photo viewer', () => {
   const position = (page) => page.locator('.photo-slides').evaluate((slides) => slides.scrollLeft / slides.clientWidth);
 

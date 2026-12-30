@@ -1,0 +1,34 @@
+{%- comment -%}
+  Links to the sections of a long post.
+  html: the content of the post.
+  Each "##" heading is a section. A short post, or a post with few sections, shows no list.
+  On a wide screen, the list is open in the margin. On other screens, it is a closed line above the text.
+{%- endcomment -%}
+{%- assign sections = include.html | split: '<h2 id="' -%}
+{%- assign section_count = sections.size | minus: 1 -%}
+{%- assign words = include.html | strip_html | number_of_words -%}
+{%- if section_count >= 4 and words >= 750 -%}
+<nav class="post-contents" aria-label="On this page">
+  <details>
+    <summary>On this page</summary>
+    <ul>
+      {%- for section in sections offset: 1 %}
+      {%- assign id = section | split: '"' | first %}
+      {%- assign heading = section | split: "</h2>" | first | prepend: '<h2 id="' | strip_html %}
+      <li><a href="#{{ id }}">{{ heading }}</a></li>
+      {%- endfor %}
+    </ul>
+  </details>
+</nav>
+<!-- This runs before the browser shows the text, so the list does not open late. -->
+<script>
+  (function () {
+    // The style of .post-contents uses the same width.
+    var wide = window.matchMedia('(min-width: 1240px)');
+    var details = document.querySelector('.post-contents details');
+    function update() { details.open = wide.matches; }
+    update();
+    wide.addEventListener('change', update);
+  })();
+</script>
+{%- endif -%}
