@@ -127,6 +127,25 @@ for (const { name, width, scale, copy } of [
   });
 }
 
+test('the photo grid loads small copies on a phone, and the viewer loads a large one', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+  const page = await context.newPage();
+  await page.goto(photoPage.url);
+  const width = (image) => image.evaluate((element) => Number(element.currentSrc.match(/-(\d+)\.webp$/)?.[1]));
+  for (const image of await page.locator('.photo-grid img[srcset]').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element) => element.complete && element.currentSrc !== '')).toBe(true);
+    const { width: shown } = await image.boundingBox();
+    const copy = await width(image);
+    expect(copy).toBeLessThanOrEqual(720);
+    expect(copy, 'The copy is not sharp').toBeGreaterThanOrEqual(shown * 1.9);
+  }
+  await page.locator('.photo-grid a:has(img[srcset])').first().click();
+  const large = page.locator('#photo-viewer img[srcset]').first();
+  await expect.poll(() => width(large)).toBeGreaterThanOrEqual(1080);
+  await context.close();
+});
+
 test.describe('photo viewer', () => {
   const position = (page) => page.locator('.photo-slides').evaluate((slides) => slides.scrollLeft / slides.clientWidth);
 
