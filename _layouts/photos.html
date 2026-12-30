@@ -40,14 +40,18 @@ layout: default
   {%- unless years contains year -%}{%- assign years = years | push: year -%}{%- endunless -%}
   {%- if shown_year == "" -%}{%- assign shown_year = year -%}{%- endif -%}
   {%- if year == shown_year -%}
+  {%- comment -%}
+    For a phone, the sizes of the wider photos are smaller than the real ones. The browser then selects a copy
+    with about two pixels for each point, not three. That is sharp enough here, and the viewer shows a large copy.
+  {%- endcomment -%}
   {%- assign columns = 3 -%}
   {%- assign sizes = "(max-width: 740px) 33vw, 225px" -%}
   {%- if count == 1 -%}
     {%- assign columns = 1 -%}
-    {%- assign sizes = "(max-width: 740px) calc(100vw - 30px), 680px" -%}
+    {%- assign sizes = "(max-width: 480px) 60vw, (max-width: 740px) calc(100vw - 30px), 680px" -%}
   {%- elsif count == 2 or count == 4 -%}
     {%- assign columns = 2 -%}
-    {%- assign sizes = "(max-width: 740px) 50vw, 340px" -%}
+    {%- assign sizes = "(max-width: 480px) 37vw, (max-width: 740px) 50vw, 340px" -%}
   {%- endif %}
   <section class="photo-entry">
     <h2>{{ entry.title }}</h2>
