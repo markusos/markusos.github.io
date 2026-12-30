@@ -30,15 +30,60 @@
     update();
     wide.addEventListener('change', update);
 
-    // The browser jumps to the section as usual, and the text fades in there.
+    // On a wide screen, the page scrolls to the section, and the mark moves through the list with it.
+    // On other screens, the list scrolls away, so the browser jumps and the text fades in there.
     // A view transition does not work here: Safari can show an empty page after a scroll.
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     details.addEventListener('click', function (e) {
       if (!e.target.closest('a') || reducedMotion.matches) return;
       // These clicks open a new tab or window.
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (wide.matches) {
+        // Only for this click, so that Back and a link with a section address still open at once.
+        document.documentElement.style.scrollBehavior = 'smooth';
+        // Some browsers start the scroll a moment after the click.
+        setTimeout(function () { document.documentElement.style.scrollBehavior = ''; }, 100);
+        return;
+      }
       document.querySelector('.post-content').animate({ opacity: [0, 1] }, { duration: 150, easing: 'ease-out' });
     });
+
+    // In the margin, mark the section that is at the top of the screen.
+    var links = Array.prototype.slice.call(details.querySelectorAll('a'));
+    var current = null;
+    var waiting = false;
+    function markSection() {
+      waiting = false;
+      var next = null;
+      if (wide.matches) {
+        links.forEach(function (link) {
+          var heading = document.getElementById(link.getAttribute('href').slice(1));
+          if (heading && heading.getBoundingClientRect().top < 100) next = link;
+        });
+        // On a high screen, the last section can be too short to reach the top.
+        var root = document.documentElement;
+        if (window.scrollY > 0 && window.scrollY + root.clientHeight >= root.scrollHeight - 2) next = links[links.length - 1];
+      }
+      if (next === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = next;
+      if (!current) return;
+      current.setAttribute('aria-current', 'location');
+      // A long list has its own scroll area on a low screen. Keep the marked link in view there.
+      var area = details.getBoundingClientRect();
+      var box = current.getBoundingClientRect();
+      if (box.top < area.top) details.scrollTop -= area.top - box.top;
+      if (box.bottom > area.bottom) details.scrollTop += box.bottom - area.bottom;
+    }
+    function markSoon() {
+      if (waiting) return;
+      waiting = true;
+      requestAnimationFrame(markSection);
+    }
+    window.addEventListener('scroll', markSoon, { passive: true });
+    window.addEventListener('resize', markSoon);
+    // The headings come after this script.
+    document.addEventListener('DOMContentLoaded', markSoon);
   })();
 </script>
 {%- endif -%}

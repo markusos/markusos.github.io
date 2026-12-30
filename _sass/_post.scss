@@ -109,7 +109,22 @@
     }
 
     a {
+      position: relative;
       padding: 5px 0;
+    }
+
+    // The section at the top of the screen. Bold text could move the lines below it.
+    [aria-current] {
+      color: var(--text-color);
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 5px;
+        bottom: 5px;
+        left: -14px;
+        border-left: 3px solid var(--blue-color-dark);
+      }
     }
   }
 
