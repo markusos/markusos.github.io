@@ -40,18 +40,18 @@ Getting the display configuration right was one of those things that would have 
 Each app is a self-contained PlatformIO project that compiles to a firmware image deployed over WiFi. Here are some of them (the full list is in the [repo](https://github.com/markusos/kublet-apps)):
 
 <div class="app-grid" markdown="0">
-  <div class="app-grid-item"><img src="/assets/kublet-apps/stock.gif" alt="Stock Ticker" width="240" height="240" loading="lazy"><p>Stock Ticker</p></div>
-  <div class="app-grid-item"><img src="/assets/kublet-apps/weather.gif" alt="Weather" width="240" height="240" loading="lazy"><p>Weather</p></div>
-  <div class="app-grid-item"><img src="/assets/kublet-apps/hn.gif" alt="Hacker News" width="240" height="240" loading="lazy"><p>Hacker News</p></div>
-  <div class="app-grid-item"><img src="/assets/kublet-apps/clock.gif" alt="Clock" width="240" height="240" loading="lazy"><p>Clock</p></div>
-  <div class="app-grid-item"><img src="/assets/kublet-apps/music.gif" alt="Music" width="240" height="240" loading="lazy"><p>Music</p></div>
-  <div class="app-grid-item"><img src="/assets/kublet-apps/notice.gif" alt="Notifications" width="240" height="240" loading="lazy"><p>Notifications</p></div>
-  <div class="app-grid-item"><img src="/assets/kublet-apps/aquarium.gif" alt="Aquarium" width="240" height="240" loading="lazy"><p>Aquarium</p></div>
-  <div class="app-grid-item"><img src="/assets/kublet-apps/matrix.gif" alt="Matrix" width="240" height="240" loading="lazy"><p>Matrix</p></div>
-  <div class="app-grid-item"><img src="/assets/kublet-apps/dvd.gif" alt="DVD Screensaver" width="240" height="240" loading="lazy"><p>DVD Screensaver</p></div>
-  <div class="app-grid-item"><img src="/assets/kublet-apps/snake.gif" alt="Snake" width="240" height="240" loading="lazy"><p>Snake</p></div>
-  <div class="app-grid-item"><img src="/assets/kublet-apps/astro.gif" alt="Astro" width="240" height="240" loading="lazy"><p>Astro</p></div>
-  <div class="app-grid-item"><img src="/assets/kublet-apps/badgers.gif" alt="Badgers" width="240" height="240" loading="lazy"><p>Badgers</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/stock.gif" alt="The price of the VOO fund, up 1.09%, above a green chart of the day" width="240" height="240" loading="lazy"><p>Stock Ticker</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/weather.gif" alt="34°F and mostly clear in New York, above a forecast for three days" width="240" height="240" loading="lazy"><p>Weather</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/hn.gif" alt="The title of a Hacker News story, with its points and number of comments" width="240" height="240" loading="lazy"><p>Hacker News</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/clock.gif" alt="A black clock face with white hands and a red second hand" width="240" height="240" loading="lazy"><p>Clock</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/music.gif" alt="Bohemian Rhapsody by Queen below a purple cover, with a progress bar" width="240" height="240" loading="lazy"><p>Music</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/notice.gif" alt="Messages from iMessage, Slack, Discord and Mail appear one after the other" width="240" height="240" loading="lazy"><p>Notifications</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/aquarium.gif" alt="Pixel art of fish, a seahorse, a jellyfish and a crab between green sea plants" width="240" height="240" loading="lazy"><p>Aquarium</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/matrix.gif" alt="Columns of green characters fall down a black screen" width="240" height="240" loading="lazy"><p>Matrix</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/dvd.gif" alt="A DVD Video logo moves across a black screen and changes color" width="240" height="240" loading="lazy"><p>DVD Screensaver</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/snake.gif" alt="A green snake moves toward a red square, below the score" width="240" height="240" loading="lazy"><p>Snake</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/astro.gif" alt="A black and white photo of the shadow of a rover on Mars, with the title Shadow of a Martian" width="240" height="240" loading="lazy"><p>Astro</p></div>
+  <div class="app-grid-item"><img src="/assets/kublet-apps/badgers.gif" alt="A group of cartoon badgers with their arms out on a green field" width="240" height="240" loading="lazy"><p>Badgers</p></div>
 </div>
 
 **Stock Ticker** -- Tracks 10 symbols (VOO, AAPL, NVDA, BTC-USD, etc.) with intraday sparkline charts, refreshing every 5 minutes. This is what I originally backed the Kublet for.

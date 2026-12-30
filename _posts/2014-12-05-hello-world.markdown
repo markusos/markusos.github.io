@@ -15,4 +15,4 @@ A little more than a month ago I left almost everything back in Sweden to go to 
 
 I'm gonna use this site to share my experiences and some of the things that I learn during my adventures here in the US.
 
-![Lincoln Memorial]({{site.url}}/assets/lincoln.jpg){: .center-image .photo width="1400" height="1400" }
+![The Lincoln Memorial at sunset between dark trees, reflected in the still water of the long pool in front of it]({{site.url}}/assets/lincoln.jpg){: .center-image .photo width="1400" height="1400" }

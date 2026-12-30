@@ -30,7 +30,7 @@ And how long did tasks take? Well, agent tasks could often take hours to complet
 
 **Environment Awareness Gaps:** One particularly interesting observation was Jules' interaction with its work environment. The agent didn't always seem aware of the status of the Virtual Machines (VMs) it was using. This led to frustrating loops where Jules would repeatedly attempt failing commands without recognizing that the underlying VM might be the issue.
 
-[![Jules timeout]({{site.url}}/assets/jules_timeout.png){: .center-image width="1214" height="1296" loading="lazy" }]({{site.url}}/assets/jules_timeout.png)
+[![A chat with Jules, where the command ls -al timed out and Jules paused its work because the environment seems unstable]({{site.url}}/assets/jules_timeout.png){: .center-image width="1214" height="1296" loading="lazy" }]({{site.url}}/assets/jules_timeout.png)
 
 At one point, I was trying to convince Jules to validate the VM status by running a simple command instead of repeatedly trying to run the `pytest` that was timing out. After some back and forth, it finally agreed to check the VM status using `ls`. This kind of interaction highlighted how much more efficient the process could be if Jules had better environmental awareness and could automatically provision a new VM when the existing one failed.
 
@@ -38,7 +38,7 @@ At one point, I was trying to convince Jules to validate the VM status by runnin
 
 **Feedback Mechanisms:** Currently, communication with Jules happens primarily through a chat interface. While this works for general feedback, it lacks the ability to comment on specific lines of code that Jules suggests. Adding inline code commenting would significantly improve the feedback refinement process.
 
-[![Jules]({{site.url}}/assets/jules.png){: .center-image width="1800" height="1081" loading="lazy" }]({{site.url}}/assets/jules.png)
+[![Jules in a browser, with a list of tasks, a chat with a plan in five steps, and the code changes on the right]({{site.url}}/assets/jules.png){: .center-image width="1800" height="1081" loading="lazy" }]({{site.url}}/assets/jules.png)
 
 **Project Context:** I experimented with providing Jules repository-specific context. While we all have project-specific guidelines, there's currently no dedicated mechanism to share this information with Jules (unlike GitHub's `copilot-instructions.md` approach). I tried adding context to the main `README.md` file, but Jules' adoption of this information seemed inconsistent.
 

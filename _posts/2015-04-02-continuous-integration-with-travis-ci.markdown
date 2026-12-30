@@ -29,7 +29,7 @@ To get started testing your own projects you need to go through these four steps
 
 Now, each time you push some code your test suite will be run!
 
-![Travis CI]({{site.url}}/assets/travis.png){: .center-image width="1612" height="1114" loading="lazy" }
+![The Travis CI page of markusos/simple-search, where build 31 passed on PHP 5.6, 5.5 and 5.4]({{site.url}}/assets/travis.png){: .center-image width="1612" height="1114" loading="lazy" }
 
 But wait a minute! Now you probably wonder what a *.travis.yml* file is and what it contains.
 

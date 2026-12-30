@@ -20,11 +20,11 @@ Instead of processing each request individually, I reduced the dataset to ~1,200
 
 Before diving into LLM categorization, let's examine the spatial and temporal patterns in the raw data:
 
-[![2024 311 Requests Heatmap]({{site.url}}/assets/2024_nyc_service_requests_heatmap_by_hour.gif){: .center-image width="864" height="576" loading="lazy" }]({{site.url}}/assets/2024_nyc_service_requests_heatmap_by_hour.gif)
+[![Animated heatmap of the 311 requests in New York City in 2024 for each hour of the day, with few requests at night and the most in Manhattan, the Bronx and Brooklyn during the day]({{site.url}}/assets/2024_nyc_service_requests_heatmap_by_hour.gif){: .center-image width="864" height="576" loading="lazy" }]({{site.url}}/assets/2024_nyc_service_requests_heatmap_by_hour.gif)
 
 The heatmap shows expected patterns: high density correlates with population density. More interesting is the per-capita analysis:
 
-[![2024 311 Requests Choropleth]({{site.url}}/assets/2024_nyc_service_requests_choropleth_map_by_month.gif){: .center-image width="864" height="576" loading="lazy" }]({{site.url}}/assets/2024_nyc_service_requests_choropleth_map_by_month.gif)
+[![Animated map of the 311 requests per resident in each New York City ZIP code for each month of 2024, where a few ZIP codes have a much higher rate than the others]({{site.url}}/assets/2024_nyc_service_requests_choropleth_map_by_month.gif){: .center-image width="864" height="576" loading="lazy" }]({{site.url}}/assets/2024_nyc_service_requests_choropleth_map_by_month.gif)
 
 Some hotspots with anomalously high request rates (highest month per zipcode):
 

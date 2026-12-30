@@ -18,11 +18,11 @@ Basecamp is an effective project management tool, one that our teams use every d
 
 Introducing OverView, a project management tool for Basecamp. OverView provides a quick and clear summary of all active tasks for each team member across all Basecamp projects.
 
-![Screenshot]({{site.url}}/assets/overview_screenshot.png){: .center-image width="1024" height="461" }
+![OverView in a browser, with a list of team members and a table of the tasks of one member with project, description and date]({{site.url}}/assets/overview_screenshot.png){: .center-image width="1024" height="461" }
 
 The interface is simple and clean; it is designed to make it easy for project managers to quickly organize team members and arrange them in an order that is most beneficial to them.
 
-![Demo]({{site.url}}/assets/overview_demo.gif){: .center-image width="600" height="400" loading="lazy" }
+![The team members in OverView change their order, and then the task list of one member opens and closes]({{site.url}}/assets/overview_demo.gif){: .center-image width="600" height="400" loading="lazy" }
 
 OverView makes it possible to efficiently see upcoming deadlines and makes it easy to follow up on a project’s progress. Under each team member, tasks can be sorted by project name or by date. Here at Engage, our project manager uses the sort-by-date feature every day to ensure that project deadlines are met and tasks are completed on time or ahead of schedule.
 

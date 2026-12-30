@@ -36,7 +36,7 @@ I built a Wikipedia search demo to test this out properly. The stack is pretty s
 - **LM Studio** for generating embeddings locally (using Nomic Embed)
 - A Python app to ingest Wikipedia articles and run searches
 
-[![MongoDB Search Demo]({{site.url}}/assets/mongodb_vector_search.png){: .center-image width="800" height="653" loading="lazy" }]({{site.url}}/assets/mongodb_vector_search.png)
+[![The search app in a terminal, where a vector search for a Greek hero with a weak heel has Achilles as the first result]({{site.url}}/assets/mongodb_vector_search.png){: .center-image width="800" height="653" loading="lazy" }]({{site.url}}/assets/mongodb_vector_search.png)
 
 The interesting bit is that you need both mongod and mongot running. Mongot is the search server. It handles the indexing and similarity calculations while mongod stores the actual data. They talk to each other behind the scenes.
 

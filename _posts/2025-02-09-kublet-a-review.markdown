@@ -13,7 +13,7 @@ tags:
 
 The promise was a minimalist device with customizable apps and an active developer community. The comments section of the Kickstarter page tells a different story. Backers reported receiving Kublets that didn't work. Others struggled with the companion app, a "skin and bones" offering that lacked basic functionality and frequently showed inaccurate data. Many of the promised apps never showed up.
 
-[![Kublet]({{site.url}}/assets/kublet.jpeg){: .center-image width="600" height="396" }]({{site.url}}/assets/kublet.jpeg)
+[![Three Kublets side by side on a wooden surface, with price charts for Bitcoin, Apple and the euro]({{site.url}}/assets/kublet.jpeg){: .center-image width="600" height="396" }]({{site.url}}/assets/kublet.jpeg)
 
 I backed the project soon after its launch in 2023, and I was excited to receive my 3 Kublets almost a year later in 2024. The device itself seemed decently well-designed and aesthetically pleasing, even though it did feel a bit cheap. The software was a different story. The Kublet apps were slow, buggy, and lacked many of the features promised in the campaign. The [companion mobile app](https://apps.apple.com/us/app/kublet/id6476105211) was empty, and the few available apps for the Kublet were poorly designed and often didn't work. My Kublets quickly became glorified paperweights, sitting on my desk and displaying outdated information most of the time.
 

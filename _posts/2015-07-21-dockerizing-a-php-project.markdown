@@ -23,7 +23,7 @@ The simple search engine project I worked on a few months back was a perfect can
 
 There are many great tutorials out there, so I'm not going to dive too deeply into how to set up Docker on your local machine. If you, like me, are using a Mac for your development I suggest you start here: docs.docker.com/installation/mac/ to read about what you need to install Docker. In this post, I'll use Boot2Docker and Docker-Compose to set up and run my PHP application.
 
-![boot2docker]({{site.url}}/assets/boot2docker.png){: .center-image width="1138" height="546" loading="lazy" }
+![A terminal after the command boot2docker ssh, with the Docker whale and the name boot2docker drawn in text characters]({{site.url}}/assets/boot2docker.png){: .center-image width="1138" height="546" loading="lazy" }
 
 Since Docker does not run natively on Mac you need to run it inside a Virtual Machine. Boot2Docker is a lightweight VM custom-built for running Docker. If you have used Vagrant before, you'll feel right at home. Follow the installation guide in Docker's documentation for Mac and you should be ready in no time. If you already have [VirtualBox](https://www.virtualbox.org/) and my favorite package manager for Mac, [Brew](https://brew.sh/), installed, all you need to do is to run:
 
