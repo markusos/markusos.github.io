@@ -26,10 +26,10 @@ The setup consists of an Elastic Beanstalk setup with two app server web nodes b
 Below are some of the steps needed to complete the migration, including some good resources:
 
 - Setting up the new cluster on AWS
-    - [Elastic Beanstalk](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/GettingStarted.Walkthrough.html)
-    - [AWS RDS Database](http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_GettingStarted.CreatingConnecting.MySQL.html)
-    - [AWS S3 Bucket for Assets](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html)
-    - [AWS EC2 Worker Server](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance_linux.html)
+    - [Elastic Beanstalk](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/GettingStarted.html)
+    - [AWS RDS Database](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_GettingStarted.CreatingConnecting.MySQL.html)
+    - [AWS S3 Bucket for Assets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html#creating-bucket)
+    - [AWS EC2 Worker Server](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html#ec2-launch-instance)
 
     <br />
     Make sure the security groups are set up correctly so that the instances have access to each other and that you have SSH access to the servers.
@@ -63,6 +63,6 @@ Below are some of the steps needed to complete the migration, including some goo
 
 - Set up trusted proxies for your load balancer
 
-    Make sure that your app [trusts the load balancer](http://fideloper.com/laravel-4-trusted-proxies). This makes it possible to access the client's IP address and other information that might be needed for logging purposes.
+    Make sure that your app [trusts the load balancer](https://fideloper.com/laravel-4-trusted-proxies). This makes it possible to access the client's IP address and other information that might be needed for logging purposes.
 
 - Test everything! (More than you think might have stopped working.)

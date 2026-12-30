@@ -11,7 +11,7 @@ tags:
     - Web
 ---
 
-Yesterday during my lunch break one of my co-workers introduced me, and the other developers at Engage, to the color puzzle game [Kuku-Kube](http://www.kuku-kube.com/). The goal of the game is to identify and click on a uniquely colored square in a grid of squares as quickly as possible. The game has been featured on a number of big sites during the last day, including [Reddit](http://www.reddit.com/r/InternetIsBeautiful/comments/31xz0w/test_your_color_perception/) and [Business Insider](http://www.businessinsider.com/what-is-kukukube-2015-4). This post is about how I built an automatic solver in JavaScript over a lunch break.
+Yesterday during my lunch break one of my co-workers introduced me, and the other developers at Engage, to the color puzzle game [Kuku-Kube](https://www.kuku-kube.com/). The goal of the game is to identify and click on a uniquely colored square in a grid of squares as quickly as possible. The game has been featured on a number of big sites during the last day, including [Reddit](https://www.reddit.com/r/InternetIsBeautiful/comments/31xz0w/test_your_color_perception/) and [Business Insider](https://www.businessinsider.com/what-is-kukukube-2015-4). This post is about how I built an automatic solver in JavaScript over a lunch break.
 
 ![A robot points at the one tile with a lighter color in a grid of 25 tiles](/assets/robot-kuku-kube.png){: .center-image width="1400" height="807" }
 

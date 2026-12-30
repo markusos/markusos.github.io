@@ -12,7 +12,7 @@ tags:
     - Work
 ---
 
-How do you generate and post thousands of tweets in a week? One of my first projects at Engage was to scrape data and generate tweets for all new records fetched from an external API. Your first thought might be to store the data in a database and just remove or flag the record when it has been processed and the tweet has been posted. This might work depending on your setup, but it is not a [good solution](http://programmers.stackexchange.com/questions/231410/why-database-as-queue-so-bad). A better solution is to use a work queue system, like [Beanstalkd](http://kr.github.io/beanstalkd/), to solve the problem.
+How do you generate and post thousands of tweets in a week? One of my first projects at Engage was to scrape data and generate tweets for all new records fetched from an external API. Your first thought might be to store the data in a database and just remove or flag the record when it has been processed and the tweet has been posted. This might work depending on your setup, but it is not a [good solution](https://softwareengineering.stackexchange.com/questions/231410/why-database-as-queue-so-bad). A better solution is to use a work queue system, like [Beanstalkd](https://beanstalkd.github.io/), to solve the problem.
 
 ![A robot releases one bird at a time from a line of birds on a conveyor belt, below a clock](/assets/robot-tweet-queue.png){: .center-image width="1400" height="801" }
 
@@ -85,7 +85,7 @@ You need to replace the strings in the `$settings` array with your Twitter acces
 
 Now we only need to push the messages onto the queue and Beanstalkd will take care of the rest.
 
-We use Laravel's built-in [Queue component](http://laravel.com/docs/4.2/queues#basic-usage)  to post the job to Beanstalkd. Since I want the tweets spread out during the week, I use the `Queue::later()` function, which allows us to add a date and time for when the job should be processed. [Carbon](https://github.com/briannesbitt/Carbon) is a great library for handling dates in PHP, and since Laravel already depends on it, we don't need to import anything else to use it.
+We use Laravel's built-in [Queue component](https://laravel.com/php/docs/4.2/queues#basic-usage)  to post the job to Beanstalkd. Since I want the tweets spread out during the week, I use the `Queue::later()` function, which allows us to add a date and time for when the job should be processed. [Carbon](https://github.com/briannesbitt/Carbon) is a great library for handling dates in PHP, and since Laravel already depends on it, we don't need to import anything else to use it.
 
 {% highlight php %}
 <?php
@@ -115,6 +115,6 @@ $ peek-delayed 		# show the next delayed job
 $ stats-job <id>	# show detailed stats of a job, peek-delayed will give you the id.
 {% endhighlight %}
 
-More commands for Beanstalkd can be found [here](https://github.com/kr/beanstalkd/blob/master/doc/protocol.txt).
+More commands for Beanstalkd can be found [here](https://github.com/beanstalkd/beanstalkd/blob/master/doc/protocol.txt).
 
 A sample implementation can be found on [GitHub](https://github.com/markusos/Twitter-Queue).

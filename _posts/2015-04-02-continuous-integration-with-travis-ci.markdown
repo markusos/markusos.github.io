@@ -18,12 +18,12 @@ Most of us developers have probably been in a situation where we think everythin
 
 In this post, I'm gonna walk through the basics of setting up Travis CI for your GitHub repository.
 
-The first thing you need to do is to take a look at the [Travis CI website](https://travis-ci.org/) to see what it is all about.
+The first thing you need to do is to take a look at the [Travis CI website](https://www.travis-ci.com/) to see what it is all about.
 
 To get started testing your own projects you need to go through these four steps:
 
 - Sign in using your GitHub account.
-- Select which projects you wish to test on your [Travis CI profile page](https://travis-ci.org/profile/).
+- Select which projects you wish to test on your [Travis CI profile page](https://app.travis-ci.com/account/repositories).
 - Add a *.travis.yml* file to your git repository.
 - Push the changes to GitHub.
 
@@ -97,4 +97,4 @@ extension="mongo.so"
 extension="memcached.so"
 {% endhighlight %}
 
-There are thousands of ways to configure Travis CI, and the above sample just covers a few of the options. If you want to learn more you can read the build configuration documentation [here!](http://docs.travis-ci.com/user/build-configuration/)
+There are thousands of ways to configure Travis CI, and the above sample just covers a few of the options. If you want to learn more you can read the build configuration documentation [here!](https://docs.travis-ci.com/user/customizing-the-build/)

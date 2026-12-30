@@ -10,7 +10,7 @@ tags:
     - Web
 ---
 
-Setting up OAuth doesn't have to be a pain. There are tons of well-written and documented libraries for OAuth out there that are easy to use. If you want to authenticate against one of the larger sites on the web, like Facebook and Google, chances are that you don't have to do much more than install the library and set up some routes for the auth callback. In this post, I'm going to walk through a slightly more complex scenario, where we are gonna authenticate against [Basecamp's](http://basecamp.com) API.
+Setting up OAuth doesn't have to be a pain. There are tons of well-written and documented libraries for OAuth out there that are easy to use. If you want to authenticate against one of the larger sites on the web, like Facebook and Google, chances are that you don't have to do much more than install the library and set up some routes for the auth callback. In this post, I'm going to walk through a slightly more complex scenario, where we are gonna authenticate against [Basecamp's](https://basecamp.com/) API.
 
 ![A robot shows a glowing ticket to a strict guard robot with a key, in front of a vault door](/assets/robot-oauth.png){: .center-image width="1400" height="766" }
 

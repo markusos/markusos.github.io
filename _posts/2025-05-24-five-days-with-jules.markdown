@@ -10,7 +10,7 @@ tags:
     - Python
 ---
 
-For many in software engineering, the idea of an AI coding assistant feels a bit like magic. You give it a task, and it dives into the codebase to help out. Pretty exciting, right? So, when Google recently opened up access to [Jules](http://jules.google), their new Gemini-powered AI coding agent, I was keen to see how it worked in practice. After trying it out for five days, here’s a look at what I found.
+For many in software engineering, the idea of an AI coding assistant feels a bit like magic. You give it a task, and it dives into the codebase to help out. Pretty exciting, right? So, when Google recently opened up access to [Jules](https://jules.google), their new Gemini-powered AI coding agent, I was keen to see how it worked in practice. After trying it out for five days, here’s a look at what I found.
 
 ![A robot looks through a magnifying glass at a page of code from a smaller robot, next to a calendar with five days](/assets/robot-jules.png){: .center-image width="1400" height="919" }
 
