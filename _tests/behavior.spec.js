@@ -292,13 +292,49 @@ test.describe('photo viewer', () => {
     await expect(images.first().locator('..')).toBeFocused();
   });
 
+  test('stays open after a click on the description or a selection of its text', async ({ page }) => {
+    await page.goto('/projects/2025/05/24/five-days-with-jules.html');
+    await page.locator('.post-content a > img').first().click();
+    const viewer = page.locator('#photo-viewer');
+    const caption = viewer.locator('figcaption').first();
+    await caption.click();
+    await expect(viewer).toBeVisible();
+
+    // Select text and release the mouse button beside the description.
+    const { x, y, width } = await caption.boundingBox();
+    await page.mouse.move(x + width / 2, y + 14);
+    await page.mouse.down();
+    await page.mouse.move(5, y + 14, { steps: 5 });
+    await page.mouse.up();
+    expect(await page.evaluate(() => window.getSelection().toString())).not.toBe('');
+    await expect(viewer).toBeVisible();
+
+    // The next click beside the image removes the selection and closes the viewer.
+    await page.mouse.click(5, 300);
+    await expect(viewer).toBeHidden();
+  });
+
   test('loads the largest file that the screen can use', async ({ browser, baseURL }) => {
-    for (const [width, deviceScaleFactor, file] of [[1280, 2, 'jules.png'], [390, 3, 'jules-1400.webp'], [390, 1, 'jules-480.webp']]) {
-      const context = await browser.newContext({ baseURL, viewport: { width, height: 844 }, deviceScaleFactor });
+    const post = '/projects/2025/05/24/five-days-with-jules.html';
+    for (const [url, name, width, height, deviceScaleFactor, file] of [
+      [post, 'jules', 1280, 844, 2, 'jules.png'],
+      [post, 'jules', 390, 844, 3, 'jules-1400.webp'],
+      [post, 'jules', 390, 844, 1, 'jules-480.webp'],
+      // The height of the screen limits the width of the image.
+      [post, 'jules', 1280, 400, 2, 'jules-1400.webp'],
+      // The original has the same width as the largest copy.
+      [post, 'robot-jules', 2560, 1440, 2, 'robot-jules-1400.webp'],
+      ['/photos/2025/', 'cabin', 2560, 1440, 2, 'cabin-1200.webp'],
+    ]) {
+      const context = await browser.newContext({ baseURL, viewport: { width, height }, deviceScaleFactor });
       const page = await context.newPage();
-      await page.goto('/projects/2025/05/24/five-days-with-jules.html');
-      await page.locator('.post-content a > img').nth(2).evaluate((image) => image.parentElement.click());
-      await expect.poll(() => page.locator('.photo-viewer img').nth(2).evaluate((image) => image.currentSrc.split('/').pop())).toBe(file);
+      await page.goto(url);
+      const link = page.locator(`:is(.photo-grid, .post-content) a[href*="/assets/${name}."]`);
+      await link.scrollIntoViewIfNeeded();
+      await expect.poll(() => link.locator('img').evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+      await link.evaluate((element) => element.click());
+      const image = page.locator(`.photo-viewer img[src*="/${name}."]`);
+      await expect.poll(() => image.evaluate((element) => element.currentSrc.split('/').pop())).toBe(file);
       await context.close();
     }
   });
@@ -330,6 +366,33 @@ test.describe('photo viewer', () => {
       const caption = await box('.photo-viewer figcaption');
       const link = await box('.photo-full-size');
       expect(caption.y + caption.height).toBeLessThanOrEqual(link.y);
+    }
+  });
+
+  test('shows a usable image on a very low screen, and the slide scrolls to the end of the description', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 256 });
+    for (const url of [photoPage.url, posts.find(({ html }) => html.includes('/assets/AWS_setup.png')).url]) {
+      await page.goto(url);
+      await page.locator('.photo-grid a, .post-content a:has(> .diagram)').first().evaluate((link) => link.click());
+      const slide = page.locator('.photo-viewer figure').nth(url === photoPage.url ? 0 : 1);
+      await expect.poll(async () => (await slide.locator('img').boundingBox()).height).toBeGreaterThanOrEqual(136);
+      expect((await slide.locator('img').boundingBox()).y).toBeGreaterThanOrEqual(0);
+      await slide.evaluate((figure) => figure.scrollTo({ top: figure.scrollHeight, behavior: 'instant' }));
+      const caption = await slide.locator('figcaption').boundingBox();
+      const link = page.locator('.photo-full-size');
+      const end = await link.count() ? (await link.boundingBox()).y : 256;
+      expect(caption.y + caption.height).toBeLessThanOrEqual(end);
+    }
+  });
+
+  test('shows a diagram at its real size, with space around it', async ({ page }) => {
+    for (const [width, shown] of [[1280, 722], [390, 366]]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/projects/2025/06/29/mcp-server-for-data-access.html');
+      await page.locator('.post-content .diagram').evaluate((image) => image.parentElement.click());
+      const diagram = page.locator('.photo-viewer .diagram');
+      await expect(diagram).toHaveCSS('padding', '12px');
+      await expect.poll(async () => Math.round((await diagram.boundingBox()).width) - 24).toBe(shown);
     }
   });
 

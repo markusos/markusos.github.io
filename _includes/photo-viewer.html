@@ -3,7 +3,7 @@
   kind: the word in the labels, "photo" or "image".
   full_size: true shows a link to the file. On a phone, the reader can zoom in there.
 {%- endcomment -%}
-<dialog id="photo-viewer" class="photo-viewer" tabindex="-1" aria-label="{{ include.kind | capitalize }} viewer">
+<dialog id="photo-viewer" class="photo-viewer{% if include.full_size %} has-full-size{% endif %}" tabindex="-1" aria-label="{{ include.kind | capitalize }} viewer">
   <div class="photo-slides" role="group" aria-label="{{ include.kind | capitalize }}s" tabindex="0"></div>
   {% if include.full_size %}<a class="photo-full-size">Open full size</a>{% endif %}
   <button type="button" class="photo-close" aria-label="Close">

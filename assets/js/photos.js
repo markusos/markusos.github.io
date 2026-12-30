@@ -13,6 +13,9 @@
   // An image narrower than this, for example a picture of a Kublet app, is two times as large in the viewer.
   const SMALL_WIDTH = 400;
 
+  // _images/run makes no copies wider than this.
+  const MAX_COPY_WIDTH = 1400;
+
   // Many images in posts have no link. A link makes them work with the keyboard too.
   // A video with buttons gets no link, because the buttons would open it.
   document.querySelectorAll('.post-content img, .post-content video:not([controls])').forEach((image) => {
@@ -61,15 +64,26 @@
     image.loading = 'lazy';
     image.alt = thumbnail.alt;
     image.className = thumbnail.className;
-    image.sizes = '100vw';
-    // If the screen has more pixels than the largest copy, show the original file.
-    const [, largest] = thumbnail.srcset.match(/ (\d+)w$/) || [];
-    if (largest >= window.innerWidth * window.devicePixelRatio) image.srcset = thumbnail.srcset;
-    image.src = link.href;
+
     const width = Number(thumbnail.getAttribute('width'));
+    const height = Number(thumbnail.getAttribute('height'));
+    // A photo on the photos page has no "width". Before it loads, use the shape of the screen.
+    const ratio = width / height || thumbnail.naturalWidth / thumbnail.naturalHeight
+      || window.innerWidth / window.innerHeight;
+    const pixels = Math.min(window.innerWidth, window.innerHeight * ratio) * window.devicePixelRatio;
+    const largestCopy = Number(thumbnail.srcset.match(/ (\d+)w$/)?.[1]);
+    // Without a "width", a copy below the maximum width shows that the original is not wider.
+    const originalIsWider = width ? width > largestCopy : largestCopy === MAX_COPY_WIDTH;
+    // Show the original file only if it has more pixels than the largest copy and the screen can use them.
+    if (largestCopy && !(originalIsWider && pixels > largestCopy)) {
+      image.srcset = thumbnail.srcset;
+      image.sizes = `min(100vw, ${100 * ratio}vh)`;
+    }
+    image.src = link.href;
+
     if (width && width < SMALL_WIDTH) image.width = width * 2;
     // With "sizes", the browser stretches the image to the screen. Text in a screenshot is not sharp then.
-    else if (width) image.style.maxWidth = `min(100%, ${width}px)`;
+    else if (width) image.style.setProperty('--image-width', `${width}px`);
     return image;
   }
 
@@ -131,9 +145,15 @@
     slides.replaceChildren();
   });
 
-  // A click beside the photo closes the viewer.
+  // A click beside the photo and its description closes the viewer.
+  const isBeside = (event) => !event.target.closest('img, video, figcaption');
+  // Some browsers keep an old selection after a click beside the text.
+  slides.addEventListener('mousedown', (event) => {
+    if (isBeside(event)) window.getSelection().removeAllRanges();
+  });
   slides.addEventListener('click', (event) => {
-    if (!event.target.matches('img, video')) viewer.close();
+    // The reader can start or end a selection of the description beside it. That is not a click to close.
+    if (isBeside(event) && window.getSelection().isCollapsed) viewer.close();
   });
 
   // Listen on the document, because the focus leaves the viewer when a button with the focus becomes disabled.
