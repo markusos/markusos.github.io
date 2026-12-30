@@ -34,6 +34,14 @@ for (const [size, viewport] of Object.entries({
 
       await page.keyboard.press('Space');
       await expect(menu).toBeVisible();
+      // There is no focus ring when the menu opens, but the Tab key shows it on the close button.
+      await expect(menu).toBeFocused();
+      await expect(menu).toHaveCSS('outline-style', 'none');
+      const close = menu.getByRole('button', { name: 'Close menu' });
+      await expect(close).toHaveCSS('outline-style', 'none');
+      await page.keyboard.press('Tab');
+      await expect(close).toBeFocused();
+      await expect(close).not.toHaveCSS('outline-style', 'none');
       await page.mouse.click(viewport.width - 10, 400);
       await expect(menu).toBeHidden();
 
