@@ -29,6 +29,16 @@
     function update() { details.open = wide.matches; }
     update();
     wide.addEventListener('change', update);
+
+    // The browser jumps to the section as usual, and the text fades in there.
+    // A view transition does not work here: Safari can show an empty page after a scroll.
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    details.addEventListener('click', function (e) {
+      if (!e.target.closest('a') || reducedMotion.matches) return;
+      // These clicks open a new tab or window.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      document.querySelector('.post-content').animate({ opacity: [0, 1] }, { duration: 150, easing: 'ease-out' });
+    });
   })();
 </script>
 {%- endif -%}

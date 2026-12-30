@@ -3,8 +3,14 @@
  */
 
 body {
-  border-top: 5px solid var(--blue-color-dark);
   border-bottom: 1px solid var(--blue-color-light);
+
+  // This line is a separate box, so that it can stay still in a page transition.
+  &::before {
+    content: "";
+    display: block;
+    border-top: 5px solid var(--blue-color-dark);
+  }
 }
 
 .wrapper {

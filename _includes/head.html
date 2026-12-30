@@ -7,6 +7,14 @@
         if (t) document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
     })();
+
+    // Back can open a page at its old scroll position. Show it at once, without the fade,
+    // because Safari can show an empty page during the fade there.
+    addEventListener('pagereveal', function (e) {
+      if (!e.viewTransition || scrollY < 1) return;
+      e.viewTransition.ready.catch(function () {});
+      e.viewTransition.skipTransition();
+    });
   </script>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
