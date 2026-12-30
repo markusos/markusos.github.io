@@ -178,6 +178,60 @@ test('on a wide screen, the list of sections is open in the margin and stays the
   await expect(link).toBeHidden();
 });
 
+test('on a wide screen, the list marks the section at the top of the screen', async ({ page }) => {
+  // On this low screen, the longest list has its own scroll area.
+  await page.setViewportSize({ width: 1240, height: 300 });
+  const countLinks = ({ html }) => html.split('<nav class="post-contents"')[1]?.split('</nav>')[0].split('<li>').length ?? 0;
+  const [post] = [...posts].sort((a, b) => countLinks(b) - countLinks(a));
+  await page.goto(post.url);
+  const list = page.getByRole('navigation', { name: 'On this page' });
+  const marked = list.locator('[aria-current="location"]');
+  const links = list.getByRole('link');
+  await expect(marked).toHaveCount(0);
+
+  for (let i = 0; i < await links.count(); i += 1) {
+    const href = await links.nth(i).getAttribute('href');
+    await page.evaluate((id) => document.getElementById(id).scrollIntoView(), href.slice(1));
+    await expect(marked).toHaveAttribute('href', href);
+    // Firefox can cut off a part of a pixel.
+    await expect(marked).toBeInViewport({ ratio: 0.95 });
+  }
+
+  // The marked link is also in view after the list was closed.
+  await list.locator('summary').evaluate((summary) => summary.click());
+  await expect(marked).toBeHidden();
+  await list.locator('summary').evaluate((summary) => summary.click());
+  await expect(marked).toBeInViewport({ ratio: 0.95 });
+
+  // At the top of the page, the list goes back to its start.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(marked).toHaveCount(0);
+  await expect.poll(() => list.locator('details').evaluate((details) => details.scrollTop)).toBe(0);
+
+  // At the end of the page, the mark is on the last section, also if it is not at the top.
+  await page.setViewportSize({ width: 1240, height: 2400 });
+  const last = await links.last().getAttribute('href');
+  const toEnd = () => page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await toEnd();
+  await expect(marked).toHaveAttribute('href', last);
+
+  // A click there marks the clicked section, until the reader scrolls away.
+  const beforeLast = links.nth(-2);
+  await beforeLast.click();
+  await expect(marked).toHaveAttribute('href', await beforeLast.getAttribute('href'));
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(marked).toHaveCount(0);
+  await toEnd();
+  await expect(marked).toHaveAttribute('href', last);
+  await page.setViewportSize({ width: 1240, height: 300 });
+
+  // The closed list above the text has no mark.
+  await page.evaluate(() => window.scrollTo(0, 3000));
+  await expect(marked).toHaveCount(1);
+  await page.setViewportSize({ width: 1000, height: 300 });
+  await expect(marked).toHaveCount(0);
+});
+
 test.describe('photo viewer', () => {
   const position = (page) => page.locator('.photo-slides').evaluate((slides) => slides.scrollLeft / slides.clientWidth);
 
@@ -708,9 +762,9 @@ test.describe('page transitions', () => {
   });
 
   test('a jump to a section fades and works like a usual link', async ({ page }) => {
-    await page.setViewportSize({ width: 1240, height: 844 });
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(posts.find(({ html }) => html.includes('class="post-contents"')).url);
-    const link = page.getByRole('navigation', { name: 'On this page' }).getByRole('link').nth(1);
+    const link = page.locator('.post-contents a').nth(1);
     const href = await link.getAttribute('href');
     const text = page.locator('.post-content');
     const click = () => link.evaluate((element) => {
@@ -728,6 +782,47 @@ test.describe('page transitions', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.reload();
     expect(await click()).toBe(0);
+  });
+
+  test('on a wide screen, a jump to a section scrolls there', async ({ page }) => {
+    await page.setViewportSize({ width: 1240, height: 844 });
+    await page.goto(posts.find(({ html }) => html.includes('class="post-contents"')).url);
+    const link = page.locator('.post-contents a').nth(3);
+    const href = await link.getAttribute('href');
+    // This returns the number of different positions on the way to the section.
+    const jump =() => link.evaluate(async (element) => {
+      const heading = document.getElementById(element.hash.slice(1));
+      window.scrollTo(0, 0);
+      const positions = new Set();
+      element.click();
+      for (const start = performance.now(); performance.now() - start < 3000;) {
+        await new Promise(requestAnimationFrame);
+        positions.add(Math.round(window.scrollY));
+        if (Math.abs(heading.getBoundingClientRect().top) < 2) break;
+      }
+      return positions.size;
+    });
+
+    expect(await jump()).toBeGreaterThan(3);
+    expect(new URL(page.url()).hash).toBe(href);
+    await expect(page.locator('.post-contents [aria-current]')).toHaveAttribute('href', href);
+    // Other scrolls stay as usual.
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+
+    // The timer of a first click does not stop the smooth scroll of a second one.
+    const behavior = await link.evaluate(async (element) => {
+      const wait = (time) => new Promise((resolve) => { setTimeout(resolve, time); });
+      element.click();
+      await wait(60);
+      element.click();
+      await wait(60);
+      return document.documentElement.style.scrollBehavior;
+    });
+    expect(behavior).toBe('smooth');
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    expect(await jump()).toBeLessThan(3);
   });
 
   test('there is no transition with reduced motion', async ({ page }) => {
