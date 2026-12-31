@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "MongoDB Community Edition: Vector Search for Everyone"
-description: "Vector search is now in the free MongoDB Community Edition. I built a local Wikipedia demo with vector, text and hybrid search."
+description: "The free MongoDB Community Edition has vector search in public preview. I built a local Wikipedia demo with vector, text and hybrid search."
 image: /assets/previews/mongodb-community-vector-search.jpg
 date:   2025-10-12 23:00:00
 categories: work

@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "Adding Stemming to GitHub Pages Search"
-description: "How I added stemming to the search on this blog with Claude Code. It runs in the browser, and the search index did not change."
+description: "How I added stemming to the search on this blog with Claude Code. It runs in the browser, and the search index did not have to change."
 image: /assets/previews/adding-stemming-to-github-pages-search.jpg
 date:   2026-12-29 12:00:00
 categories: projects

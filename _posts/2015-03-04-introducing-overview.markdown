@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "Introducing OverView for Basecamp"
-description: "OverView is a tool we built at Engage. It shows the active Basecamp tasks of each team member, across all projects, in one place."
+description: "OverView was a tool we built at Engage. It showed the active Basecamp tasks of each team member, across all projects, in one place."
 image: /assets/previews/introducing-overview.jpg
 date:   2015-03-04 17:00:00
 categories: work

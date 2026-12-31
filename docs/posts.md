@@ -71,4 +71,4 @@ Both show the first PNG, GIF or JPEG image of the post. To use another image, ad
 
     preview_photo: /assets/<photo>.jpg
 
-All pages that are not posts share `assets/previews/site-card.jpg`. Its text and its portrait are in `SITE_CARD` in `_previews/previews.js`.
+All pages that are not posts share `assets/previews/site-card.jpg`. Its text and its portrait are in `SITE_CARD` in `_previews/previews.js`. Run `_previews/run` after you change them.

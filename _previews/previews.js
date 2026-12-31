@@ -1,4 +1,5 @@
 // Draw a 1200 x 630 card for each post: the title, and the first image of the post if it has one.
+// Draw one more card that all other pages share.
 // Make a thumbnail of the same image for the lists of posts.
 // A post can select another image with "preview_photo" in its front matter.
 const fs = require('fs');
@@ -110,7 +111,7 @@ async function main() {
   for (const item of cards) {
     await page.setContent(card(item), { waitUntil: 'load' });
     await page.evaluate(() => Promise.all([...document.images].map((image) => image.decode())));
-    // Only posts are in the lists, so the card of the site needs no thumbnail.
+    // Make no thumbnail of the site card. A post without its own image would show it in the lists.
     const small = item !== SITE_CARD && await page.evaluate(thumbnail, THUMBNAIL);
     if (small) fs.writeFileSync(`/thumbnails/${item.slug}.webp`, Buffer.from(small, 'base64'));
     await page.evaluate(() => {

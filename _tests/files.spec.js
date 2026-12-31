@@ -373,6 +373,8 @@ const meta = (html, name) =>
     .filter(([, key]) => key === name)
     .map(([, , value]) => value);
 
+const jsonLd = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+
 test('link preview tags give the real size of the image and describe it', async ({ page }) => {
   const sizes = new Map();
   for (const { url, html } of pages) {
@@ -412,6 +414,7 @@ test('the titles of tag pages make sense in a link preview', () => {
     const [, name] = html.match(/<title>(Posts tagged [^<|]+) \| /);
     expect(meta(html, 'og:title'), url).toEqual([name]);
     expect(meta(html, 'twitter:title'), url).toEqual([name]);
+    expect(jsonLd(html).headline, url).toBe(name);
   }
 });
 
@@ -422,7 +425,7 @@ test('only posts are articles in the metadata', () => {
     for (const name of ['article:published_time', 'article:modified_time']) {
       expect(meta(html, name).length, `${name} on ${url}`).toBe(isPost ? 1 : 0);
     }
-    const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const data = jsonLd(html);
     expect(data['@type'] === 'BlogPosting', url).toBe(isPost);
     expect('datePublished' in data, url).toBe(isPost);
     expect('dateModified' in data, url).toBe(isPost);
