@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "New Paltz Way: Three Quiet Nights by the Wallkill River"
+description: "Three nights before Christmas at New Paltz Way, a small hotel by the Wallkill River, with records, chess, tea and a spa to ourselves."
 image: /assets/previews/new-paltz-way.jpg
 preview_photo: /assets/new-paltz-record.jpg
 date:   2026-12-24 19:00:00

@@ -256,7 +256,8 @@ test('each post has its own preview image', () => {
     const image = html.match(/property="og:image" content="([^"]+)"/)[1];
     expect(image, `Run _previews/run and set "image" in the front matter of ${url}`).toContain('/assets/previews/');
     expect(exists(image), `${url} -> ${image}`).toBe(true);
-    expect(html, url).toContain('name="twitter:card" content="summary_large_image"');
+    // A post without "image" gets the card of the site.
+    expect(image, `Run _previews/run and set "image" in the front matter of ${url}`).not.toContain('/site-card.jpg');
     return image;
   });
   expect(new Set(images).size).toBe(posts.length);
@@ -359,6 +360,7 @@ test('pages have link preview tags', () => {
   for (const { url, html } of pages) {
     // The site has no Twitter account.
     expect(html, url).not.toContain('twitter:site');
+    expect(html, url).toContain('name="twitter:card" content="summary_large_image"');
     for (const property of ['og:title', 'og:description', 'og:image']) {
       expect(html, `${property} on ${url}`).toMatch(new RegExp(`property="${property}" content="[^"]+"`));
     }
@@ -391,6 +393,25 @@ test('link preview tags give the real size of the image and describe it', async 
     const alt = meta(html, 'og:image:alt');
     expect(alt, url).toEqual([expect.stringMatching(/\S/)]);
     expect(meta(html, 'twitter:image:alt'), url).toEqual(alt);
+  }
+});
+
+test('descriptions are short enough for search results', () => {
+  // Without a description, a post uses its complete first paragraph.
+  const long = pages.map(({ url, html }) => {
+    const [, text] = html.match(/<meta name="description" content="([^"]*)"/);
+    return [url, text.replace(/&#?\w+;/g, '_').length];
+  }).filter(([, length]) => length > 160);
+  expect(long, 'Set a "description" of at most 160 characters in the front matter').toEqual([]);
+});
+
+test('the titles of tag pages make sense in a link preview', () => {
+  const tags = pages.filter(({ url }) => /^\/tags\/./.test(url));
+  expect(tags.length).toBeGreaterThan(0);
+  for (const { url, html } of tags) {
+    const [, name] = html.match(/<title>(Posts tagged [^<|]+) \| /);
+    expect(meta(html, 'og:title'), url).toEqual([name]);
+    expect(meta(html, 'twitter:title'), url).toEqual([name]);
   }
 });
 

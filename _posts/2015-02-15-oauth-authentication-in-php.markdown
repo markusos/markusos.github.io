@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "OAuth authentication in PHP"
+description: "How to write a custom OAuth provider for Basecamp in PHP with the league/oauth2-client library."
 image: /assets/previews/oauth-authentication-in-php.jpg
 date:   2015-02-17 17:00:00
 categories: projects

@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Hello World!"
+description: "I moved from Sweden to Washington, DC, for an internship at the digital agency Engage. On this site I share what I learn."
 image: /assets/previews/hello-world.jpg
 date:   2014-12-05 21:00:00
 categories: work

@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Build your own Search Engine 101"
+description: "The basic building blocks of a search engine: a search index, tokenization, TF-IDF weights and cosine similarity."
 image: /assets/previews/build-your-own-search-engine-101.jpg
 date:   2015-01-31 12:00:00
 categories: projects

@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Kublet: A review of a failed Kickstarter promise"
+description: "Kublet raised over $150,000 on Kickstarter for a tiny data display. The hardware works fine, but the software was never finished."
 image: /assets/previews/kublet-a-review.jpg
 date:   2025-02-09 19:00:00
 categories: projects

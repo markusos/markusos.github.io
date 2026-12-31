@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Snowball stemming in PHP"
+description: "How to use the PECL Stem package, with Snowball stemmers for many languages, to improve the search index of a PHP search engine."
 image: /assets/previews/snowball-stemming-in-php.jpg
 date:   2015-02-22 17:00:00
 categories: projects

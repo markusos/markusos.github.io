@@ -1,5 +1,5 @@
 #!/bin/bash
-# Make a link preview image and a thumbnail for each post, in Docker.
+# Make a link preview image and a thumbnail for each post, and one preview image for all other pages, in Docker.
 # A post then needs this line in its front matter:
 #   image: /assets/previews/<file name without date and extension>.jpg
 set -euo pipefail

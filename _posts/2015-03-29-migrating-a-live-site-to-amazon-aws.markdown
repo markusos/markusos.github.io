@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Migrating a live site to Amazon AWS"
+description: "The steps to move a live site from one DigitalOcean server to a load-balanced AWS setup with Elastic Beanstalk, RDS and S3."
 image: /assets/previews/migrating-a-live-site-to-amazon-aws.jpg
 date:   2015-03-29 17:00:00
 categories: work

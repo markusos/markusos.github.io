@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Piaule Catskill: A Midweek Escape to the Mountains"
+description: "Two midweek nights at Piaule Catskill, a landscape hotel with cabins in the woods, a quiet spa and a view of the mountains."
 image: /assets/previews/piaule-catskill.jpg
 date:   2026-04-04 19:00:00
 categories: travel

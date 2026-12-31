@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Exploring AI coding tools"
+description: "I gave GitHub Copilot and a local Llama model the Knight's Tour problem to see how much value AI coding tools really provide."
 image: /assets/previews/exploring-ai-coding-tools.jpg
 date:   2025-01-20 23:00:00
 categories: projects

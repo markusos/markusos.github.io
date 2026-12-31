@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Rebuilding the Kublet with Claude Code"
+description: "My three Kublets sat in a drawer. With Claude Code I built new developer tools and more than 20 apps for them in about a week."
 image: /assets/previews/rebuilding-the-kublet-with-claude-code.jpg
 date:   2026-03-27 22:00:00
 categories: projects

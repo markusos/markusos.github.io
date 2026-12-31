@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Escape the City Buzz: A Cozy Catskills Getaway"
+description: "A weekend at Postcard Cabins in the Eastern Catskills, with a hike to Kaaterskill Falls, dinner in Leeds and a stop in Hudson, NY."
 image: /assets/previews/escape-the-city-buzz.jpg
 date:   2025-04-05 19:00:00
 categories: travel

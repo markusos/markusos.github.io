@@ -56,7 +56,16 @@ function thumbnail({ width, height, quality }) {
   return canvas.toDataURL('image/webp', quality).split(',')[1];
 }
 
-const card = ({ title, topic, image }) => `<!DOCTYPE html>
+// The card for all pages that are not posts. _config.yml has its address.
+const SITE_CARD = {
+  slug: 'site-card',
+  title: 'Markus Östberg',
+  topic: 'Principal Data Engineer',
+  site: 'ostberg.dev',
+  image: '/assets/me.jpeg',
+};
+
+const card = ({ title, topic, image, site = 'Markus Östberg · ostberg.dev' }) => `<!DOCTYPE html>
 <style>
   * { box-sizing: border-box; margin: 0; }
   body { display: flex; width: 1200px; height: 630px; background: #fdfdfd; color: #111;
@@ -73,7 +82,7 @@ const card = ({ title, topic, image }) => `<!DOCTYPE html>
 <div class="text">
   <p class="topic">${escape(topic)}</p>
   <h1>${title.split(' ').map((word) => `<span>${escape(word)}</span>`).join(' ')}</h1>
-  <p class="site">Markus Östberg · ostberg.dev</p>
+  <p class="site">${escape(site)}</p>
 </div>
 ${image ? `<div class="panel">${imageTag(image)}</div>` : ''}`;
 
@@ -97,11 +106,13 @@ async function main() {
   });
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-  for (const post of posts) {
-    await page.setContent(card(post), { waitUntil: 'load' });
+  const cards = [...posts, SITE_CARD];
+  for (const item of cards) {
+    await page.setContent(card(item), { waitUntil: 'load' });
     await page.evaluate(() => Promise.all([...document.images].map((image) => image.decode())));
-    const small = await page.evaluate(thumbnail, THUMBNAIL);
-    if (small) fs.writeFileSync(`/thumbnails/${post.slug}.webp`, Buffer.from(small, 'base64'));
+    // Only posts are in the lists, so the card of the site needs no thumbnail.
+    const small = item !== SITE_CARD && await page.evaluate(thumbnail, THUMBNAIL);
+    if (small) fs.writeFileSync(`/thumbnails/${item.slug}.webp`, Buffer.from(small, 'base64'));
     await page.evaluate(() => {
       const images = [...document.images];
       // A canvas shows the first frame of an animation, so each run gives the same card.
@@ -119,11 +130,11 @@ async function main() {
         if (title.offsetHeight <= 330 && title.scrollWidth <= title.clientWidth) break;
       }
     });
-    await page.screenshot({ path: `/previews/${post.slug}.jpg`, type: 'jpeg', quality: 85 });
-    console.log(`assets/previews/${post.slug}.jpg`);
+    await page.screenshot({ path: `/previews/${item.slug}.jpg`, type: 'jpeg', quality: 85 });
+    console.log(`assets/previews/${item.slug}.jpg`);
   }
   await browser.close();
-  deleteOldFiles('/previews', posts.map(({ slug }) => `${slug}.jpg`));
+  deleteOldFiles('/previews', cards.map(({ slug }) => `${slug}.jpg`));
   deleteOldFiles('/thumbnails', posts.filter(({ image }) => image).map(({ slug }) => `${slug}.webp`));
 }
 
