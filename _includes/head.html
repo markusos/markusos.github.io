@@ -42,6 +42,37 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body, { delimiters: [ {left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true} ] });"></script>
   {% endif %}
   <!-- Description, canonical URL, link preview tags and JSON-LD -->
-  {% seo title=false %}
+  {% capture seo %}{% seo title=false %}{% endcapture %}
+  {% if page.collection == "post_tags" %}
+    {% comment %}
+      Jekyll gives each tag page the time of the build as its date, and the plugin then calls the page an article.
+      A tag page is a list, so remove the dates and correct the type.
+    {% endcomment %}
+    {% assign date = page.date | date_to_xmlschema %}
+    {% capture published_tag %}<meta property="article:published_time" content="{{ date }}" />{% endcapture %}
+    {% capture modified_tag %}<meta property="article:modified_time" content="{{ date }}" />{% endcapture %}
+    {% capture modified_json %}"dateModified":"{{ date }}",{% endcapture %}
+    {% capture published_json %}"datePublished":"{{ date }}",{% endcapture %}
+    {% assign seo = seo | remove: published_tag | remove: modified_tag | remove: modified_json | remove: published_json
+      | replace: 'property="og:type" content="article"', 'property="og:type" content="website"' %}
+  {% endif %}
+  {{ seo }}
+  {% comment %}
+    The plugin can write the size and the description of the image too, but it then adds a wrong type to the JSON-LD.
+    _previews/run makes the image of each post in one size, with the title of the post on it. Other pages show the portrait.
+  {% endcomment %}
+  {% if page.image contains "/previews/" %}
+    {% assign image_width = 1200 %}
+    {% assign image_height = 630 %}
+    {% capture image_alt %}Preview card with the title "{{ page.title }}"{% endcapture %}
+  {% else %}
+    {% assign image_width = 638 %}
+    {% assign image_height = 640 %}
+    {% assign image_alt = "Portrait of Markus Östberg" %}
+  {% endif %}
+  <meta property="og:image:width" content="{{ image_width }}">
+  <meta property="og:image:height" content="{{ image_height }}">
+  <meta property="og:image:alt" content="{{ image_alt | escape_once }}">
+  <meta name="twitter:image:alt" content="{{ image_alt | escape_once }}">
   <script defer src="{{ "/assets/js/copy-code.js" | prepend: site.baseurl }}?v={{ version }}"></script>
 </head>
