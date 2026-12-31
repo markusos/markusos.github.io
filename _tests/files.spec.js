@@ -398,7 +398,9 @@ test('only posts are articles in the metadata', () => {
   for (const { url, html } of pages) {
     const isPost = posts.some((post) => post.url === url);
     expect(meta(html, 'og:type'), url).toEqual([isPost ? 'article' : 'website']);
-    expect(meta(html, 'article:published_time').length, url).toBe(isPost ? 1 : 0);
+    for (const name of ['article:published_time', 'article:modified_time']) {
+      expect(meta(html, name).length, `${name} on ${url}`).toBe(isPost ? 1 : 0);
+    }
     const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     expect(data['@type'] === 'BlogPosting', url).toBe(isPost);
     expect('datePublished' in data, url).toBe(isPost);

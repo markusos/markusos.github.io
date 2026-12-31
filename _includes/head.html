@@ -50,9 +50,10 @@
     {% endcomment %}
     {% assign date = page.date | date_to_xmlschema %}
     {% capture published_tag %}<meta property="article:published_time" content="{{ date }}" />{% endcapture %}
+    {% capture modified_tag %}<meta property="article:modified_time" content="{{ date }}" />{% endcapture %}
     {% capture modified_json %}"dateModified":"{{ date }}",{% endcapture %}
     {% capture published_json %}"datePublished":"{{ date }}",{% endcapture %}
-    {% assign seo = seo | remove: published_tag | remove: modified_json | remove: published_json
+    {% assign seo = seo | remove: published_tag | remove: modified_tag | remove: modified_json | remove: published_json
       | replace: 'property="og:type" content="article"', 'property="og:type" content="website"' %}
   {% endif %}
   {{ seo }}
