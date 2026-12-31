@@ -35,7 +35,7 @@ test('a large post image is as wide as the text on each screen', async ({ page }
   }
 });
 
-test('the list of sections in a long post opens and moves to a section',async ({ page }) => {
+test('the list of sections in a long post opens and moves to a section', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(posts.find(({ html }) => html.includes('class="post-contents"')).url);
   const list = page.getByRole('navigation', { name: 'On this page' });
