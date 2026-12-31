@@ -21,3 +21,10 @@ Menu
 
 The links of the menu and the footer are in `_data/navigation.yml`. Each link in the menu needs an icon from `_data/icons.yml`.
 To add an icon, copy its `viewBox` and path from [Font Awesome Free](https://fontawesome.com/search?ic=free) to that file.
+
+License
+-------
+
+The code has the MIT License. You can use it for your own site.
+The text, the photos and the pictures are not part of that license. All rights to them are reserved, so ask me before you use them.
+[LICENSE](LICENSE) has the details, and lists the material from other people.

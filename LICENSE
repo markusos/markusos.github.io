@@ -1,3 +1,26 @@
+This repository contains code and content. They have different licenses.
+
+1. Code: the MIT License below. It applies to all files that are not content,
+   and to the code examples in the posts.
+
+2. Content: Copyright (c) 2014-2026 Markus Östberg. All rights reserved.
+   The MIT License does not apply to it. Ask me before you use it.
+   The content is:
+   - the text of the posts in _posts
+   - the text and the descriptions of the pages, for example about.md,
+     and the texts in _photos and _post_tags
+   - the photos, pictures, diagrams, animations and videos in assets,
+     and the icons of the site in the root folder
+
+3. Material from other people keeps its own license:
+   - The icons in _data/icons.yml are from Font Awesome Free (CC BY 4.0,
+     https://fontawesome.com/license/free).
+   - assets/js/stemmer.js follows an algorithm of the Snowball project. Its
+     license is at the end of this file.
+   - Names, logos and screenshots of other products belong to their owners.
+
+-------------------------------------------------------------------------------
+
 The MIT License (MIT)
 
 Copyright (c) 2014 Markus Östberg
@@ -20,3 +43,36 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+-------------------------------------------------------------------------------
+
+The license of the Snowball project (https://github.com/snowballstem/snowball):
+
+Copyright (c) 2001, Dr Martin Porter
+Copyright (c) 2004,2005, Richard Boulton
+Copyright (c) 2013, Yoshiki Shibukawa
+Copyright (c) 2006-2025, Olly Betts
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+  1. Redistributions of source code must retain the above copyright notice,
+     this list of conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the above copyright notice,
+     this list of conditions and the following disclaimer in the documentation
+     and/or other materials provided with the distribution.
+  3. Neither the name of the Snowball project nor the names of its contributors
+     may be used to endorse or promote products derived from this software
+     without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
