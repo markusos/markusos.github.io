@@ -364,3 +364,46 @@ test('pages have link preview tags', () => {
     }
   }
 });
+
+// The values of all meta tags with this name or property.
+const meta = (html, name) =>
+  [...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)]
+    .filter(([, key]) => key === name)
+    .map(([, , value]) => value);
+
+test('link preview tags give the real size of the image and describe it', async ({ page }) => {
+  const sizes = new Map();
+  for (const { url, html } of pages) {
+    const [image] = meta(html, 'og:image');
+    const { pathname } = new URL(image);
+    if (!sizes.has(pathname)) {
+      const data = fs.readFileSync(`/build${decodeURIComponent(pathname)}`).toString('base64');
+      sizes.set(pathname, await page.evaluate(async (source) => {
+        const picture = new Image();
+        picture.src = source;
+        await picture.decode();
+        return [picture.naturalWidth, picture.naturalHeight];
+      }, `data:image/jpeg;base64,${data}`));
+    }
+    const [width, height] = sizes.get(pathname);
+    expect(meta(html, 'og:image:width'), url).toEqual([String(width)]);
+    expect(meta(html, 'og:image:height'), url).toEqual([String(height)]);
+    const alt = meta(html, 'og:image:alt');
+    expect(alt, url).toEqual([expect.stringMatching(/\S/)]);
+    expect(meta(html, 'twitter:image:alt'), url).toEqual(alt);
+  }
+});
+
+test('only posts are articles in the metadata', () => {
+  for (const { url, html } of pages) {
+    const isPost = posts.some((post) => post.url === url);
+    expect(meta(html, 'og:type'), url).toEqual([isPost ? 'article' : 'website']);
+    expect(meta(html, 'article:published_time').length, url).toBe(isPost ? 1 : 0);
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    expect(data['@type'] === 'BlogPosting', url).toBe(isPost);
+    expect('datePublished' in data, url).toBe(isPost);
+    expect('dateModified' in data, url).toBe(isPost);
+    // The plugin writes an object with a wrong type if the image in the front matter is not a plain address.
+    expect(data.image, url).toBe(meta(html, 'og:image')[0]);
+  }
+});

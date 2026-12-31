@@ -40,7 +40,7 @@ defaults:
   - scope:
       path: ''
     values:
-      image: /assets/me.jpeg
+      image: /assets/me.jpeg # Its size and description are in _includes/head.html
       twitter:
         card: summary # A small card, because the default image is square
   - scope:
@@ -54,3 +54,5 @@ defaults:
       type: post_tags
     values:
       layout: tag
+      seo:
+        type: CollectionPage # Without this, the metadata says that a tag page is a blog post
