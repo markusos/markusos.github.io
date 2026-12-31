@@ -23,6 +23,8 @@ const isRedirect = (document) => /http-equiv="refresh"/.test(document.html);
 const redirects = documents.filter(isRedirect);
 const pages = documents.filter((document) => !isRedirect(document));
 const posts = pages.filter((document) => /\/\d{4}\/\d{2}\/\d{2}\//.test(document.url));
+// The address of a post starts with its category, and the page of that topic has the same start, for example "/travel/".
+const topics = [...new Set(posts.map(({ url }) => `/${url.split('/')[1]}/`))];
 
 // True if the site has a file for this URL.
 function exists(url) {
@@ -38,4 +40,4 @@ function size(url) {
   return fs.statSync(path.join(ROOT, decodeURIComponent(pathname))).size;
 }
 
-module.exports = { ORIGIN, exists, pages, posts, redirects, size };
+module.exports = { ORIGIN, exists, pages, posts, redirects, size, topics };

@@ -15,7 +15,7 @@ description: Search all posts on this site by word, title or tag, or start from 
   <div id="search-suggestions">
     <h2>Topics</h2>
     <ul class="link-list">
-      {% for group in site.data.navigation %}{% if group.title == "Topics" %}{% for link in group.links %}
+      {% for group in site.data.navigation %}{% if group.search %}{% for link in group.links %}
       <li>{% include nav_link link=link %}</li>
       {% endfor %}{% endif %}{% endfor %}
     </ul>

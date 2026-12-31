@@ -1,14 +1,19 @@
 // Checks on the built files. They need no browser.
 const fs = require('fs');
 const { test, expect } = require('@playwright/test');
-const { ORIGIN, exists, pages, posts, redirects, size } = require('./site');
+const { ORIGIN, exists, pages, posts, redirects, size, topics } = require('./site');
 
 test('the build has the expected kinds of pages', () => {
   expect(posts.length).toBeGreaterThan(0);
   expect(redirects.length).toBeGreaterThan(0);
-  for (const url of ['/', '/about/', '/projects/', '/work/', '/travel/', '/photos/', '/tags/', '/search/', '/404.html']) {
+  for (const url of ['/', '/about/', '/photos/', '/tags/', '/search/', '/404.html']) {
     expect(pages.map((page) => page.url)).toContain(url);
   }
+});
+
+test('the category of each post has a page', () => {
+  const missing = topics.filter((topic) => !exists(topic));
+  expect(missing, 'Correct the category in the front matter of the post, or add a page for it').toEqual([]);
 });
 
 test('internal links and files exist', () => {
@@ -177,10 +182,9 @@ test('old technical posts have a note, and other posts do not', () => {
 });
 
 test('each topic page shows its number of posts', () => {
-  for (const topic of ['projects', 'work', 'travel']) {
-    const { html } = pages.find(({ url }) => url === `/${topic}/`);
+  for (const { url, html } of pages.filter((page) => topics.includes(page.url))) {
     const count = (html.match(/class="post-link"/g) || []).length;
-    expect(html, topic).toContain(`<p class="post-note">${count} post${count === 1 ? '' : 's'}</p>`);
+    expect(html, url).toContain(`<p class="post-note">${count} post${count === 1 ? '' : 's'}</p>`);
   }
 });
 
@@ -192,15 +196,33 @@ test('each link in the menu has an icon, and the topics show their number of pos
   for (const link of links) {
     expect(link, 'Add the icon to _data/icons.yml').toMatch(/<svg [^>]*viewBox="[\d ]+"><path d="M[^"]+"/);
   }
-  for (const topic of ['projects', 'work', 'travel']) {
-    const count = posts.filter(({ url }) => url.startsWith(`/${topic}/`)).length;
-    const link = links.find((text) => text.includes(`href="/${topic}/"`));
+  for (const topic of topics) {
+    const count = posts.filter(({ url }) => url.startsWith(topic)).length;
+    const link = links.find((text) => text.includes(`href="${topic}"`));
+    expect(link, `Add ${topic} to _data/navigation.yml`).toBeTruthy();
     expect(link.replace(/<[^>]+>/g, ''), topic).toMatch(new RegExp(`\\s${count} posts?$`));
   }
 });
 
+test('the search page suggests each topic', () => {
+  const { html } = pages.find(({ url }) => url === '/search/');
+  const [, list] = html.match(/<h2>Topics<\/h2>\s*<ul class="link-list">([\s\S]*?)<\/ul>/);
+  for (const topic of topics) {
+    expect(list, 'Set "search: true" on the group in _data/navigation.yml').toContain(`<a href="${topic}">`);
+  }
+});
+
+test('the menu and the footer have the same contact links', () => {
+  // The footer uses the names in _config.yml, and the menu uses _data/navigation.yml.
+  const { html } = pages.find(({ url }) => url === '/');
+  const contacts = (part) => [...part.matchAll(/href="((?:mailto:|https:\/\/)[^"]+)"/g)].map(([, url]) => url).sort();
+  const footer = contacts(html.match(/<footer\b[\s\S]*<\/footer>/)[0]);
+  expect(footer.length).toBeGreaterThan(0);
+  expect(contacts(html.match(/<nav aria-label="Site">[\s\S]*?<\/nav>/)[0])).toEqual(footer);
+});
+
 test('each topic and tag page shows its own description', () => {
-  const lists = pages.filter(({ url }) => /^\/(?:projects|work|travel|tags\/[^/]+)\/$/.test(url));
+  const lists = pages.filter(({ url }) => topics.includes(url) || /^\/tags\/[^/]+\/$/.test(url));
   expect(lists.length).toBeGreaterThan(3);
   const descriptions = lists.map(({ url, html }) => {
     const [, description] = html.match(/<meta name="description" content="([^"]+)"/);

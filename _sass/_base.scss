@@ -53,6 +53,14 @@ figcaption {
 }
 
 /**
+ * Dialogs
+ */
+// A browser without support for dialogs would show the closed menu and the closed photo viewer.
+dialog:not([open]) {
+  display: none;
+}
+
+/**
  * Lists
  */
 ul, ol {

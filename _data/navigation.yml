@@ -1,6 +1,7 @@
 # Links in the side menu and the footer.
 # Internal links start with "/". Set "footer: true" to repeat a group in the footer.
 # Set "footer: false" on a link to leave it out there.
+# Set "search: true" to show a group on the search page, before the visitor types.
 # The side menu shows the "icon" from _data/icons.yml, and the number of posts in the "category".
 # Set "style: icon" on a group to show only the icons, in one line.
 - title: Main
@@ -18,6 +19,7 @@
 
 - title: Topics
   footer: true
+  search: true
   links:
     - title: Projects
       url: /projects/

@@ -17,10 +17,17 @@ fi
 export CHECK_LINKS="all"
 [ $# -eq 0 ] || CHECK_LINKS="some"
 
+# Delete the result of the last run, so that the update cannot save it if this run stops early.
+new="$tests/results/links.json"
+rm -f "$new"
+
+# A broken link also gives an error status, so the update looks for the new file and not at the status.
 status=0
 "$tests/run" --project=links "$@" || status=$?
-if [ -n "$update" ]; then
-  cp "$tests/results/links.json" "$tests/links.json"
+if [ -n "$update" ] && [ -e "$new" ]; then
+  cp "$new" "$tests/links.json"
   echo "Saved the pages in _tests/links.json"
+elif [ -n "$update" ]; then
+  echo "The check did not finish, so _tests/links.json did not change." >&2
 fi
 exit $status

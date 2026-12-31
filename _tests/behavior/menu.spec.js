@@ -69,6 +69,18 @@ test('the menu and the photo viewer get the focus at once when they open', async
   }
 });
 
+test('a browser without dialogs does not show the closed menu and the closed photo viewer', async ({ page }) => {
+  await page.goto('/projects/2025/05/24/five-days-with-jules.html');
+  // A dialog in another namespace is an unknown element, so the browser does not hide it by itself.
+  const displays = await page.locator('dialog').evaluateAll((dialogs) => dialogs.map((dialog) => {
+    const unknown = document.createElementNS('urn:unknown', 'dialog');
+    unknown.append(...dialog.childNodes);
+    dialog.replaceWith(unknown);
+    return getComputedStyle(unknown).display;
+  }));
+  expect(displays).toEqual(['none', 'none']);
+});
+
 test('without JavaScript, the menu button leads to the footer links', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await context.newPage();
