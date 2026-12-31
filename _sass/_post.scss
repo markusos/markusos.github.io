@@ -143,6 +143,12 @@
     padding-bottom: 4px;
   }
 
+  // An image with smaller copies fills the text. Without this rule, its width comes from "sizes",
+  // and Safari can keep the old width after the reader turns the phone.
+  img[srcset] {
+    width: 100%;
+  }
+
   // A heading has more space above than below, so it belongs to the text that follows.
   > h2 {
     margin: 40px 0 12px;

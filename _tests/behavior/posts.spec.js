@@ -7,6 +7,8 @@ const codePost = posts.find((post) => post.html.includes('<pre'));
 
 for (const { name, width, scale, copy } of [
   { name: 'phone', width: 390, scale: 3, copy: 1080 },
+  // The text is 740 px wide here, so the copy of 720 px is too small.
+  { name: 'small tablet', width: 770, scale: 1, copy: 1080 },
   { name: 'desktop', width: 1280, scale: 2, copy: 1400 },
 ]) {
   test(`post images load a copy that fits a ${name}`, async ({ browser, baseURL }) => {
@@ -22,7 +24,18 @@ for (const { name, width, scale, copy } of [
   });
 }
 
-test('the list of sections in a long post opens and moves to a section', async ({ page }) => {
+test('a large post image is as wide as the text on each screen', async ({ page }) => {
+  await page.goto('/travel/2026/12/24/new-paltz-way.html');
+  const image = page.locator('.post-content img').first();
+  // The first two are a phone before and after a turn. The margins of the page change at 800 px.
+  for (const width of [375, 667, 741, 770, 800, 801, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const text = await page.locator('.post-content').boundingBox();
+    await expect.poll(async () => (await image.boundingBox()).width, `at ${width} px`).toBe(text.width);
+  }
+});
+
+test('the list of sections in a long post opens and moves to a section',async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(posts.find(({ html }) => html.includes('class="post-contents"')).url);
   const list = page.getByRole('navigation', { name: 'On this page' });

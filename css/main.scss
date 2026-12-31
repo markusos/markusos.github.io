@@ -93,7 +93,8 @@ $blue-color-dark:   darken($blue-color, 25%);
   --warning-icon:        #e3b341;
 }
 
-// Width of the content area
+// Width of the content area. The text is 680 px wide, and up to 740 px on a screen of $on-laptop or less.
+// If you change this, also change "sizes" in _includes/responsive-images.html and _layouts/photos.html.
 $content-width:     800px;
 $on-palm:           600px;
 $on-laptop:         800px;

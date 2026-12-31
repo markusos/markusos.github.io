@@ -5,7 +5,7 @@
 {%- endcomment -%}
 {%- assign html = include.html -%}
 {%- for image in site.data.images -%}
-  {%- capture attributes %} srcset="{{ image[1] }}" sizes="(max-width: 740px) calc(100vw - 30px), 680px"{% endcapture -%}
+  {%- capture attributes %} srcset="{{ image[1] }}" sizes="(max-width: 800px) calc(100vw - 30px), 680px"{% endcapture -%}
   {%- capture relative %}src="{{ image[0] }}"{% endcapture -%}
   {%- capture absolute %}src="{{ site.url }}{{ image[0] }}"{% endcapture -%}
   {%- assign relative_new = relative | append: attributes -%}
