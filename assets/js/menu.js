@@ -1,12 +1,12 @@
 (function () {
-  var toggle = document.getElementById('menu-toggle');
-  var menu = document.getElementById('side-menu');
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('side-menu');
 
   // Without dialog support, the toggle stays a plain link to the footer links.
   if (!toggle || !menu || typeof menu.showModal !== 'function') return;
 
-  var root = document.documentElement;
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   toggle.setAttribute('role', 'button');
   toggle.setAttribute('aria-haspopup', 'dialog');
@@ -20,7 +20,7 @@
     // The menu has "autofocus", so the browser does not show a focus ring on the close button.
     // Chromium ignores "autofocus" on a dialog and selects the button, so move the focus here too.
     menu.focus();
-    root.classList.add('menu-open');
+    root.classList.add('dialog-open');
     toggle.setAttribute('aria-expanded', 'true');
   }
 
@@ -71,7 +71,7 @@
 
   menu.addEventListener('close', function () {
     menu.classList.remove('closing');
-    root.classList.remove('menu-open');
+    root.classList.remove('dialog-open');
     toggle.setAttribute('aria-expanded', 'false');
   });
 

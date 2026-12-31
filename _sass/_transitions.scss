@@ -11,7 +11,7 @@
   // These two parts stay still, because they look the same on each page.
   // Below an open menu they must fade with the page, or they show on top of the menu.
   // When the theme changes, they get new colors, so they must fade too. See assets/js/theme.js.
-  html:not(.menu-open):not(.theme-fade) {
+  html:not(.dialog-open):not(.theme-fade) {
     body::before { view-transition-name: top-line; }
     .site-header { view-transition-name: site-header; }
   }

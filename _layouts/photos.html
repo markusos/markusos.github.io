@@ -45,13 +45,13 @@ layout: default
     with about two pixels for each point, not three. That is sharp enough here, and the viewer shows a large copy.
   {%- endcomment -%}
   {%- assign columns = 3 -%}
-  {%- assign sizes = "(max-width: 740px) 33vw, 225px" -%}
+  {%- assign sizes = "(max-width: 800px) 33vw, 225px" -%}
   {%- if count == 1 -%}
     {%- assign columns = 1 -%}
-    {%- assign sizes = "(max-width: 480px) 60vw, (max-width: 740px) calc(100vw - 30px), 680px" -%}
+    {%- assign sizes = "(max-width: 480px) 60vw, (max-width: 800px) calc(100vw - 30px), 680px" -%}
   {%- elsif count == 2 or count == 4 -%}
     {%- assign columns = 2 -%}
-    {%- assign sizes = "(max-width: 480px) 37vw, (max-width: 740px) 50vw, 340px" -%}
+    {%- assign sizes = "(max-width: 480px) 37vw, (max-width: 800px) 50vw, 340px" -%}
   {%- endif %}
   <section class="photo-entry">
     <h2>{{ entry.title }}</h2>

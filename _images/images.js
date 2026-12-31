@@ -6,6 +6,7 @@ const { chromium } = require('@playwright/test');
 
 const SITE = '/site';
 // 480 px is for the grid on the Photos page. The text is 680 px wide, so 1400 px is enough for a sharp screen.
+// If you change the largest width, also change MAX_COPY_WIDTH in assets/js/photos.js.
 const WIDTHS = [480, 720, 1080, 1400];
 const MIN_BYTES = 80 * 1024; // The test "large post images have smaller copies" uses the same limit.
 const QUALITY = 0.8;

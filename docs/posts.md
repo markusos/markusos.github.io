@@ -6,7 +6,7 @@ Posts are in `_posts`. For photos, see [photos.md](photos.md). For diagrams, see
 
 1. Add the file `_posts/<date>-<name>.markdown`. Copy the front matter from a new post.
 2. Set one category: `projects`, `work` or `travel`.
-3. If a tag is new, add a file for it to `_post_tags`, with a title and a description. The title must be the same as the tag.
+3. If a tag is new, add a file for it to `_post_tags`, with a title and a description. The title must be the same as the tag. Use one word, because the search makes the address of the tag page from it.
 4. If an image is large, run `_images/run`. See [Large images](#large-images).
 5. Run `_previews/run`, and add the preview image to the front matter. See [Link preview images and thumbnails](#link-preview-images-and-thumbnails).
 6. If the post has links to other sites, run `_tests/links --update`. See [tests.md](tests.md#links-to-other-sites).

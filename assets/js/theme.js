@@ -1,12 +1,12 @@
 (function () {
-  var STORAGE_KEY = 'theme';
-  var root = document.documentElement;
-  var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const STORAGE_KEY = 'theme';
+  const root = document.documentElement;
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-  var choice = readChoice();
+  let choice = readChoice();
 
   function readChoice() {
-    var stored = null;
+    let stored = null;
     try {
       stored = localStorage.getItem(STORAGE_KEY);
     } catch (e) {
@@ -35,15 +35,15 @@
     } else {
       root.removeAttribute('data-theme');
     }
-    var btn = document.getElementById('theme-toggle');
+    const btn = document.getElementById('theme-toggle');
     if (!btn) return;
     btn.setAttribute('aria-label', getEffectiveTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   }
 
   applyTheme();
 
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var fade = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let fade = null;
 
   // Fade the page to the new theme. A browser without support changes it at once.
   // A scrolled page also changes at once, because Safari can show the fade at the wrong position.
@@ -54,7 +54,8 @@
     }
     // With this class, the header fades with the page.
     root.classList.add('theme-fade');
-    var current = fade = document.startViewTransition(applyTheme);
+    const current = document.startViewTransition(applyTheme);
+    fade = current;
     // A quick second click skips the first fade, and the browser reports that here.
     current.ready.catch(function () {});
     current.finished.then(function () {

@@ -13,7 +13,7 @@
   // An image narrower than this, for example a picture of a Kublet app, is two times as large in the viewer.
   const SMALL_WIDTH = 400;
 
-  // _images/run makes no copies wider than this.
+  // _images/images.js makes no copies wider than this.
   const MAX_COPY_WIDTH = 1400;
 
   // Many images in posts have no link. A link makes them work with the keyboard too.
@@ -65,38 +65,52 @@
     if (fullSize && links[index]) fullSize.href = links[index].href;
   }
 
+  // Limit an image or a video to its real width, or let it grow.
+  function setSize(media, realWidth, ratio, canGrow) {
+    if (canGrow) {
+      // Set only the height. The browser finds the width from it, also when _sass/_photos.scss makes the image lower.
+      // The box then fits the picture, so a click beside it closes the viewer.
+      media.style.width = 'auto';
+      media.style.height = `min(${(realWidth * 2) / ratio}px, ${100 / ratio}vw)`;
+    } else if (realWidth) {
+      // With "sizes", the browser stretches the image to the screen. Text in a screenshot is not sharp then.
+      media.style.setProperty('--image-width', `${realWidth}px`);
+    }
+  }
+
   function largeCopy(link) {
     const thumbnail = link.querySelector('img, video');
-    if (thumbnail.tagName === 'VIDEO') return thumbnail.cloneNode();
+    const width = Number(thumbnail.getAttribute('width'));
+    const height = Number(thumbnail.getAttribute('height'));
+    // A photo on the photos page has no "width". Before it loads, use the shape of the screen.
+    const ratio = width / height || thumbnail.naturalWidth / thumbnail.naturalHeight
+      || window.innerWidth / window.innerHeight;
+    // An SVG is sharp at each size.
+    const canGrow = width > 0 && (width < SMALL_WIDTH || link.pathname.endsWith('.svg'));
+
+    if (thumbnail.tagName === 'VIDEO') {
+      const video = thumbnail.cloneNode();
+      setSize(video, width, ratio, canGrow);
+      return video;
+    }
 
     const image = new Image();
     image.loading = 'lazy';
     image.alt = thumbnail.alt;
     image.className = thumbnail.className;
 
-    const width = Number(thumbnail.getAttribute('width'));
-    const height = Number(thumbnail.getAttribute('height'));
-    // A photo on the photos page has no "width". Before it loads, use the shape of the screen.
-    const ratio = width / height || thumbnail.naturalWidth / thumbnail.naturalHeight
-      || window.innerWidth / window.innerHeight;
     const pixels = Math.min(window.innerWidth, window.innerHeight * ratio) * window.devicePixelRatio;
     const largestCopy = Number(thumbnail.srcset.match(/ (\d+)w$/)?.[1]);
-    // Without a "width", a copy below the maximum width shows that the original is not wider.
-    const originalIsWider = width ? width > largestCopy : largestCopy === MAX_COPY_WIDTH;
+    // Without a "width", a largest copy below the maximum width has the width of the original.
+    const realWidth = width || (largestCopy < MAX_COPY_WIDTH ? largestCopy : 0);
+    const originalIsWider = realWidth ? realWidth > largestCopy : largestCopy === MAX_COPY_WIDTH;
     // Show the original file only if it has more pixels than the largest copy and the screen can use them.
     if (largestCopy && !(originalIsWider && pixels > largestCopy)) {
       image.srcset = thumbnail.srcset;
       image.sizes = `min(100vw, ${100 * ratio}vh)`;
     }
     image.src = link.href;
-
-    // An SVG is sharp at each size.
-    const canGrow = width < SMALL_WIDTH || link.pathname.endsWith('.svg');
-    // Set only the height. The browser finds the width from it, also when _sass/_photos.scss makes the image lower.
-    // The box then fits the picture, so a click beside it closes the viewer.
-    if (width && canGrow) image.style.height = `min(${(width * 2) / ratio}px, ${100 / ratio}vw)`;
-    // With "sizes", the browser stretches the image to the screen. Text in a screenshot is not sharp then.
-    else if (width) image.style.setProperty('--image-width', `${width}px`);
+    setSize(image, realWidth, ratio, canGrow);
     return image;
   }
 
@@ -157,7 +171,7 @@
     // The viewer has "autofocus", because the focus ring of the slides is a line around the whole screen.
     // Chromium ignores "autofocus" on a dialog and selects the slides, so move the focus here too.
     viewer.focus();
-    document.documentElement.classList.add('menu-open', 'viewer-open');
+    document.documentElement.classList.add('dialog-open', 'viewer-open');
     show(index, 'instant');
     updateControls();
   });
@@ -181,7 +195,7 @@
     // after the reader opens it again.
     fadeOut?.cancel();
     fadeOut = null;
-    document.documentElement.classList.remove('menu-open', 'viewer-open');
+    document.documentElement.classList.remove('dialog-open', 'viewer-open');
     // A video must not play in the closed viewer.
     slides.replaceChildren();
   });

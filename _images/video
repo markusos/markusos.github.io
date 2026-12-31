@@ -4,6 +4,11 @@
 # The post layout then shows the video in place of the GIF. Keep the GIF, because the feed uses it.
 set -euo pipefail
 
+if [ $# -eq 0 ]; then
+  echo "Usage: _images/video <gif>..." >&2
+  exit 1
+fi
+
 for gif in "$@"; do
   name="${gif%.gif}"
   # H.264 with yuv420p plays in all current browsers. It needs an even width and height.

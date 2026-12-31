@@ -18,11 +18,6 @@
   to { opacity: 0; }
 }
 
-// The photo viewer uses this class too.
-.menu-open {
-  overflow: hidden;
-}
-
 .side-menu {
   position: fixed;
   top: 0;
@@ -52,6 +47,7 @@
     animation: side-menu-fade-in 0.2s ease-out;
   }
 
+  // The script assets/js/menu.js closes the menu after 300 ms at the latest, so these animations must be shorter.
   &.closing {
     animation: side-menu-out 0.15s ease-in forwards;
   }
