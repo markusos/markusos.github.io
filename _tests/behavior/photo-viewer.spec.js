@@ -132,6 +132,8 @@ test.describe('photo viewer', () => {
       // The original has the same width as the largest copy.
       [post, 'robot-jules', 2560, 1440, 2, 'robot-jules-1400.webp'],
       ['/photos/2025/', 'cabin', 2560, 1440, 2, 'cabin-1200.webp'],
+      // This photo has no "width" on the page, but its largest copy has the maximum width, so the original can be wider.
+      ['/photos/2025/', 'photos/new-york-boat-tour-1', 2560, 1440, 2, 'new-york-boat-tour-1.jpg'],
     ]) {
       const context = await browser.newContext({ baseURL, viewport: { width, height }, deviceScaleFactor });
       const page = await context.newPage();
@@ -209,12 +211,37 @@ test.describe('photo viewer', () => {
     }
   });
 
+  test('does not show a photo of the photos page larger than its real size', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1200 });
+    await page.goto(pages.find(({ url, html }) => url.startsWith('/photos/') && html.includes('/bear-mountain-2.jpg')).url);
+    await page.locator('.photo-grid a[href$="bear-mountain-2.jpg"]').evaluate((link) => link.click());
+    const image = page.locator('.photo-viewer img[src$="bear-mountain-2.jpg"]');
+    await expect.poll(async () => Math.round((await image.boundingBox()).width)).toBe(880);
+  });
+
   test('shows a small image at two times its size', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(posts.find((post) => post.html.includes('class="app-grid"')).url);
     await page.locator('.app-grid a').first().click();
     const image = page.locator('.photo-viewer img[src$="stock.gif"]');
     await expect.poll(async () => (await image.boundingBox()).width).toBe(480);
+  });
+
+  test('shows a small video at two times its size, like the images beside it', async ({ page }) => {
+    // This browser may not have the video format, so do not let the page change the video.
+    await page.addInitScript(() => { HTMLMediaElement.prototype.play = () => Promise.resolve(); });
+    await page.goto(posts.find((post) => post.html.includes('class="app-grid"')).url);
+    const video = page.locator('.photo-viewer video[src$="badgers.mp4"]');
+    for (const [width, shown] of [[1280, 480], [390, 390]]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.locator('.app-grid a[href$="badgers.mp4"]').click();
+      await expect.poll(async () => {
+        const box = await video.boundingBox();
+        return [box.width, box.height].map(Math.round);
+      }).toEqual([shown, shown]);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#photo-viewer')).toBeHidden();
+    }
   });
 
   test('shows an SVG larger than in the post', async ({ page }) => {
