@@ -19,7 +19,7 @@ The client site has a couple of thousand unique visitors a month. The main reaso
 
 The figure below shows how the infrastructure is set up in the new AWS environment.
 
-![Diagram of the website on AWS: it connects to an S3 bucket and to a load balancer with two app servers in Elastic Beanstalk, which share an RDS database with a worker server]({{site.url}}/assets/AWS_setup.png){: .center-image .diagram width="565" height="678" loading="lazy" }
+![Diagram of the website on AWS: it connects to an S3 bucket and to a load balancer with two app servers in Elastic Beanstalk, which share an RDS database with a worker server]({{site.url}}/assets/aws-setup.svg){: .center-image width="600" height="640" loading="lazy" }
 
 The setup consists of an Elastic Beanstalk setup with two app server web nodes behind a load balancer. They use an AWS RDS Multi-AZ instance for database storage and an AWS S3 bucket for website assets like images and other documents. We also have a separate AWS EC2 instance as a worker server to handle Cron jobs and queuing tasks for the site.
 

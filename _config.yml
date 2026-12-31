@@ -16,6 +16,9 @@ exclude: # This list replaces the default lists of Jekyll and GitHub Pages, so t
   - Gemfile
   - Gemfile.lock
   - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - docs
 markdown: kramdown
 kramdown:
   syntax_highlighter: rouge

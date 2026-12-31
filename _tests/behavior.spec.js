@@ -381,10 +381,10 @@ test.describe('photo viewer', () => {
   test('keeps a long description away from the link to the file', async ({ page }) => {
     for (const viewport of [{ width: 320, height: 640 }, { width: 1280, height: 720 }]) {
       await page.setViewportSize(viewport);
-      await page.goto(posts.find(({ html }) => html.includes('/assets/AWS_setup.png')).url);
-      await page.locator('.post-content a:has(> .diagram)').evaluate((link) => link.click());
+      await page.goto(posts.find(({ html }) => html.includes('/assets/aws-setup.svg')).url);
+      await page.locator('.post-content a[href$="aws-setup.svg"]').evaluate((link) => link.click());
       const box = (selector) => page.locator(selector).last().boundingBox();
-      await expect.poll(async () => (await box('.photo-viewer .diagram')).height).toBeGreaterThan(200);
+      await expect.poll(async () => (await box('.photo-viewer img[src$="aws-setup.svg"]')).height).toBeGreaterThan(200);
       const caption = await box('.photo-viewer figcaption');
       const link = await box('.photo-full-size');
       expect(caption.y + caption.height).toBeLessThanOrEqual(link.y);
@@ -393,9 +393,9 @@ test.describe('photo viewer', () => {
 
   test('shows a usable image on a very low screen, and the slide scrolls to the end of the description', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 256 });
-    for (const url of [photoPage.url, posts.find(({ html }) => html.includes('/assets/AWS_setup.png')).url]) {
+    for (const url of [photoPage.url, posts.find(({ html }) => html.includes('/assets/aws-setup.svg')).url]) {
       await page.goto(url);
-      await page.locator('.photo-grid a, .post-content a:has(> .diagram)').first().evaluate((link) => link.click());
+      await page.locator('.photo-grid a, .post-content a[href$="aws-setup.svg"]').first().evaluate((link) => link.click());
       const slide = page.locator('.photo-viewer figure').nth(url === photoPage.url ? 0 : 1);
       await expect.poll(async () => (await slide.locator('img').boundingBox()).height).toBeGreaterThanOrEqual(136);
       expect((await slide.locator('img').boundingBox()).y).toBeGreaterThanOrEqual(0);
@@ -414,14 +414,13 @@ test.describe('photo viewer', () => {
     }
   });
 
-  test('shows a diagram at its real size, with space around it', async ({ page }) => {
-    for (const [width, shown] of [[1280, 565], [390, 366]]) {
+  test('does not show a photo larger than its real size', async ({ page }) => {
+    for (const [width, shown] of [[1280, 500], [390, 390]]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(posts.find(({ html }) => html.includes('/assets/AWS_setup.png')).url);
-      await page.locator('.post-content .diagram').evaluate((image) => image.parentElement.click());
-      const diagram = page.locator('.photo-viewer .diagram');
-      await expect(diagram).toHaveCSS('padding', '12px');
-      await expect.poll(async () => Math.round((await diagram.boundingBox()).width) - 24).toBe(shown);
+      await page.goto(posts.find(({ html }) => html.includes('/assets/phpworld.jpg')).url);
+      await page.locator('.post-content a[href$="phpworld.jpg"]').evaluate((link) => link.click());
+      const image = page.locator('.photo-viewer img[alt]').first();
+      await expect.poll(async () => Math.round((await image.boundingBox()).width)).toBe(shown);
     }
   });
 
@@ -561,17 +560,6 @@ test.describe('photo viewer', () => {
     await expect(page.locator('.wrapper')).toHaveCSS('filter', 'blur(12px)');
     await page.keyboard.press('Escape');
     await expect(viewer).toBeHidden();
-  });
-
-  test('shows a diagram in dark colors in the dark theme', async ({ page }) => {
-    for (const [colorScheme, filter] of [['light', 'none'], ['dark', 'invert(1) hue-rotate(180deg)']]) {
-      await page.emulateMedia({ colorScheme });
-      await page.goto(posts.find(({ html }) => html.includes('/assets/AWS_setup.png')).url);
-      const diagram = page.locator('.post-content .diagram');
-      await expect(diagram).toHaveCSS('filter', filter);
-      await diagram.evaluate((image) => image.parentElement.click());
-      await expect(page.locator('.photo-viewer .diagram')).toHaveCSS('filter', filter);
-    }
   });
 
   test('is not in a post without images', async () => {

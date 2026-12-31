@@ -152,12 +152,6 @@
     background-color: var(--background-color);
   }
 
-  // A diagram needs some space between its lines and its edge. The space does not make the diagram smaller.
-  .diagram {
-    max-width: min(100%, calc(var(--image-width, 100%) + 24px));
-    padding: 12px;
-  }
-
   .photo-full-size {
     position: absolute;
     bottom: 12px;
