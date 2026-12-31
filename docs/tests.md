@@ -15,7 +15,7 @@ Screenshots of failed tests are in `_tests/results`.
 |---|---|
 | `_tests/files.spec.js` | The files of the built site, for example links, images and descriptions |
 | `_tests/pages.spec.js` | Each page in Chromium, with the accessibility checks |
-| `_tests/behavior.spec.js` | What visitors can do, in each browser |
+| `_tests/behavior/*.spec.js` | What visitors can do, in each browser. Each file has one topic, for example the menu or the search |
 | `_tests/links.spec.js` | Links to other sites, only with `_tests/links` |
 
 ## Accessibility

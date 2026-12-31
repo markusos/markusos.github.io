@@ -13,7 +13,7 @@ module.exports = defineConfig({
     { name: 'pages', testMatch: 'pages.spec.js', use: { browserName: 'chromium' } },
     ...['chromium', 'firefox', 'webkit'].map((browserName) => ({
       name: browserName,
-      testMatch: 'behavior.spec.js',
+      testMatch: 'behavior/*.spec.js',
       use: { browserName },
     })),
     // Other sites can be slow or offline, so a normal test run does not depend on them.
