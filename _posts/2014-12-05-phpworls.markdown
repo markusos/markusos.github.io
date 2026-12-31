@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "PHP[World]"
+description: "Notes from the PHP[World] conference in Washington, DC, and a dinner with Taylor Otwell, the creator of the Laravel framework."
 image: /assets/previews/phpworls.jpg
 date:   2014-12-05 23:00:00
 categories: work

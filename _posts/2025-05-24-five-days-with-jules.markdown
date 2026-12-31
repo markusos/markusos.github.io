@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "5 days with Jules: Evaluating Google's AI coding assistant"
+description: "I tried Jules, Google's AI coding agent, for five days. It has a lot of potential, but tasks could take hours and its tools often timed out."
 image: /assets/previews/five-days-with-jules.jpg
 date:   2025-05-24 12:00:00
 categories: projects

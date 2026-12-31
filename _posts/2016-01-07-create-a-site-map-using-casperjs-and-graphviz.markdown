@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Create a site map using CasperJS and Graphviz"
+description: "How to crawl a website with a CasperJS script and draw its structure as a visual site map with Graphviz."
 image: /assets/previews/create-a-site-map-using-casperjs-and-graphviz.jpg
 date:   2016-01-07 22:30:00
 categories: projects

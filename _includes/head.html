@@ -55,23 +55,23 @@
     {% capture published_json %}"datePublished":"{{ date }}",{% endcapture %}
     {% assign seo = seo | remove: published_tag | remove: modified_tag | remove: modified_json | remove: published_json
       | replace: 'property="og:type" content="article"', 'property="og:type" content="website"' %}
+    {% comment %} A shared link shows the title alone, so "AI" needs the same start as in the title of the page. {% endcomment %}
+    {% assign seo = seo | replace: 'property="og:title" content="', 'property="og:title" content="Posts tagged '
+      | replace: 'name="twitter:title" content="', 'name="twitter:title" content="Posts tagged '
+      | replace: '"headline":"', '"headline":"Posts tagged ' %}
   {% endif %}
   {{ seo }}
   {% comment %}
     The plugin can write the size and the description of the image too, but it then adds a wrong type to the JSON-LD.
-    _previews/run makes the image of each post in one size, with the title of the post on it. Other pages show the portrait.
+    _previews/run makes all images in this size. The image of a post shows its title, and all other pages have the same image.
   {% endcomment %}
-  {% if page.image contains "/previews/" %}
-    {% assign image_width = 1200 %}
-    {% assign image_height = 630 %}
+  {% if page.collection == "posts" %}
     {% capture image_alt %}Preview card with the title "{{ page.title }}"{% endcapture %}
   {% else %}
-    {% assign image_width = 638 %}
-    {% assign image_height = 640 %}
-    {% assign image_alt = "Portrait of Markus Östberg" %}
+    {% assign image_alt = "Portrait of Markus Östberg, Principal Data Engineer" %}
   {% endif %}
-  <meta property="og:image:width" content="{{ image_width }}">
-  <meta property="og:image:height" content="{{ image_height }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ image_alt | escape_once }}">
   <meta name="twitter:image:alt" content="{{ image_alt | escape_once }}">
   <script defer src="{{ "/assets/js/copy-code.js" | prepend: site.baseurl }}?v={{ version }}"></script>

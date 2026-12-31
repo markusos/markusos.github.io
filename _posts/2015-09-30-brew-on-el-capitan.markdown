@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Brew after updating to El Capitan"
+description: "How to get Brew running again after the update to OS X El Capitan, with fixes for the permission and C compiler errors I ran into."
 image: /assets/previews/brew-on-el-capitan.jpg
 date:   2015-09-30 22:30:00
 categories: projects

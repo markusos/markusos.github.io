@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Continuous integration with Travis CI"
+description: "How to set up Travis CI for a GitHub repository, so that your test suite runs each time you push new changes."
 image: /assets/previews/continuous-integration-with-travis-ci.jpg
 date:   2015-04-02 17:00:00
 categories: projects

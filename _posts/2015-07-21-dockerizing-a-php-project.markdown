@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Dockerizing a PHP project - A short introduction"
+description: "How I moved my PHP search engine project into Docker containers with a Dockerfile, Boot2Docker and Docker-Compose."
 image: /assets/previews/dockerizing-a-php-project.jpg
 date:   2015-07-21 22:30:00
 categories: projects

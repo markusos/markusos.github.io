@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Safari Turned My Light Theme Dark"
+description: "Adaptive Dark Mode in Safari 27.3 made my light theme dark, and my theme switch looked broken. The fix is one line of CSS."
 image: /assets/previews/safari-adaptive-dark-mode.jpg
 date:   2026-12-27 12:00:00
 categories: projects

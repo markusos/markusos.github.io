@@ -256,7 +256,8 @@ test('each post has its own preview image', () => {
     const image = html.match(/property="og:image" content="([^"]+)"/)[1];
     expect(image, `Run _previews/run and set "image" in the front matter of ${url}`).toContain('/assets/previews/');
     expect(exists(image), `${url} -> ${image}`).toBe(true);
-    expect(html, url).toContain('name="twitter:card" content="summary_large_image"');
+    // A post without "image" gets the card of the site.
+    expect(image, `Run _previews/run and set "image" in the front matter of ${url}`).not.toContain('/site-card.jpg');
     return image;
   });
   expect(new Set(images).size).toBe(posts.length);
@@ -359,6 +360,7 @@ test('pages have link preview tags', () => {
   for (const { url, html } of pages) {
     // The site has no Twitter account.
     expect(html, url).not.toContain('twitter:site');
+    expect(html, url).toContain('name="twitter:card" content="summary_large_image"');
     for (const property of ['og:title', 'og:description', 'og:image']) {
       expect(html, `${property} on ${url}`).toMatch(new RegExp(`property="${property}" content="[^"]+"`));
     }
@@ -370,6 +372,8 @@ const meta = (html, name) =>
   [...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)]
     .filter(([, key]) => key === name)
     .map(([, , value]) => value);
+
+const jsonLd = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 
 test('link preview tags give the real size of the image and describe it', async ({ page }) => {
   const sizes = new Map();
@@ -394,6 +398,26 @@ test('link preview tags give the real size of the image and describe it', async 
   }
 });
 
+test('descriptions are short enough for search results', () => {
+  // Without a description, a post uses its complete first paragraph.
+  const long = pages.map(({ url, html }) => {
+    const [, text] = html.match(/<meta name="description" content="([^"]*)"/);
+    return [url, text.replace(/&#?\w+;/g, '_').length];
+  }).filter(([, length]) => length > 160);
+  expect(long, 'Set a "description" of at most 160 characters in the front matter').toEqual([]);
+});
+
+test('the titles of tag pages make sense in a link preview', () => {
+  const tags = pages.filter(({ url }) => /^\/tags\/./.test(url));
+  expect(tags.length).toBeGreaterThan(0);
+  for (const { url, html } of tags) {
+    const [, name] = html.match(/<title>(Posts tagged [^<|]+) \| /);
+    expect(meta(html, 'og:title'), url).toEqual([name]);
+    expect(meta(html, 'twitter:title'), url).toEqual([name]);
+    expect(jsonLd(html).headline, url).toBe(name);
+  }
+});
+
 test('only posts are articles in the metadata', () => {
   for (const { url, html } of pages) {
     const isPost = posts.some((post) => post.url === url);
@@ -401,7 +425,7 @@ test('only posts are articles in the metadata', () => {
     for (const name of ['article:published_time', 'article:modified_time']) {
       expect(meta(html, name).length, `${name} on ${url}`).toBe(isPost ? 1 : 0);
     }
-    const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const data = jsonLd(html);
     expect(data['@type'] === 'BlogPosting', url).toBe(isPost);
     expect('datePublished' in data, url).toBe(isPost);
     expect('dateModified' in data, url).toBe(isPost);

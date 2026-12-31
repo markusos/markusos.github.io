@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "1000 Tweets per Week"
+description: "How to post thousands of tweets in a week with a Beanstalkd work queue, the Laravel framework and a PHP library for the Twitter API."
 image: /assets/previews/1000-tweets-per-week.jpg
 date:   2014-12-06 12:00:00
 categories: work

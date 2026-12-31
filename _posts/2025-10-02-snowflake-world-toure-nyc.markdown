@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Snowflake World Tour NYC: Beyond the Warehouse and into AI"
+description: "Notes from the Snowflake World Tour in New York: Cortex Agents, Snowflake Postgres, the Horizon Catalog and a lot of AI."
 image: /assets/previews/snowflake-world-toure-nyc.jpg
 date:   2025-10-02 23:00:00
 categories: work

@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Content Recommendation on GitHub Pages with TF-IDF"
+description: "How to add related posts to a GitHub Pages blog with TF-IDF and cosine similarity, using the search index the site already has."
 image: /assets/previews/related-posts-with-tfidf.jpg
 date:   2026-04-07 12:00:00
 categories: projects

@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Decoding the City's Pulse: Analyzing NYC 311 Data with LLMs"
+description: "How I used a local LLM and DuckDB to categorize 3.5 million NYC 311 service requests, without API costs or rate limits."
 image: /assets/previews/decoding-the-citys-pulse.jpg
 date:   2025-06-14 21:00:00
 categories: projects

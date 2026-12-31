@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Snowflake Key-Pair Authentication migration"
+description: "How to generate a key pair and switch from passwords to Key-Pair Authentication in Snowflake."
 image: /assets/previews/snowflake-key-pair-authentication.jpg
 date:   2025-01-25 00:00:00
 categories: projects

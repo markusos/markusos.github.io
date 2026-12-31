@@ -40,15 +40,9 @@ defaults:
   - scope:
       path: ''
     values:
-      image: /assets/me.jpeg # Its size and description are in _includes/head.html
+      image: /assets/previews/site-card.jpg
       twitter:
-        card: summary # A small card, because the default image is square
-  - scope:
-      path: ''
-      type: posts
-    values:
-      twitter:
-        card: summary_large_image # The preview images of posts are wide
+        card: summary_large_image # The preview images are wide
   - scope:
       path: ''
       type: post_tags

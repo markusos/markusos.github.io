@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "How to build a Web scraper with DOM parsing in 10 minutes"
+description: "No API? How to build a simple Web scraper in PHP with Guzzle, the DOM parser and XPath."
 image: /assets/previews/how-to-build-a-web-scraper.jpg
 date:   2015-08-25 22:30:00
 categories: projects

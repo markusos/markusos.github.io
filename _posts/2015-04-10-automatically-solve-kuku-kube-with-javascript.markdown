@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Automatically solve Kuku-Kube with JavaScript"
+description: "A small JavaScript script that plays the color puzzle game Kuku-Kube. It finds the one square with a different color and clicks on it."
 image: /assets/previews/automatically-solve-kuku-kube-with-javascript.jpg
 date:   2015-04-10 23:59:00
 categories: projects

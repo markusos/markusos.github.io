@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "MongoDB.local NYC: Embracing the AI Era with New Tools"
+description: "Notes from MongoDB.local NYC: a preview of vector search in the Community Edition, new Voyage AI models and persistent memory for AI agents."
 image: /assets/previews/mongodb-local-nyc.jpg
 date:   2025-09-17 23:00:00
 categories: work

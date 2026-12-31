@@ -5,7 +5,7 @@ Posts are in `_posts`. For photos, see [photos.md](photos.md). For diagrams, see
 ## Add a post
 
 1. Add the file `_posts/<date>-<name>.markdown`. Copy the front matter from a new post.
-2. Set one category: `projects`, `work` or `travel`.
+2. Set one category: `projects`, `work` or `travel`. Write a `description` of at most 160 characters for search results and shared links. The page does not show it.
 3. If a tag is new, add a file for it to `_post_tags`, with a title and a description. The title must be the same as the tag. Use one word, because the search makes the address of the tag page from it.
 4. If an image is large, run `_images/run`. See [Large images](#large-images).
 5. Run `_previews/run`, and add the preview image to the front matter. See [Link preview images and thumbnails](#link-preview-images-and-thumbnails).
@@ -70,3 +70,5 @@ Then add the preview image to the front matter of the post. The lists find the t
 Both show the first PNG, GIF or JPEG image of the post. To use another image, add its address before you run the script:
 
     preview_photo: /assets/<photo>.jpg
+
+All pages that are not posts share `assets/previews/site-card.jpg`. Its text and its portrait are in `SITE_CARD` in `_previews/previews.js`. Run `_previews/run` after you change them.
