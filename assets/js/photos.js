@@ -157,7 +157,7 @@
     // The viewer has "autofocus", because the focus ring of the slides is a line around the whole screen.
     // Chromium ignores "autofocus" on a dialog and selects the slides, so move the focus here too.
     viewer.focus();
-    document.documentElement.classList.add('menu-open', 'viewer-open');
+    document.documentElement.classList.add('dialog-open', 'viewer-open');
     show(index, 'instant');
     updateControls();
   });
@@ -181,7 +181,7 @@
     // after the reader opens it again.
     fadeOut?.cancel();
     fadeOut = null;
-    document.documentElement.classList.remove('menu-open', 'viewer-open');
+    document.documentElement.classList.remove('dialog-open', 'viewer-open');
     // A video must not play in the closed viewer.
     slides.replaceChildren();
   });
