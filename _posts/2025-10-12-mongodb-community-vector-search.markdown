@@ -224,7 +224,7 @@ Text search is faster than vector search and more predictable. If you know the e
 
 The really cool part is combining both approaches. You run a vector search and a text search, then merge the results using something called Reciprocal Rank Fusion (RRF). It's a way of saying "if a document shows up high in both result sets, it's probably really relevant."
 
-![Diagram of the hybrid search: LM Studio makes an embedding of the search query for the vector search in MongoDB, and the text search in MongoDB uses the query itself. Reciprocal Rank Fusion merges both results into the final results]({{site.url}}/assets/hybrid-search.svg){: .center-image width="600" height="612" loading="lazy" }
+![Diagram of the hybrid search: LM Studio makes an embedding of the search query for the vector search in MongoDB, and the text search in MongoDB uses the query itself. Both searches go to mongod, which stores the data and is connected to mongot with the search indexes. Reciprocal Rank Fusion merges both results into the final results]({{site.url}}/assets/hybrid-search.svg){: .center-image width="600" height="844" loading="lazy" }
 
 Here's the basic idea:
 
