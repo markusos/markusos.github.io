@@ -46,6 +46,8 @@ $$
 \text{sim}(A, B) = \frac{A \centerdot B}{\|A\| \|B\|}
 $$
 
+![Diagram of three posts as arrows, with the words search and engine as the axes. The angle between this post and post 1 is smaller than the angle between this post and post 2, so post 1 is more related to it]({{site.url}}/assets/cosine-similarity-posts.svg){: .center-image width="700" height="480" loading="lazy" }
+
 Posts that share rare vocabulary score close to 1. Posts with nothing in common score close to 0. Because IDF already down-weights common terms, shared boilerplate does not inflate the score.
 
 ## Reusing the Search Index

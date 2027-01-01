@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="844" viewBox="0 0 600 844" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#fff">
+  <!-- The background is transparent. All text is on a filled shape, and the lines have a middle tone,
+       so the diagram works on a light and on a dark page. -->
+  <title>Hybrid search with MongoDB</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f94c0"/>
+    </marker>
+  </defs>
+
+  <rect x="200" y="2" width="200" height="52" rx="10" fill="#1976ad"/>
+  <text x="300" y="35">Search query</text>
+
+  <rect x="50" y="110" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="150" y="143">LM Studio</text>
+  <text x="150" y="166">Embedding</text>
+
+  <rect x="20" y="226" width="560" height="384" rx="18" fill="#1f3b57" stroke="#5f94c0" stroke-width="2"/>
+  <text x="300" y="258">MongoDB</text>
+
+  <rect x="50" y="280" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="150" y="313">Vector search</text>
+  <text x="150" y="336" font-size="17">$vectorSearch</text>
+
+  <rect x="350" y="280" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="450" y="313">Text search</text>
+  <text x="450" y="336" font-size="17">$search</text>
+
+  <rect x="50" y="396" width="500" height="76" rx="10" fill="#1976ad"/>
+  <text x="300" y="429">mongod</text>
+  <text x="300" y="452" font-size="17">Stores the data</text>
+
+  <rect x="190" y="512" width="220" height="76" rx="10" fill="#1976ad"/>
+  <text x="300" y="545">mongot</text>
+  <text x="300" y="568" font-size="17">Search indexes</text>
+
+  <rect x="190" y="662" width="220" height="76" rx="10" fill="#1976ad"/>
+  <text x="300" y="695">Reciprocal Rank</text>
+  <text x="300" y="718">Fusion</text>
+
+  <rect x="200" y="790" width="200" height="52" rx="10" fill="#1976ad"/>
+  <text x="300" y="823">Final results</text>
+
+  <g fill="none" stroke="#5f94c0" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M200 28H150V108"/>
+    <path d="M400 28H450V278"/>
+    <path d="M150 186V278"/>
+    <path d="M150 356V394"/>
+    <path d="M450 356V394"/>
+    <path d="M300 474V510" marker-start="url(#arrow)"/>
+    <path d="M120 472V700H188"/>
+    <path d="M480 472V700H412"/>
+    <path d="M300 738V788"/>
+  </g>
+</svg>

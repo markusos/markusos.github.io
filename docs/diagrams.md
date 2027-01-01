@@ -6,6 +6,9 @@ A diagram is an SVG file in `assets`. The diagrams are written by hand as SVG co
 |---|---|
 | `assets/aws-setup.svg` | A high diagram with a box, a group, a cylinder, a cloud and arrows |
 | `assets/mcp.svg` | A wide diagram with a logo and a label on a line |
+| `assets/oauth-flow.svg` | Steps in order between several systems |
+| `assets/hybrid-search.svg` | A flow that divides and joins again |
+| `assets/cosine-similarity.svg` | A drawing with axes and angles. `assets/cosine-similarity-posts.svg` is the same drawing with other labels |
 
 The site map is different. See [Site map](#site-map).
 

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="590" viewBox="0 0 720 590" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#fff">
+  <!-- The background is transparent. All text is on a filled shape, and the lines have a middle tone,
+       so the diagram works on a light and on a dark page. -->
+  <title>The OAuth login with Basecamp</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f94c0"/>
+    </marker>
+  </defs>
+
+  <path d="M100 54V588M360 54V588M620 54V588" stroke="#5f94c0" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <rect x="15" y="2" width="170" height="52" rx="10" fill="#1976ad"/>
+  <text x="100" y="35">Browser</text>
+  <rect x="275" y="2" width="170" height="52" rx="10" fill="#1976ad"/>
+  <text x="360" y="35">Laravel app</text>
+  <rect x="535" y="2" width="170" height="52" rx="10" fill="#1976ad"/>
+  <text x="620" y="35">Basecamp</text>
+
+  <!-- The labels cover the middle of the arrows, so draw the arrows first. -->
+  <g fill="none" stroke="#5f94c0" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M102 100H357"/>
+    <path d="M358 156H103"/>
+    <path d="M102 212H617"/>
+    <path d="M618 268H103"/>
+    <path d="M102 324H357"/>
+    <path d="M362 436H617"/>
+    <path d="M618 492H363"/>
+    <path d="M364 548H617" marker-start="url(#arrow)"/>
+  </g>
+
+  <g fill="#1f3b57">
+    <rect x="132" y="84" width="196" height="32" rx="16"/>
+    <rect x="132" y="140" width="196" height="32" rx="16"/>
+    <rect x="220" y="196" width="280" height="32" rx="16"/>
+    <rect x="205" y="252" width="310" height="32" rx="16"/>
+    <rect x="132" y="308" width="196" height="32" rx="16"/>
+    <rect x="392" y="420" width="196" height="32" rx="16"/>
+    <rect x="392" y="476" width="196" height="32" rx="16"/>
+    <rect x="392" y="532" width="196" height="32" rx="16"/>
+  </g>
+  <rect x="265" y="358" width="190" height="44" rx="10" fill="#1976ad"/>
+
+  <g font-size="17">
+    <text x="230" y="106">1. /oauth/register</text>
+    <text x="230" y="162">2. Redirect + state</text>
+    <text x="360" y="218">3. Log in and allow access</text>
+    <text x="360" y="274">4. Redirect with code + state</text>
+    <text x="230" y="330">5. /oauth/callback</text>
+    <text x="360" y="386">6. Check state</text>
+    <text x="490" y="442">7. Send code</text>
+    <text x="490" y="498">8. Access token</text>
+    <text x="490" y="554">9. Get user details</text>
+  </g>
+</svg>

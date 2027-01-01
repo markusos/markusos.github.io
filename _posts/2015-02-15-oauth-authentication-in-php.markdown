@@ -104,6 +104,8 @@ class BasecampOAuthProvider extends AbstractProvider {
 
 Now we need to set up the routes to handle the OAuth requests and response.
 
+![Diagram of the OAuth login: the browser opens the register route of the Laravel app, which redirects it to Basecamp with a state. The user logs in at Basecamp, and the browser returns to the callback route with a code and the state. The app checks the state, sends the code to Basecamp, gets an access token and uses it to get the user details]({{site.url}}/assets/oauth-flow.svg){: .center-image width="720" height="590" loading="lazy" }
+
 Using Laravel the controller functions would look something like this:
 
 {% highlight php %}
