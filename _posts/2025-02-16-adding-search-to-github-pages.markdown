@@ -32,6 +32,8 @@ While third-party search solutions are available, client-side search offers some
 
 To minimize the processing burden on the client's browser and ensure a responsive search experience, we'll pre-process the blog content and generate a search index. This crucial step happens during the Jekyll build process. 
 
+![Diagram of the search: during the Jekyll build, the blog posts are cleaned up with the stop words and the split characters, and the words are counted for the file search_index.json. In the browser, search.js loads this index, scores the posts for the search input with TF-IDF and shows the top 10 results]({{site.url}}/assets/client-side-search.svg){: .center-image width="600" height="746" loading="lazy" }
+
 The search index will take the form of a JSON array, where each element represents a blog post. Each post entry will contain the title, a collection of keywords and their frequencies within the post, the URL of the post, and a short, descriptive excerpt. This structure allows us to quickly search for terms and retrieve relevant information.
 
 ```json

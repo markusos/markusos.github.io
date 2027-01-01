@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="638" viewBox="0 0 600 638" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#fff">
+  <!-- The background is transparent. All text is on a filled shape, and the lines have a middle tone,
+       so the diagram works on a light and on a dark page. -->
+  <title>Categories for the 311 requests from DuckDB and a local LLM</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f94c0"/>
+    </marker>
+  </defs>
+
+  <rect x="55" y="2" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="155" y="35">311 requests</text>
+  <text x="155" y="58">3.5 million</text>
+
+  <rect x="345" y="2" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="445" y="35">Categories</text>
+  <text x="445" y="58" font-size="17">categories.json</text>
+
+  <rect x="20" y="118" width="560" height="266" rx="18" fill="#1f3b57" stroke="#5f94c0" stroke-width="2"/>
+  <text x="300" y="150">DuckDB</text>
+
+  <rect x="40" y="170" width="230" height="76" rx="10" fill="#1976ad"/>
+  <text x="155" y="203">Unique combinations</text>
+  <text x="155" y="226">~1,200</text>
+
+  <rect x="110" y="286" width="380" height="76" rx="10" fill="#1976ad"/>
+  <text x="300" y="319">prompt() function</text>
+  <text x="300" y="342" font-size="17">One call for each combination</text>
+
+  <rect x="200" y="434" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="300" y="467">LM Studio</text>
+  <text x="300" y="490" font-size="17">gemma-3-27b-it</text>
+
+  <rect x="200" y="560" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="300" y="593">Categorized data</text>
+  <text x="300" y="616" font-size="17">CSV file</text>
+
+  <g fill="none" stroke="#5f94c0" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M155 78V168"/>
+    <path d="M445 78V284"/>
+    <path d="M155 246V284"/>
+    <path d="M300 364V432" marker-start="url(#arrow)"/>
+    <path d="M155 385V598H198"/>
+  </g>
+</svg>
