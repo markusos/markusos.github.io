@@ -14,7 +14,7 @@
     <path d="M90 430H680"/>
   </g>
 
-  <!-- The angles from the horizontal axis: document A 25 degrees, the query 40 and document B 76. -->
+  <!-- The angles from the horizontal axis: document 1 25 degrees, the query 40 and document 2 76. -->
   <g fill="none" stroke="#5f94c0" stroke-width="5" marker-end="url(#arrow)">
     <path d="M90 430L543 219"/>
     <path d="M90 430L412 160"/>
@@ -26,7 +26,7 @@
   </g>
 
   <rect x="110" y="6" width="180" height="98" rx="10" fill="#1f3b57"/>
-  <text x="200" y="38">Document B</text>
+  <text x="200" y="38">Document 2</text>
   <text x="200" y="61" font-size="17">Larger angle</text>
   <text x="200" y="84" font-size="17">Weaker match</text>
 
@@ -34,7 +34,7 @@
   <text x="412" y="135">Query</text>
 
   <rect x="490" y="114" width="180" height="98" rx="10" fill="#1f3b57"/>
-  <text x="580" y="146">Document A</text>
+  <text x="580" y="146">Document 1</text>
   <text x="580" y="169" font-size="17">Smaller angle</text>
   <text x="580" y="192" font-size="17">Better match</text>
 

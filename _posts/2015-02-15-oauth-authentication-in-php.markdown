@@ -14,6 +14,7 @@ tags:
 Setting up OAuth doesn't have to be a pain. There are tons of well-written and documented libraries for OAuth out there that are easy to use. If you want to authenticate against one of the larger sites on the web, like Facebook and Google, chances are that you don't have to do much more than install the library and set up some routes for the auth callback. In this post, I'm going to walk through a slightly more complex scenario, where we are gonna authenticate against [Basecamp's](https://basecamp.com/) API.
 
 ![A robot shows a glowing ticket to a strict guard robot with a key, in front of a vault door](/assets/robot-oauth.png){: .center-image width="1400" height="766" }
+
 The first thing we need to do is to download the OAuth library that we want to use. In this post, I'm gonna use the [league/oauth2-client](https://github.com/thephpleague/oauth2-client) which is a well-tested PHP library for OAuth2 authentication. We do this by using composer.
 
 {% highlight bash %}
@@ -103,7 +104,7 @@ class BasecampOAuthProvider extends AbstractProvider {
 
 Now we need to set up the routes to handle the OAuth requests and response.
 
-![Diagram of the OAuth login: the browser opens the register route of the Laravel app, logs in at Basecamp and returns to the callback route with a code. The app checks the state, sends the code to Basecamp, gets an access token and uses it to get the user details]({{site.url}}/assets/oauth-flow.svg){: .center-image width="720" height="590" loading="lazy" }
+![Diagram of the OAuth login: the browser opens the register route of the Laravel app, which redirects it to Basecamp with a state. The user logs in at Basecamp, and the browser returns to the callback route with a code and the state. The app checks the state, sends the code to Basecamp, gets an access token and uses it to get the user details]({{site.url}}/assets/oauth-flow.svg){: .center-image width="720" height="590" loading="lazy" }
 
 Using Laravel the controller functions would look something like this:
 
