@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="480" viewBox="0 0 700 480" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#fff">
+  <!-- The background is transparent. All text is on a filled shape, and the lines have a middle tone,
+       so the diagram works on a light and on a dark page. -->
+  <title>The angle between a query and two documents</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f94c0"/>
+    </marker>
+  </defs>
+
+  <!-- The axes are the weights of two words. -->
+  <g fill="none" stroke="#5f94c0" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M90 430V20"/>
+    <path d="M90 430H680"/>
+  </g>
+
+  <!-- The angles from the horizontal axis: document A 25 degrees, the query 40 and document B 76. -->
+  <g fill="none" stroke="#5f94c0" stroke-width="5" marker-end="url(#arrow)">
+    <path d="M90 430L543 219"/>
+    <path d="M90 430L412 160"/>
+    <path d="M90 430L170 110"/>
+  </g>
+  <g fill="none" stroke="#5f94c0" stroke-width="2.5" stroke-dasharray="6 5">
+    <path d="M298 333A230 230 0 0 0 266 282"/>
+    <path d="M205 334A150 150 0 0 0 126 284"/>
+  </g>
+
+  <rect x="110" y="6" width="180" height="98" rx="10" fill="#1f3b57"/>
+  <text x="200" y="38">Document B</text>
+  <text x="200" y="61" font-size="17">Larger angle</text>
+  <text x="200" y="84" font-size="17">Weaker match</text>
+
+  <rect x="352" y="102" width="120" height="52" rx="10" fill="#1976ad"/>
+  <text x="412" y="135">Query</text>
+
+  <rect x="490" y="114" width="180" height="98" rx="10" fill="#1f3b57"/>
+  <text x="580" y="146">Document A</text>
+  <text x="580" y="169" font-size="17">Smaller angle</text>
+  <text x="580" y="192" font-size="17">Better match</text>
+
+  <g font-size="17">
+    <rect x="300" y="446" width="170" height="32" rx="16" fill="#1f3b57"/>
+    <text x="385" y="468">"computer"</text>
+    <g transform="rotate(-90 56 260)">
+      <rect x="-29" y="244" width="170" height="32" rx="16" fill="#1f3b57"/>
+      <text x="56" y="266">"architecture"</text>
+    </g>
+  </g>
+</svg>

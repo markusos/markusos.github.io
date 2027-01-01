@@ -84,6 +84,8 @@ $$
 
 If we want to allow search queries to contain more than one word, we need some way of measuring how similar a search query is to a document. Cosine similarity is a similarity measure often used in search engines. It treats each document as a vector in a multidimensional space and the measure gives the cosine of the angle between them. This gives us a number between 0 and 1, where 1 represents a perfect match.
 
+![Diagram of a query and two documents as arrows, with the words computer and architecture as the axes. The angle between the query and document A is smaller than the angle between the query and document B, so document A is the better match]({{site.url}}/assets/cosine-similarity.svg){: .center-image width="700" height="480" loading="lazy" }
+
 To rank the documents, the search engine calculates the cosine similarity between the given query and all the found documents.
 
 $$

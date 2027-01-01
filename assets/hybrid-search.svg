@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="612" viewBox="0 0 600 612" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#fff">
+  <!-- The background is transparent. All text is on a filled shape, and the lines have a middle tone,
+       so the diagram works on a light and on a dark page. -->
+  <title>Hybrid search with MongoDB</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f94c0"/>
+    </marker>
+  </defs>
+
+  <rect x="200" y="2" width="200" height="52" rx="10" fill="#1976ad"/>
+  <text x="300" y="35">Search query</text>
+
+  <rect x="50" y="110" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="150" y="143">LM Studio</text>
+  <text x="150" y="166">Embedding</text>
+
+  <rect x="20" y="226" width="560" height="152" rx="18" fill="#1f3b57" stroke="#5f94c0" stroke-width="2"/>
+  <text x="300" y="258">MongoDB</text>
+
+  <rect x="50" y="280" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="150" y="313">Vector search</text>
+  <text x="150" y="336" font-size="17">$vectorSearch</text>
+
+  <rect x="350" y="280" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="450" y="313">Text search</text>
+  <text x="450" y="336" font-size="17">$search</text>
+
+  <rect x="190" y="430" width="220" height="76" rx="10" fill="#1976ad"/>
+  <text x="300" y="463">Reciprocal Rank</text>
+  <text x="300" y="486">Fusion</text>
+
+  <rect x="200" y="558" width="200" height="52" rx="10" fill="#1976ad"/>
+  <text x="300" y="591">Final results</text>
+
+  <g fill="none" stroke="#5f94c0" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M200 28H150V108"/>
+    <path d="M400 28H450V278"/>
+    <path d="M150 186V278"/>
+    <path d="M150 356V468H188"/>
+    <path d="M450 356V468H412"/>
+    <path d="M300 506V556"/>
+  </g>
+</svg>
