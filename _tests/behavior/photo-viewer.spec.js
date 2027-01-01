@@ -279,15 +279,18 @@ test.describe('photo viewer', () => {
     const url = '/projects/2025/06/14/decoding-the-citys-pulse.html';
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(url);
+    const images = await page.locator('.post-content a > img').count();
     await page.locator('.post-content a > img').first().click();
-    await expect(page.locator('.photo-viewer figure')).toHaveCount(1);
+    await expect(page.locator('.photo-viewer figure')).toHaveCount(images);
+    await expect(page.locator('.photo-viewer video')).toHaveCount(0);
 
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     // This browser may not have the video format, so do not let the page change the video.
     await page.addInitScript(() => { HTMLMediaElement.prototype.play = () => Promise.resolve(); });
     await page.goto(url);
     await page.locator('.post-content a > video').first().click();
-    await expect(page.locator('.photo-viewer figure')).toHaveCount(3);
+    await expect(page.locator('.photo-viewer figure')).toHaveCount(images + 2);
+    await expect(page.locator('.photo-viewer video')).toHaveCount(2);
     await expect(page.locator('.photo-viewer video').first()).toBeInViewport();
     await page.keyboard.press('Escape');
     await expect(page.locator('.photo-viewer video')).toHaveCount(0);

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="746" viewBox="0 0 600 746" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#fff">
+  <!-- The background is transparent. All text is on a filled shape, and the lines have a middle tone,
+       so the diagram works on a light and on a dark page. -->
+  <title>Search with an index from the Jekyll build</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f94c0"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="2" width="560" height="244" rx="18" fill="#1f3b57" stroke="#5f94c0" stroke-width="2"/>
+  <text x="300" y="34">Jekyll build</text>
+
+  <rect x="50" y="56" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="150" y="101">Blog posts</text>
+
+  <rect x="350" y="56" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="450" y="89">Stop words and</text>
+  <text x="450" y="112">split characters</text>
+
+  <rect x="130" y="172" width="340" height="52" rx="10" fill="#1976ad"/>
+  <text x="300" y="205">Clean up and count words</text>
+
+  <rect x="190" y="296" width="220" height="52" rx="10" fill="#1976ad"/>
+  <text x="300" y="329">search_index.json</text>
+
+  <rect x="20" y="398" width="560" height="244" rx="18" fill="#1f3b57" stroke="#5f94c0" stroke-width="2"/>
+  <text x="300" y="430">Browser: search.js</text>
+
+  <rect x="50" y="452" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="150" y="497">Load the index</text>
+
+  <rect x="350" y="452" width="200" height="76" rx="10" fill="#1976ad"/>
+  <text x="450" y="497">Search input</text>
+
+  <rect x="130" y="568" width="340" height="52" rx="10" fill="#1976ad"/>
+  <text x="300" y="601">Score posts with TF-IDF</text>
+
+  <rect x="200" y="692" width="200" height="52" rx="10" fill="#1976ad"/>
+  <text x="300" y="725">Top 10 results</text>
+
+  <g fill="none" stroke="#5f94c0" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M150 132V170"/>
+    <path d="M450 132V170"/>
+    <path d="M300 224V294"/>
+    <path d="M190 322H150V450"/>
+    <path d="M150 528V566"/>
+    <path d="M450 528V566"/>
+    <path d="M300 620V690"/>
+  </g>
+</svg>

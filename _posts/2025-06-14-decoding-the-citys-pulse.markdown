@@ -48,6 +48,8 @@ The Financial District's high rates likely reflect commercial density rather tha
 
 To extract insights from this massive dataset, I integrated a local LLM directly into DuckDB using a custom User Defined Function (UDF). This approach combines SQL's analytical power with modern language models, processing and categorizing data at scale within a single query.
 
+![Diagram of the categorization: DuckDB reduces the 3.5 million 311 requests to about 1,200 unique combinations. For each combination, the prompt function sends the details and the list of categories to the model in LM Studio and gets a category and a subcategory back. DuckDB saves the categorized data to a CSV file]({{site.url}}/assets/nyc-311-categorization.svg){: .center-image width="600" height="638" loading="lazy" }
+
 ### DuckDB + LLM Integration
 
 I created a Python UDF that connects DuckDB to a local install of [LM Studio](https://lmstudio.ai/), serving the `gemma-3-27b-it` model via OpenAI-compatible API.
